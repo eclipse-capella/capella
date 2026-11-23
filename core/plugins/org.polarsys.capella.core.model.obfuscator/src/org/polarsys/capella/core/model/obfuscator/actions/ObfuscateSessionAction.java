@@ -23,6 +23,7 @@ import org.eclipse.core.runtime.IConfigurationElement;
 import org.eclipse.core.runtime.NullProgressMonitor;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.resource.Resource;
+import org.eclipse.jface.dialogs.IDialogConstants;
 import org.eclipse.jface.dialogs.MessageDialog;
 import org.eclipse.jface.viewers.StructuredSelection;
 import org.eclipse.sirius.business.api.dialect.DialectManager;
@@ -62,8 +63,11 @@ public class ObfuscateSessionAction extends BaseSelectionListenerAction {
 
   @Override
   public void run() {
-    if (!MessageDialog.openConfirm(PlatformUI.getWorkbench().getDisplay().getActiveShell(), Messages.ObfuscateModelAction_ConfirmationDialog_Title,
-        Messages.ObfuscateModelAction_ConfirmationDialog_Message)) {
+    MessageDialog confirmationDialog = new MessageDialog(PlatformUI.getWorkbench().getDisplay().getActiveShell(),
+        Messages.ObfuscateModelAction_ConfirmationDialog_Title, null,
+        Messages.ObfuscateModelAction_ConfirmationDialog_Message, MessageDialog.ERROR,
+        new String[] { IDialogConstants.OK_LABEL, IDialogConstants.CANCEL_LABEL }, 1);
+    if (confirmationDialog.open() != IDialogConstants.OK_ID) {
       return;
     }
     obfuscate();
