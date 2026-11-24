@@ -6,8 +6,8 @@ Element-Type: testcase
 Element-Version: 3.0
 External-Reference: 
 Id: _5pI4EK6SEee2vO1UksePLw
-Runtime-Version: 2.5.0.M2
-Save-Time: 9/10/19 3:46 PM
+Runtime-Version: 2.7.4.202603251526
+Save-Time: 11/24/26, 5:42 PM
 Testcase-Type: ecl
 
 ------=_.content-0a7243a0-75d3-3d5f-9791-539de0e5b7ac
@@ -26,7 +26,7 @@ with [get-view "Project Explorer" | get-tree] {
 get-editor "[IDB] Testing Filters" | get-diagram -index 1 | get-edit-part -name "[IDB] Testing Filters" 
     | mouse-move 260 332 -height 687 -width 1042
 get-menu "Window/Show View/Other..." | click
-get-window "Show View" | get-tree | select "Other/Interpreter" | double-click
+get-window "Show View" | get-tree | select "Sirius/Interpreter" | double-click
 
 
 with [get-editor "[IDB] Testing Filters"] {
