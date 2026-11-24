@@ -5,7 +5,8 @@ Element-Type: testcase
 Element-Version: 3.0
 External-Reference: 
 Id: _7NrmAK8sEee2vO1UksePLw
-Save-Time: 3/23/21 1:33 PM
+Runtime-Version: 2.7.4.202603251526
+Save-Time: 11/24/26, 5:47 PM
 Tags: Diagram_IS
 Testcase-Type: ecl
 
@@ -218,7 +219,7 @@ with [get-editor "[IS] Capability 1" | get-diagram -index 1 | get-edit-part -nam
 
 
 get-menu "Window/Show View/Other..." | click
-get-window "Show View" | get-tree | select "Other/Interpreter" | select "Other/Interpreter" | double-click
+get-window "Show View" | get-tree | select "Sirius/Interpreter" | double-click
 
 with [get-view Interpreter | get-section Expression | get-text-viewer] {
     set-text "aql:self.nodes->select(n | n.name == 'Constraint1')"
