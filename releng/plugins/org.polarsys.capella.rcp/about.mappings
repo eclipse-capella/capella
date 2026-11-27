@@ -3,3 +3,4 @@
 0=$BuildId$
 1=$CapellaVersion$
 2=$CurrentYear$
+3=$CapellaCalVersion$
