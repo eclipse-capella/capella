@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2006, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2006, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -14,17 +14,12 @@ package org.polarsys.capella.core.platform.sirius.ui.navigator.viewer;
 
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.concurrent.CopyOnWriteArraySet;
 
-import org.eclipse.core.runtime.IProgressMonitor;
-import org.eclipse.core.runtime.IStatus;
-import org.eclipse.core.runtime.Status;
-import org.eclipse.core.runtime.jobs.Job;
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.edit.domain.EditingDomain;
 import org.eclipse.emf.edit.provider.INotifyChangedListener;
 import org.eclipse.jface.viewers.ISelection;
-import org.eclipse.ui.PlatformUI;
-import org.eclipse.ui.progress.UIJob;
 import org.polarsys.capella.common.ef.domain.IEditingDomainListener;
 import org.polarsys.capella.common.platform.sirius.ted.SemanticEditingDomainFactory.SemanticEditingDomain;
 
@@ -35,11 +30,11 @@ import org.polarsys.capella.common.platform.sirius.ted.SemanticEditingDomainFact
  * registered ICommandStackSelectionProvider and INotifyChangedListener
  */
 public class NavigatorEditingDomainDispatcher implements IEditingDomainListener, INotifyChangedListener,
-    ICommandStackSelectionProvider {
+    ICommandStackMostRecentlyExecutedCommandInducesSelectionChangeListener {
 
   private static Collection<INotifyChangedListener> _notifyListeners = new HashSet<INotifyChangedListener>();
 
-  private static Collection<ICommandStackSelectionProvider> _commandStackListeners = new HashSet<ICommandStackSelectionProvider>();
+  private static final Collection<ICommandStackMostRecentlyExecutedCommandInducesSelectionChangeListener> _commandStackListeners = new CopyOnWriteArraySet<>();
 
   /**
    * Add a listener on all editing domains to handle model element changes even if not displayed in the viewer.
@@ -85,30 +80,15 @@ public class NavigatorEditingDomainDispatcher implements IEditingDomainListener,
     }
   }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public void commandStackSelectionChanged(final ISelection selection) {
-
-    UIJob job = new UIJob(PlatformUI.getWorkbench().getDisplay(), NavigatorEditingDomainDispatcher.this.getClass()
-        .getName()) {
-      @Override
-      public IStatus runInUIThread(IProgressMonitor monitor_p) {
-        for (final ICommandStackSelectionProvider provider : _commandStackListeners) {
-          provider.commandStackSelectionChanged(selection);
-        }
-        return Status.OK_STATUS;
-      }
-    };
-    // When an element is added to the model, we have to be sure it is displayed in the Project Exporer before trying to
-    // select it.
-    // => We want to be sure that this Job is executed after the Job refreshing the Project Explorer (see
-    // org.polarsys.capella.common.ui.toolkit.provider.GroupedAdapterFactoryContentProvider.runRefresh()).
-    // => Set a lower priority to this Job.
-    job.setPriority(Job.DECORATE);
-    job.schedule();
-  }
+	/**
+	 * Notifies the registered listeners on the calling thread.
+	 */
+	@Override
+	public void commandStackSelectionChanged(final ISelection newSelection) {
+		for (ICommandStackMostRecentlyExecutedCommandInducesSelectionChangeListener listener : _commandStackListeners) {
+			listener.commandStackSelectionChanged(newSelection);
+		}
+	}
 
   public static void registerNotifyChangedListener(INotifyChangedListener listener) {
     _notifyListeners.add(listener);
@@ -118,11 +98,11 @@ public class NavigatorEditingDomainDispatcher implements IEditingDomainListener,
     _notifyListeners.remove(listener);
   }
 
-  public static void registerCommandStackSelectionProvider(ICommandStackSelectionProvider listener) {
+  public static void registerCommandStackSelectionChangedListener(ICommandStackMostRecentlyExecutedCommandInducesSelectionChangeListener listener) {
     _commandStackListeners.add(listener);
   }
 
-  public static void unregisterCommandStackSelectionProvider(ICommandStackSelectionProvider listener) {
+  public static void unregisterCommandStackSelectionChangedListener(ICommandStackMostRecentlyExecutedCommandInducesSelectionChangeListener listener) {
     _commandStackListeners.remove(listener);
   }
 
