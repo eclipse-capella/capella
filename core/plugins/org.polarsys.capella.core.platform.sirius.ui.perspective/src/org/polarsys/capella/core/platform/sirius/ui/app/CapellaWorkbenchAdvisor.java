@@ -83,6 +83,14 @@ public class CapellaWorkbenchAdvisor extends IDEWorkbenchAdvisor {
    */
   private static final String CAPELLA_VERSION_TAG = "CapellaVersion"; //$NON-NLS-1$
   /**
+   * Calendar version tag used in about.mappings.
+   */
+  private static final String CAPELLA_CAL_VERSION_TAG = "CapellaCalVersion"; //$NON-NLS-1$
+  /**
+   * Product property providing the calendar version.
+   */
+  private static final String CAPELLA_CAL_VERSION_PROPERTY = "capellaCalendarVersion"; //$NON-NLS-1$
+  /**
    * CapellaVersion Tag used in about.mappings.
    */
   private static final String BUILD_ID_TAG = "BuildId"; //$NON-NLS-1$
@@ -138,6 +146,11 @@ public class CapellaWorkbenchAdvisor extends IDEWorkbenchAdvisor {
         System.setProperty(BUILD_ID_TAG, bundleVersion.substring(index + 1));
       }
     }
+    String calendarVersion = product != null ? product.getProperty(CAPELLA_CAL_VERSION_PROPERTY) : null;
+    if (calendarVersion == null || calendarVersion.isBlank()) {
+      calendarVersion = System.getProperty(CAPELLA_VERSION_TAG, ICommonConstants.EMPTY_STRING);
+    }
+    System.setProperty(CAPELLA_CAL_VERSION_TAG, calendarVersion);
     System.setProperty(CURRENT_YEAR, Year.now().toString());
 
     DelegateWorkbenchAdvisor.INSTANCE.callPreStartup();
