@@ -105,7 +105,7 @@ location Orbit-2026-12 "https://download.eclipse.org/tools/orbit/simrel/orbit-ag
 	org.mortbay.jasper.mortbay-apache-jsp [9.0.119,10.0.0)
 }
 
-location sirius "https://download.eclipse.org/sirius/updates/milestones/7.5.1rc2/2025-09/" {
+location sirius "https://download.eclipse.org/sirius/updates/releases/7.5.1/2025-09/" {
 	org.eclipse.sirius.doc.feature.feature.group
 	org.eclipse.sirius.doc.feature.source.feature.group
 	org.eclipse.sirius.runtime.source.feature.group
