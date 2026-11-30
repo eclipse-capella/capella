@@ -126,6 +126,12 @@ public class WelcomeView extends IntroPart implements IWelcomeView{
 		banner_icon = createPluginImage("icons/ov_banner.jpg"); //$NON-NLS-1$
 		compass_icon = createPluginImage("icons/firststeps-select.png"); //$NON-NLS-1$
 
+
+		final Image finalIcon2 = compass_icon;
+		
+		titleTextFont = new Font(viewCanvas.getDisplay(), "Verdana", 21, SWT.NORMAL);
+		introTextFont = new Font(viewCanvas.getDisplay(), "Verdana", 10, SWT.NORMAL);
+
 		viewCanvas.addListener(SWT.Paint, e -> {
 			GC gc = e.gc;
 
