@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2023 THALES GLOBAL SERVICES.
+ * Copyright (c) 2023, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -52,6 +52,8 @@ import org.polarsys.capella.core.platform.sirius.ui.app.IWelcomeView;
 
 public class WelcomeView extends IntroPart implements IWelcomeView{
 
+	private static final String MESSAGE_FONT_FAMILY = "Verdana"; //$NON-NLS-1$
+	
 	/**
 	 * The ID of the view as specified by the extension.
 	 */
@@ -83,6 +85,9 @@ public class WelcomeView extends IntroPart implements IWelcomeView{
 
 	@Override
 	public void createPartControl(Composite parent) {
+		// Even if if used only while painting the viewCanvas, Font must be created only once.
+		titleTextFont = new Font(parent.getDisplay(), MESSAGE_FONT_FAMILY, 21, SWT.NORMAL);
+		introTextFont = new Font(parent.getDisplay(), MESSAGE_FONT_FAMILY, 10, SWT.NORMAL);
 
 		container = new ScrolledComposite(parent, SWT.FILL | SWT.H_SCROLL | SWT.V_SCROLL);
 		container.setExpandHorizontal(true);
@@ -141,16 +146,12 @@ public class WelcomeView extends IntroPart implements IWelcomeView{
 			gc.setBackground(e.display.getSystemColor(SWT.COLOR_WHITE));
 			gc.fillRectangle(rect.x, rect.height, client.width, client.height - rect.height);
 			// gc.setAlpha(0);
-			titleTextFont = new Font(e.display, "Verdana", 21, SWT.NORMAL);
 
 			gc.setFont(titleTextFont);
 			gc.drawText("First Steps", 75, 90, true);
 
-			introTextFont = new Font(e.display, "Verdana", 10, SWT.NORMAL);
-
 			gc.setFont(introTextFont);
 			gc.drawText("Getting started with Capella ", 75, 130, true);
-
 		});
 
 		viewCanvas.setBackgroundMode(SWT.INHERIT_FORCE);
