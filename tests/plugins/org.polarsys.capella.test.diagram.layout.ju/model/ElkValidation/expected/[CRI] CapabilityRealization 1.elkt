@@ -1,28 +1,28 @@
 graph _CRI__CapabilityRealization_1_graph
 layout [ size: 243, 194 ]
-nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
 hierarchyHandling: INCLUDE_CHILDREN
+nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
 algorithm: org.eclipse.elk.layered
-spacing.edgeLabel: 0
 edgeLabels.sideSelection: ALWAYS_DOWN
-spacing.portPort: 13
-edgeRouting: ORTHOGONAL
-nodePlacement.bk.fixedAlignment: BALANCED
-spacing.edgeNodeBetweenLayers: 20
-spacing.edgeEdge: 5
 elk.direction: RIGHT
+spacing.portPort: 13
+spacing.edgeEdge: 5
+spacing.edgeLabel: 0
+spacing.edgeNodeBetweenLayers: 20
+nodePlacement.bk.fixedAlignment: BALANCED
+edgeRouting: ORTHOGONAL
 noLayout: true
 node CapabilityRealization_1 {
 	layout [
 		position: 41, 64
-		size: 60, 40
+		size: 60, 50
 	]
-	nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
 	hierarchyHandling: INCLUDE_CHILDREN
+	nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
 	nodeSize.minimum: "(10.0,10.0)"
 	label L1: "CapabilityRealization 1" {
 		layout [
-			position: -26, 41
+			position: -26, 51
 			size: 113, 14
 		]
 		nodeLabels.placement: "[H_CENTER, V_BOTTOM, OUTSIDE]"
@@ -31,14 +31,14 @@ node CapabilityRealization_1 {
 node LA_2 {
 	layout [
 		position: 173, 20
-		size: 70, 61
+		size: 70, 50
 	]
-	nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
 	hierarchyHandling: INCLUDE_CHILDREN
+	nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
 	nodeSize.minimum: "(10.0,10.0)"
 	label L2: "LA 2" {
 		layout [
-			position: 25, 62
+			position: 25, 51
 			size: 20, 14
 		]
 		nodeLabels.placement: "[H_CENTER, V_BOTTOM, OUTSIDE]"
@@ -47,14 +47,14 @@ node LA_2 {
 node LC_3 {
 	layout [
 		position: 173, 109
-		size: 70, 61
+		size: 70, 50
 	]
-	nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
 	hierarchyHandling: INCLUDE_CHILDREN
+	nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
 	nodeSize.minimum: "(10.0,10.0)"
 	label L3: "LC 3" {
 		layout [
-			position: 25, 62
+			position: 25, 51
 			size: 20, 14
 		]
 		nodeLabels.placement: "[H_CENTER, V_BOTTOM, OUTSIDE]"
@@ -65,8 +65,8 @@ node req {
 		position: 26, 154
 		size: 100, 40
 	]
-	nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
 	hierarchyHandling: INCLUDE_CHILDREN
+	nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
 	nodeSize.minimum: "(10.0,10.0)"
 	label L4: "req" {
 		layout [
@@ -79,18 +79,18 @@ node req {
 edge E1: CapabilityRealization_1 -> LA_2 {
 	layout [
 		section ES1 [
-			start: 94, 84
-			end: 180, 51
-			bends: 149, 84 | 149, 51
+			start: 94, 85
+			end: 180, 48
+			bends: 149, 85 | 149, 48
 		]
 	]
 }
 edge E2: CapabilityRealization_1 -> LC_3 {
 	layout [
 		section ES2 [
-			start: 79, 97
-			end: 179, 139
-			bends: 149, 97 | 149, 139
+			start: 88, 100
+			end: 185, 137
+			bends: 149, 100 | 149, 137
 		]
 	]
 }
