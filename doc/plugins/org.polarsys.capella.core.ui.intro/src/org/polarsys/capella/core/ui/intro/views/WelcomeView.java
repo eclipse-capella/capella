@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2023 THALES GLOBAL SERVICES.
+ * Copyright (c) 2023, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -128,6 +128,9 @@ public class WelcomeView extends IntroPart implements IWelcomeView{
 		}
 
 		final Image finalIcon2 = compass_icon;
+		
+		titleTextFont = new Font(viewCanvas.getDisplay(), "Verdana", 21, SWT.NORMAL);
+		introTextFont = new Font(viewCanvas.getDisplay(), "Verdana", 10, SWT.NORMAL);
 
 		viewCanvas.addListener(SWT.Paint, e -> {
 			GC gc = e.gc;
@@ -141,12 +144,10 @@ public class WelcomeView extends IntroPart implements IWelcomeView{
 			gc.setBackground(e.display.getSystemColor(SWT.COLOR_WHITE));
 			gc.fillRectangle(rect.x, rect.height, client.width, client.height - rect.height);
 			// gc.setAlpha(0);
-			titleTextFont = new Font(e.display, "Verdana", 21, SWT.NORMAL);
 
 			gc.setFont(titleTextFont);
 			gc.drawText("First Steps", 75, 90, true);
 
-			introTextFont = new Font(e.display, "Verdana", 10, SWT.NORMAL);
 
 			gc.setFont(introTextFont);
 			gc.drawText("Getting started with Capella ", 75, 130, true);
