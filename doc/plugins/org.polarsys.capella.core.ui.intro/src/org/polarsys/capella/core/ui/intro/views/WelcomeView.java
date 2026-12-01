@@ -20,10 +20,12 @@ import java.util.stream.Stream;
 
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IConfigurationElement;
+import org.eclipse.core.runtime.ILog;
 import org.eclipse.core.runtime.Platform;
 import org.eclipse.jface.layout.GridDataFactory;
 import org.eclipse.jface.layout.GridLayoutFactory;
 import org.eclipse.jface.resource.ImageDescriptor;
+import org.eclipse.osgi.util.NLS;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.custom.ScrolledComposite;
 import org.eclipse.swt.graphics.Font;
@@ -51,15 +53,19 @@ import org.polarsys.capella.core.platform.sirius.ui.app.IWelcomeView;
 
 
 public class WelcomeView extends IntroPart implements IWelcomeView{
-
+	private static final ILog LOGGER = Platform.getLog(WelcomeView.class);
+	
 	private static final String MESSAGE_FONT_FAMILY = "Verdana"; //$NON-NLS-1$
 	
+	/** Plugin id. */
+	public static final String PLUGIN_ID = "org.polarsys.capella.core.ui.intro"; //$NON-NLS-1$
 	/**
 	 * The ID of the view as specified by the extension.
 	 */
-	public static final String ID = "org.polarsys.capella.core.ui.intro.views.WelcomeView";
-	public static final String EXTENSION_POINT_ID = "org.polarsys.capella.core.ui.intro";
-	public static final String EXTENSION_POINT_ID2 = "org.eclipse.ui.intro.configExtension";
+	public static final String ID = PLUGIN_ID + ".views.WelcomeView"; //$NON-NLS-1$
+	
+	public static final String EXTENSION_POINT_ID = PLUGIN_ID; //$NON-NLS-1$
+	public static final String EXTENSION_POINT_ID2 = "org.eclipse.ui.intro.configExtension"; //$NON-NLS-1$
 
 	Image banner_icon = null;
 	Image compass_icon = null;
@@ -116,42 +122,28 @@ public class WelcomeView extends IntroPart implements IWelcomeView{
 		viewCanvasLayoutData.grabExcessHorizontalSpace = true;
 		viewCanvas.setLayoutData(viewCanvasLayoutData);
 
-		ImageDescriptor imgDesc = AbstractUIPlugin.imageDescriptorFromPlugin(EXTENSION_POINT_ID, "icons/ov_banner.jpg");
-		try {
-			banner_icon = imgDesc.createImage();
-		} catch (Exception e) {
 
-		}
-		final Image finalIcon = banner_icon;
-		ImageDescriptor imgDesc2 = AbstractUIPlugin.imageDescriptorFromPlugin(EXTENSION_POINT_ID,
-				"icons/firststeps-select.png");
-
-		try {
-			compass_icon = imgDesc2.createImage();
-		} catch (Exception e) {
-
-		}
-
-		final Image finalIcon2 = compass_icon;
+		banner_icon = createPluginImage("icons/ov_banner.jpg"); //$NON-NLS-1$
+		compass_icon = createPluginImage("icons/firststeps-select.png"); //$NON-NLS-1$
 
 		viewCanvas.addListener(SWT.Paint, e -> {
 			GC gc = e.gc;
 
-			Rectangle rect = finalIcon.getBounds();
+			Rectangle rect = banner_icon.getBounds();
 			Rectangle client = viewCanvas.getClientArea();
 
-			gc.drawImage(finalIcon, rect.x, rect.y, rect.width, rect.height, client.x, client.y, client.width,
+			gc.drawImage(banner_icon, rect.x, rect.y, rect.width, rect.height, client.x, client.y, client.width,
 					rect.height);
-			gc.drawImage(finalIcon2, 10, 20);
+			gc.drawImage(compass_icon, 10, 20);
 			gc.setBackground(e.display.getSystemColor(SWT.COLOR_WHITE));
 			gc.fillRectangle(rect.x, rect.height, client.width, client.height - rect.height);
 			// gc.setAlpha(0);
 
 			gc.setFont(titleTextFont);
-			gc.drawText("First Steps", 75, 90, true);
+			gc.drawText(Messages.WelcomeView_title, 75, 90, true);
 
 			gc.setFont(introTextFont);
-			gc.drawText("Getting started with Capella ", 75, 130, true);
+			gc.drawText(Messages.WelcomeView_message, 75, 130, true);
 		});
 
 		viewCanvas.setBackgroundMode(SWT.INHERIT_FORCE);
@@ -244,6 +236,11 @@ public class WelcomeView extends IntroPart implements IWelcomeView{
 		}
 	}
 
+	private static Image createPluginImage(String imagePath) {
+		ImageDescriptor imgDesc = AbstractUIPlugin.imageDescriptorFromPlugin(PLUGIN_ID, imagePath);
+		return imgDesc.createImage();
+	}
+	
 	private void initializeContributions() {
 		IConfigurationElement[] configurationElements = Platform.getExtensionRegistry()
 				.getConfigurationElementsFor(EXTENSION_POINT_ID);
@@ -314,26 +311,26 @@ public class WelcomeView extends IntroPart implements IWelcomeView{
 		for (IConfigurationElement aConfigurationElement : configurationElements) {
 			aConfigurationElement.getContributor();
 			for (IConfigurationElement welcomePageContribution : aConfigurationElement
-					.getChildren("welcome_contribution")) {
-				String label = welcomePageContribution.getAttribute("label");
-				String description = welcomePageContribution.getAttribute("desc");
-				String link = welcomePageContribution.getAttribute("link");
-				String id = welcomePageContribution.getAttribute("id");
-				String iconKey = welcomePageContribution.getAttribute("icon");
+					.getChildren("welcome_contribution")) { //$NON-NLS-1$
+				String label = welcomePageContribution.getAttribute("label"); //$NON-NLS-1$
+				String description = welcomePageContribution.getAttribute("desc"); //$NON-NLS-1$
+				String link = welcomePageContribution.getAttribute("link"); //$NON-NLS-1$
+				String id = welcomePageContribution.getAttribute("id"); //$NON-NLS-1$
+				String iconKey = welcomePageContribution.getAttribute("icon"); //$NON-NLS-1$
 
-				IConfigurationElement[] children = welcomePageContribution.getChildren("handler");
+				IConfigurationElement[] children = welcomePageContribution.getChildren("handler"); //$NON-NLS-1$
 
 				HyperLinkHandler handler = null;
 
 				if (children.length != 0) {
 					IConfigurationElement handlerExt = children[0];
-					String clazz = handlerExt.getAttribute("class");
+					String clazz = handlerExt.getAttribute("class"); //$NON-NLS-1$
 					if (clazz != null && !clazz.isBlank()) {
 						try {
-							handler = (HyperLinkHandler) handlerExt.createExecutableExtension("class");
-						} catch (CoreException e) {
-							// TODO Auto-generated catch block
-							e.printStackTrace();
+							handler = (HyperLinkHandler) handlerExt.createExecutableExtension("class"); //$NON-NLS-1$
+						} catch (CoreException | ClassCastException e) {
+						  // Default HyperLinkHandler will be used.
+							LOGGER.warn(NLS.bind(Messages.WelcomeView_hyperlinkhandler_failure, label, clazz), e);
 						}
 					}
 				}
