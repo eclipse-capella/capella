@@ -8951,8 +8951,8 @@
                 sourceElement="#ce4e7c76-a2fc-46aa-a7f4-1422ec8bdb1b"/>
           </ownedComponentExchanges>
           <ownedComponentExchanges xsi:type="org.polarsys.capella.core.data.fa:ComponentExchange"
-              id="f58a16a1-6663-4750-904e-0ba8249d58ea" name="Commands" source="#c781fc0c-fbb5-489e-83dc-1def672b03b4"
-              target="#a61aa702-5251-4a4b-9661-acea2aa9becc" kind="FLOW">
+              id="f58a16a1-6663-4750-904e-0ba8249d58ea" name="Commands" source="#a61aa702-5251-4a4b-9661-acea2aa9becc"
+              target="#c781fc0c-fbb5-489e-83dc-1def672b03b4" kind="FLOW">
             <ownedComponentExchangeFunctionalExchangeAllocations xsi:type="org.polarsys.capella.core.data.fa:ComponentExchangeFunctionalExchangeAllocation"
                 id="6dc846ca-6c3a-4595-89cc-3cbd4cae89a1" targetElement="#df26fc8b-2837-40a0-ac8a-96ad5c39f9ac"
                 sourceElement="#f58a16a1-6663-4750-904e-0ba8249d58ea"/>
