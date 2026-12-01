@@ -18,6 +18,7 @@ import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
@@ -548,29 +549,48 @@ public class AbstractElkLayoutExtension implements IELKLayoutExtension {
         return null;
     }
 
-    protected boolean containsMappingName(ElkGraphElement element, List<String> mappingNames) {
-        DiagramElementMapping mapping = getElementMapping(element);
+    /**
+     * Returns true if element represents an Sirius view mapped by a description with provided name.
+     * 
+     * @param elkElement element to test
+     * @param mappingName name of mapping
+     * @return true if mapping name is the one provided
+     */
+    protected boolean isMappingNamed(ElkGraphElement elkElement, String mappingName) {
+        DiagramElementMapping mapping = getElementMapping(elkElement);
+        return mapping != null && Objects.equals(mapping.getName(), mappingName);
+    }
+    
+    /**
+     * Returns true if element represents an Sirius view mapped by a description with provided names.
+     * 
+     * @param elkElement element to test
+     * @param mappingNames names of mapping
+     * @return true if mapping name is one of the provided name
+     */
+    protected boolean containsMappingName(ElkGraphElement elkElement, List<String> mappingNames) {
+        DiagramElementMapping mapping = getElementMapping(elkElement);
         return mapping != null && mappingNames.contains(mapping.getName());
     }
     
-    protected List<ElkEdge> getEdgesWithMappingName(ElkNode elkNode, List<String> mappingNames) {
-        return streamAllEdges(elkNode, edge -> containsMappingName(edge, mappingNames)).collect(Collectors.toList());
-    }
-
-    protected List<ElkNode> getNodesWithMappingName(ElkNode elkNode, List<String> mappingNames) {
-        return streamAllNodes(elkNode, node -> containsMappingName(node, mappingNames)).collect(Collectors.toList());
-    }
-
-    protected List<ElkPort> getPortsWithMappingName(ElkNode elkNode, List<String> mappingNames) {
-        return streamAllPorts(elkNode, port -> containsMappingName(port, mappingNames)).collect(Collectors.toList());
-    }
-
+    /**
+     * Returns the mapping of Sirius view of the elk element.
+     * 
+     * @param elkElement graph element
+     * @return {@link DiagramElementMapping} or null for virtual element
+     */
     protected DiagramElementMapping getElementMapping(ElkGraphElement elkElement) {
         DDiagramElement view = getDiagramElement(elkElement);
         return view != null ? view.getDiagramElementMapping() : null;
     }
     
-    protected DDiagramElement getDiagramElement(ElkGraphElement elkElement) {
+    /**
+     * Returns the Sirius view of the elk element.
+     * 
+     * @param elkElement graph element
+     * @return {@link DDiagramElement} or null for virtual element
+     */
+   protected DDiagramElement getDiagramElement(ElkGraphElement elkElement) {
         Object widget = layoutMapping.getGraphMap().get(elkElement);
         if (widget instanceof IGraphicalEditPart editPart 
                 && isSiriusPart(editPart)
@@ -580,6 +600,12 @@ public class AbstractElkLayoutExtension implements IELKLayoutExtension {
         return null;
     }
     
+   /**
+    * Returns the mapping of Sirius view of the elk element.
+    * 
+    * @param elkElement graph element
+    * @return {@link DiagramElementMapping} or null for virtual element
+    */
     protected EObject getSemanticElement(ElkGraphElement elkElement) {
         DDiagramElement diagramElement = getDiagramElement(elkElement);
         return diagramElement != null ? diagramElement.getTarget() : null ;

@@ -166,21 +166,23 @@ public class CapellaElkLayoutExtension extends AbstractElkLayoutExtension {
         CAPELLA_RULES.addNodeRule(applyOn(BLANK_DIAGRAMS_CONTAINING_FUNCTIONS), (node, ext) -> {
             // Hint for improvement:
             // To align all FunctionalChainEnd, they could be grouped in virtual node.
-            var mapping = ext.getElementMapping(node).getName();
-            if (mapping.endsWith("_FunctionalChainEnd") //$NON-NLS-1$
-                    || mapping.endsWith("_PhysicalPathEnd")) { //$NON-NLS-1$
-                node.setProperty(CoreOptions.NODE_SIZE_CONSTRAINTS, SizeConstraint.fixed());
-                node.setWidth(20); // As defined in *.odesign
-                node.setHeight(20);
-                if (!node.getLabels().isEmpty()) {
-                    node.getLabels().get(0).setProperty(CoreOptions.NODE_LABELS_PLACEMENT, OUTSIDE_EAST);
+            var modelNode = ext.getDiagramElement(node);
+            if (modelNode != null) {
+                var mapping = modelNode.getDiagramElementMapping().getName();
+                if (mapping.endsWith("_FunctionalChainEnd") //$NON-NLS-1$
+                        || mapping.endsWith("_PhysicalPathEnd")) { //$NON-NLS-1$
+                    node.setProperty(CoreOptions.NODE_SIZE_CONSTRAINTS, SizeConstraint.fixed());
+                    node.setWidth(20); // As defined in *.odesign
+                    node.setHeight(20);
+                    if (!node.getLabels().isEmpty()) {
+                        node.getLabels().get(0).setProperty(CoreOptions.NODE_LABELS_PLACEMENT, OUTSIDE_EAST);
+                    }
                 }
-            }
-            
-            EObject target = ext.getSemanticElement(node);
-            if (isSpecialKindFunction(target)) {
-                // inspired from sizeComputationExpression
-                setMinimumSize(node, 40, 40);
+                
+                if (isSpecialKindFunction(modelNode.getTarget())) {
+                    // inspired from sizeComputationExpression
+                    setMinimumSize(node, 40, 40);
+                }
             }
         });
                 
@@ -196,8 +198,7 @@ public class CapellaElkLayoutExtension extends AbstractElkLayoutExtension {
         
         BREAKDOWN_DIAGRAM_FEATURES.forEach((diagram, treeMapping) -> {
             CAPELLA_RULES.addEdgeRule(ext -> diagram.equals(ext.getDiagramDescrName()), (edge, ext) -> {
-                var edgeMapping = ext.getElementMapping(edge).getName();
-                if (treeMapping.equals(edgeMapping)) {
+                if (ext.isMappingNamed(edge, treeMapping)) {
                     ext.flipEdge(edge);
                 }
             });
@@ -279,7 +280,7 @@ public class CapellaElkLayoutExtension extends AbstractElkLayoutExtension {
         String mapping = BREAKDOWN_DIAGRAM_FEATURES.get(getDiagramDescrName());
         if (mapping != null) {
             getLayoutMapping().getLayoutGraph().getContainedEdges().stream()
-                .filter(edge -> mapping.equals(getElementMapping(edge).getName()))
+                .filter(edge -> isMappingNamed(edge, mapping))
                 .forEach(CapellaElkLayoutExtension::centerEdgeOnXEnd);
         }
     }

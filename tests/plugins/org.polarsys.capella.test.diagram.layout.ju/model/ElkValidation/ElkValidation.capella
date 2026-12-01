@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!--Capella_Version_6.1.0-->
+<!--Capella_Version_7.0.1-->
 <org.polarsys.capella.core.data.capellamodeller:Project xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:libraries="http://www.polarsys.org/capella/common/libraries/7.0.0"
     xmlns:org.polarsys.capella.core.data.capellacommon="http://www.polarsys.org/capella/core/common/7.0.0"
@@ -65,7 +65,17 @@
                 source="#ce964d5d-1874-4558-9d16-4eb3094dce9b"/>
             <ownedFunctionalExchanges xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchange"
                 id="85d0a81d-8007-4ccb-a0fa-9e4231cdb746" name="Interaction 2" target="#78c8313c-a0ba-4bb1-9ccd-6cdfe5e63cd8"
-                source="#ae85ebf5-5f0d-4dca-bd72-1b091c4015fa"/>
+                source="#ae85ebf5-5f0d-4dca-bd72-1b091c4015fa">
+              <ownedConstraints xsi:type="org.polarsys.capella.core.data.capellacore:Constraint"
+                  id="0a6c77a7-2709-4c88-9436-d6f5628fa13d" name="Edge target edge"
+                  constrainedElements="#85d0a81d-8007-4ccb-a0fa-9e4231cdb746">
+                <ownedSpecification xsi:type="org.polarsys.capella.core.data.information.datavalue:OpaqueExpression"
+                    id="38276b47-be99-4cde-858a-afdcb1296d9c">
+                  <bodies></bodies>
+                  <languages>capella:linkedText</languages>
+                </ownedSpecification>
+              </ownedConstraints>
+            </ownedFunctionalExchanges>
           </ownedFunctions>
         </ownedOperationalActivities>
       </ownedFunctionPkg>
