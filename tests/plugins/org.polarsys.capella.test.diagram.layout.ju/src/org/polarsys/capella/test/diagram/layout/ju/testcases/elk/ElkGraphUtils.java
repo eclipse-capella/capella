@@ -19,11 +19,13 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.eclipse.core.runtime.NullProgressMonitor;
 import org.eclipse.elk.core.options.CoreOptions;
 import org.eclipse.elk.core.service.LayoutConnectorsService;
 import org.eclipse.elk.core.service.LayoutMapping;
+import org.eclipse.elk.graph.ElkEdge;
 import org.eclipse.elk.graph.ElkGraphPackage;
 import org.eclipse.elk.graph.ElkNode;
 import org.eclipse.elk.graph.properties.IProperty;
@@ -97,7 +99,6 @@ public class ElkGraphUtils {
       return false;
     }
   }
-  
 
   public static ElkNode cleanGraph(ElkNode root) {
     
@@ -111,8 +112,26 @@ public class ElkGraphUtils {
 
     // Write missing/fix identifiers into the graph.
     GraphIdentifierGenerator.forGraph(root).assertValid().assertExists().assertUnique().execute();
-    
+
+    // Serialization is not supported for VirtualEdgeToEdge
+    removeVirtualEdgeToEdge(root);
+
     return root;
+  }
+
+  private static void removeVirtualEdgeToEdge(ElkNode root) {
+    streamAllEdges(root).forEach(edge -> edge.getProperties() // not an ELK property
+        .removeIf(pair -> "org.eclipse.sirius.diagram.elk.edge.split" //$NON-NLS-1$
+            .equals(pair.getKey().getId())));
+  }
+
+  private static Stream<ElkEdge> streamAllEdges(ElkNode root) {
+    // We collect contained edges with source port and target port with the same parent.
+    Stream<ElkEdge> nodes = root.getContainedEdges().stream();
+
+    // We recursively collect them for each child
+    Stream<ElkEdge> childrenNodes = root.getChildren().stream().flatMap(child -> streamAllEdges(child));
+    return Stream.concat(nodes, childrenNodes);
   }
 
   private static void removeProperty(ElkNode it, IProperty<?> key) {

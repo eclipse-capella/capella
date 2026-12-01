@@ -1,20 +1,20 @@
 graph _OAIB__Root_Operational_Activity_graph
-layout [ size: 740, 135 ]
+layout [ size: 892, 126 ]
 nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
 hierarchyHandling: INCLUDE_CHILDREN
 algorithm: org.eclipse.elk.layered
-spacing.edgeLabel: 0
-edgeLabels.sideSelection: ALWAYS_DOWN
-spacing.portPort: 13
-edgeRouting: ORTHOGONAL
-nodePlacement.bk.fixedAlignment: BALANCED
-spacing.edgeNodeBetweenLayers: 20
-spacing.edgeEdge: 5
 elk.direction: RIGHT
+spacing.edgeLabel: 0
+nodePlacement.bk.fixedAlignment: BALANCED
+edgeRouting: ORTHOGONAL
+spacing.edgeEdge: 5
+spacing.portPort: 13
+spacing.edgeNodeBetweenLayers: 20
+edgeLabels.sideSelection: ALWAYS_DOWN
 noLayout: true
 node OperationalActivity_2_2 {
 	layout [
-		position: 20, 47
+		position: 457, 20
 		size: 146, 72
 	]
 	nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
@@ -30,7 +30,7 @@ node OperationalActivity_2_2 {
 }
 node OperationalActivity_2_3 {
 	layout [
-		position: 590, 47
+		position: 192, 20
 		size: 146, 72
 	]
 	nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
@@ -46,7 +46,7 @@ node OperationalActivity_2_3 {
 }
 node OperationalActivity_3 {
 	layout [
-		position: 305, 20
+		position: 742, 50
 		size: 146, 72
 	]
 	nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
@@ -60,51 +60,96 @@ node OperationalActivity_3 {
 		nodeLabels.placement: "[H_CENTER, V_TOP, INSIDE]"
 	}
 }
+node Edge_target_edge {
+	layout [
+		position: 20, 61
+		size: 101, 42
+	]
+	nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
+	hierarchyHandling: INCLUDE_CHILDREN
+	nodeSize.minimum: "(10.0,10.0)"
+	label L7: "Edge target edge" {
+		layout [
+			position: 1, 1
+			size: 101, 16
+		]
+		nodeLabels.placement: "[H_CENTER, V_CENTER, INSIDE]"
+	}
+}
+node virtualNodeForEdgeToEdgeCase {
+	layout [
+		position: 162, 84
+		size: 1, 1
+	]
+	nodeSize.constraints: "[]"
+	hierarchyHandling: INCLUDE_CHILDREN
+}
 edge E1: OperationalActivity_2_3 -> OperationalActivity_2_2 {
 	layout [
 		section ES1 [
-			start: 590, 99
-			end: 168, 99
-			bends: 570, 99 | 570, 115 | 188, 115 | 188, 99
+			start: 340, 60
+			end: 457, 60
 		]
 	]
 	label L1: "O Interaction 1" {
 		layout [
-			position: 339, 116
+			position: 360, 61
 			size: 77, 16
 		]
 		edgeLabels.placement: CENTER
 	}
 }
-edge E2: OperationalActivity_3 -> OperationalActivity_2_3 {
+edge E2: OperationalActivity_3 -> virtualNodeForEdgeToEdgeCase {
 	layout [
 		section ES2 [
-			start: 453, 60
-			end: 590, 76
-			bends: 570, 60 | 570, 76
+			start: 742, 101
+			end: 162, 84
+			bends: 162, 101
 		]
 	]
+	priority: 10
+	priority.straightness: 10
 	label L2: "O Interaction 2" {
 		layout [
-			position: 473, 61
+			position: 356, 102
 			size: 77, 16
 		]
 		edgeLabels.placement: CENTER
 	}
 }
-edge E3: OperationalActivity_2_2 -> OperationalActivity_3 {
+edge E3: virtualNodeForEdgeToEdgeCase -> OperationalActivity_2_3 {
 	layout [
 		section ES3 [
-			start: 168, 76
-			end: 305, 60
-			bends: 188, 76 | 188, 60
+			start: 162, 84
+			end: 192, 60
+			bends: 162, 60
+		]
+	]
+	priority: 10
+	priority.straightness: 10
+	priority.direction: 10
+}
+edge E4: OperationalActivity_2_2 -> OperationalActivity_3 {
+	layout [
+		section ES4 [
+			start: 605, 60
+			end: 742, 79
+			bends: 722, 60 | 722, 79
 		]
 	]
 	label L3: "O Interaction 1" {
 		layout [
-			position: 208, 61
+			position: 625, 61
 			size: 77, 16
 		]
 		edgeLabels.placement: CENTER
 	}
+}
+edge E5: Edge_target_edge -> virtualNodeForEdgeToEdgeCase {
+	layout [
+		section ES5 [
+			start: 121, 84
+			end: 162, 84
+		]
+	]
 }
