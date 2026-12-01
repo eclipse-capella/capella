@@ -1,16 +1,16 @@
 graph _COC__OperationalCapability_1_graph
-layout [ size: 465, 318 ]
+layout [ size: 465, 322 ]
 hierarchyHandling: INCLUDE_CHILDREN
 nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
 algorithm: org.eclipse.elk.layered
-nodePlacement.bk.fixedAlignment: BALANCED
-elk.direction: RIGHT
 edgeLabels.sideSelection: ALWAYS_DOWN
-spacing.edgeNodeBetweenLayers: 20
-edgeRouting: ORTHOGONAL
-spacing.edgeLabel: 0
-spacing.edgeEdge: 5
+elk.direction: RIGHT
 spacing.portPort: 13
+spacing.edgeEdge: 5
+spacing.edgeLabel: 0
+spacing.edgeNodeBetweenLayers: 20
+nodePlacement.bk.fixedAlignment: BALANCED
+edgeRouting: ORTHOGONAL
 noLayout: true
 node OActor_2 {
 	layout [
@@ -47,7 +47,7 @@ node OEntity_1 {
 node Root_Capability {
 	layout [
 		position: 375, 168
-		size: 70, 46
+		size: 70, 50
 	]
 	hierarchyHandling: INCLUDE_CHILDREN
 	nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
@@ -55,7 +55,7 @@ node Root_Capability {
 	label L5: "Root Capability" {
 		layout [
 			size: 71, 14
-			position: 0, 47
+			position: 0, 51
 		]
 		nodeLabels.placement: "[H_CENTER, V_BOTTOM, OUTSIDE]"
 	}
@@ -63,14 +63,14 @@ node Root_Capability {
 node OperationalCapability_3 {
 	layout [
 		position: 375, 257
-		size: 70, 46
+		size: 70, 50
 	]
 	hierarchyHandling: INCLUDE_CHILDREN
 	nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
 	nodeSize.minimum: "(10.0,10.0)"
 	label L6: "OperationalCapability 3" {
 		layout [
-			position: -20, 47
+			position: -20, 51
 			size: 110, 14
 		]
 		nodeLabels.placement: "[H_CENTER, V_BOTTOM, OUTSIDE]"
@@ -79,14 +79,14 @@ node OperationalCapability_3 {
 node OperationalCapability_1 {
 	layout [
 		position: 43, 131
-		size: 70, 46
+		size: 70, 72
 	]
 	hierarchyHandling: INCLUDE_CHILDREN
 	nodeSize.constraints: "[PORTS, NODE_LABELS, MINIMUM_SIZE]"
 	nodeSize.minimum: "(10.0,10.0)"
 	label L7: "OperationalCapability 1" {
 		layout [
-			position: -23, 47
+			position: -23, 73
 			size: 117, 14
 		]
 		nodeLabels.placement: "[H_CENTER, V_BOTTOM, OUTSIDE]"
@@ -95,32 +95,32 @@ node OperationalCapability_1 {
 edge E1: OperationalCapability_1 -> OActor_2 {
 	layout [
 		section ES1 [
-			start: 105, 156
-			end: 187, 141
-			bends: 166, 156 | 166, 141
+			start: 105, 164
+			end: 187, 145
+			bends: 166, 164 | 166, 145
 		]
 	]
 }
 edge E2: OperationalCapability_1 -> OEntity_1 {
 	layout [
 		section ES2 [
-			start: 104, 146
-			end: 187, 54
-			bends: 156, 146 | 156, 54
+			start: 103, 151
+			end: 187, 57
+			bends: 156, 151 | 156, 57
 		]
 	]
 }
 edge E3: OperationalCapability_1 -> Root_Capability {
 	layout [
 		section ES3 [
-			start: 96, 165
-			end: 378, 189
-			bends: 166, 165 | 166, 189
+			start: 102, 177
+			end: 379, 196
+			bends: 166, 177 | 166, 196
 		]
 	]
 	label L1: "« e »" {
 		layout [
-			position: 241, 190
+			position: 247, 197
 			size: 23, 14
 		]
 		edgeLabels.placement: CENTER
@@ -129,14 +129,14 @@ edge E3: OperationalCapability_1 -> Root_Capability {
 edge E4: OperationalCapability_1 -> OperationalCapability_3 {
 	layout [
 		section ES4 [
-			start: 85, 175
-			end: 377, 277
-			bends: 156, 175 | 156, 277
+			start: 88, 190
+			end: 379, 285
+			bends: 156, 190 | 156, 285
 		]
 	]
 	label L2: "« i »" {
 		layout [
-			position: 235, 278
+			position: 241, 286
 			size: 20, 14
 		]
 		edgeLabels.placement: CENTER
