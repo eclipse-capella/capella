@@ -128,31 +128,31 @@
 										<copy file="logback.xml" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/win32/win32/x86_64/capella/configuration/logback.xml" ></copy>
 										<!--  Copy the Linux JRE into the product -->
 										<copy todir="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/x86_64/capella/jre" includeEmptyDirs="yes">
-											<fileset dir="../../../linuxJRE/jre">
+											<fileset dir="${jre.linux.x86_64.path}">
 												<include name="**/*" />
 											</fileset>
 										</copy>
 										<!--  Copy the Linux aarch64 JRE into the product -->
 										<copy todir="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/aarch64/capella/jre" includeEmptyDirs="yes">
-											<fileset dir="../../../linux-aarch64JRE/jre">
+											<fileset dir="${jre.linux.aarch64.path}">
 												<include name="**/*" />
 											</fileset>
 										</copy>
 										<!--  Copy the Mac x86_64 JRE into the product -->
 										<copy todir="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/x86_64/Capella.app/Contents/jre" includeEmptyDirs="yes">
-											<fileset dir="../../../macJRE/jre">
+											<fileset dir="${jre.macosx.x86_64.path}">
 												<include name="**/*" />
 											</fileset>
 										</copy>
 										<!--  Copy the Mac arch64 JRE into the product -->
 										<copy todir="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/aarch64/Capella.app/Contents/jre" includeEmptyDirs="yes">
-											<fileset dir="../../../mac-aarch64JRE/jre">
+											<fileset dir="${jre.macosx.aarch64.path}">
 												<include name="**/*" />
 											</fileset>
 										</copy>
 										<!--  Copy the Windows JRE into the product -->
 										<copy todir="${project.build.directory}/products/org.polarsys.capella.rcp.product/win32/win32/x86_64/capella/jre" includeEmptyDirs="yes">
-											<fileset dir="../../../winJRE/jre">
+											<fileset dir="${jre.win32.x86_64.path}">
 												<include name="**/*" />
 											</fileset>
 										</copy>
@@ -171,19 +171,19 @@
 										<property name="product.platform" value="${tycho.env.osgi.os}/${tycho.env.osgi.ws}/${tycho.env.osgi.arch}"/>
 										<property name="product.directory" value="${project.build.directory}/products/${project.artifactId}/${product.platform}"/>
 										<!-- Select the JRE directory matching the local platform. -->
-										<condition property="product.jre.source" value="linuxJRE">
+										<condition property="product.jre.source" value="${jre.linux.x86_64.path}">
 											<equals arg1="${product.platform}" arg2="linux/gtk/x86_64"/>
 										</condition>
-										<condition property="product.jre.source" value="linux-aarch64JRE">
+										<condition property="product.jre.source" value="${jre.linux.aarch64.path}">
 											<equals arg1="${product.platform}" arg2="linux/gtk/aarch64"/>
 										</condition>
-										<condition property="product.jre.source" value="macJRE">
+										<condition property="product.jre.source" value="${jre.macosx.x86_64.path}">
 											<equals arg1="${product.platform}" arg2="macosx/cocoa/x86_64"/>
 										</condition>
-										<condition property="product.jre.source" value="mac-aarch64JRE">
+										<condition property="product.jre.source" value="${jre.macosx.aarch64.path}">
 											<equals arg1="${product.platform}" arg2="macosx/cocoa/aarch64"/>
 										</condition>
-										<condition property="product.jre.source" value="winJRE">
+										<condition property="product.jre.source" value="${jre.win32.x86_64.path}">
 											<equals arg1="${product.platform}" arg2="win32/win32/x86_64"/>
 										</condition>
 										<condition property="product.eclipse.directory" value="Capella.app/Contents/Eclipse" else="capella">
@@ -200,7 +200,7 @@
 										<copy file="../../features/org.polarsys.capella.rcp/epl-2.0.html" tofile="${product.directory}/${product.eclipse.directory}/epl-2.0.html" overwrite="true"/>
 										<copy file="logback.xml" tofile="${product.directory}/${product.eclipse.directory}/configuration/logback.xml"/>
 										<copy todir="${product.directory}/${product.jre.directory}" includeEmptyDirs="yes">
-											<fileset dir="../../../${product.jre.source}/jre">
+											<fileset dir="${product.jre.source}">
 												<include name="**/*"/>
 											</fileset>
 										</copy>
