@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:concern="http://www.eclipse.org/sirius/diagram/description/concern/1.1.0" xmlns:description="http://www.eclipse.org/sirius/description/1.1.0" xmlns:description_1="http://www.eclipse.org/sirius/diagram/sequence/description/2.0.0" xmlns:description_2="http://www.eclipse.org/sirius/diagram/description/1.1.0" xmlns:description_3="http://www.eclipse.org/sirius/table/description/1.1.0" xmlns:diagram="http://www.eclipse.org/sirius/diagram/1.1.0" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:filter="http://www.eclipse.org/sirius/diagram/description/filter/1.1.0" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.3/notation" xmlns:org.polarsys.capella.core.data.capellacommon="http://www.polarsys.org/capella/core/common/7.0.0" xmlns:org.polarsys.capella.core.data.capellacore="http://www.polarsys.org/capella/core/core/7.0.0" xmlns:org.polarsys.capella.core.data.cs="http://www.polarsys.org/capella/core/cs/7.0.0" xmlns:org.polarsys.capella.core.data.ctx="http://www.polarsys.org/capella/core/ctx/7.0.0" xmlns:org.polarsys.capella.core.data.epbs="http://www.polarsys.org/capella/core/epbs/7.0.0" xmlns:org.polarsys.capella.core.data.fa="http://www.polarsys.org/capella/core/fa/7.0.0" xmlns:org.polarsys.capella.core.data.information="http://www.polarsys.org/capella/core/information/7.0.0" xmlns:org.polarsys.capella.core.data.information.datatype="http://www.polarsys.org/capella/core/information/datatype/7.0.0" xmlns:org.polarsys.capella.core.data.information.datavalue="http://www.polarsys.org/capella/core/information/datavalue/7.0.0" xmlns:org.polarsys.capella.core.data.interaction="http://www.polarsys.org/capella/core/interaction/7.0.0" xmlns:org.polarsys.capella.core.data.la="http://www.polarsys.org/capella/core/la/7.0.0" xmlns:org.polarsys.capella.core.data.oa="http://www.polarsys.org/capella/core/oa/7.0.0" xmlns:org.polarsys.capella.core.data.pa="http://www.polarsys.org/capella/core/pa/7.0.0" xmlns:sequence="http://www.eclipse.org/sirius/diagram/sequence/2.0.0" xmlns:style="http://www.eclipse.org/sirius/diagram/description/style/1.1.0" xmlns:table="http://www.eclipse.org/sirius/table/1.1.0" xmlns:viewpoint="http://www.eclipse.org/sirius/1.1.0" xsi:schemaLocation="http://www.eclipse.org/sirius/diagram/description/concern/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description/concern http://www.eclipse.org/sirius/description/1.1.0 http://www.eclipse.org/sirius/1.1.0#//description http://www.eclipse.org/sirius/diagram/sequence/description/2.0.0 http://www.eclipse.org/sirius/diagram/sequence/2.0.0#//description http://www.eclipse.org/sirius/diagram/description/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description http://www.eclipse.org/sirius/table/description/1.1.0 http://www.eclipse.org/sirius/table/1.1.0#//description http://www.eclipse.org/sirius/diagram/description/filter/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description/filter http://www.polarsys.org/capella/core/information/datatype/7.0.0 http://www.polarsys.org/capella/core/information/7.0.0#//datatype http://www.polarsys.org/capella/core/information/datavalue/7.0.0 http://www.polarsys.org/capella/core/information/7.0.0#//datavalue http://www.eclipse.org/sirius/diagram/description/style/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description/style">
-  <viewpoint:DAnalysis uid="_uvtqENLGEd6Vfu18JJxfmA" selectedViews="_vaJuMNLGEd6Vfu18JJxfmA _vr3wUNLGEd6Vfu18JJxfmA _vwfKkNLGEd6Vfu18JJxfmA _v1tBwNLGEd6Vfu18JJxfmA _v5k1INLGEd6Vfu18JJxfmA _v9JtkNLGEd6Vfu18JJxfmA _9McIcI2tEeOnP4_fXL-3Fw" version="15.4.1.202403191723">
+  <viewpoint:DAnalysis uid="_uvtqENLGEd6Vfu18JJxfmA" selectedViews="_vaJuMNLGEd6Vfu18JJxfmA _vr3wUNLGEd6Vfu18JJxfmA _vwfKkNLGEd6Vfu18JJxfmA _v1tBwNLGEd6Vfu18JJxfmA _v5k1INLGEd6Vfu18JJxfmA _v9JtkNLGEd6Vfu18JJxfmA _9McIcI2tEeOnP4_fXL-3Fw" version="15.4.16.202610070916">
     <semanticResources>In-Flight%20Entertainment%20System.capella</semanticResources>
     <semanticResources>In-Flight%20Entertainment%20System.afm</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_vaJuMNLGEd6Vfu18JJxfmA">
@@ -226,7 +226,7 @@
         <description xmi:type="description_2:DiagramDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Data%20Flow%20Blank']"/>
         <target xmi:type="org.polarsys.capella.core.data.la:LogicalFunction" href="In-Flight%20Entertainment%20System.capella#cbe07842-a67d-488a-bf29-5b46d3369c15"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_yYhrenjqEea__MYrXGSERA" name="[LAB] IFE System - All Components, CEs" repPath="#_IGYnAKCeEeStTrLYjHtDEw" changeId="1672988576810">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_yYhrenjqEea__MYrXGSERA" name="[LAB] IFE System - All Components, CEs" repPath="#_IGYnAKCeEeStTrLYjHtDEw" changeId="1796204840748">
         <description xmi:type="description_2:DiagramDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']"/>
         <target xmi:type="org.polarsys.capella.core.data.la:LogicalComponent" href="In-Flight%20Entertainment%20System.capella#724d6db9-9175-450b-8f05-023fcffec79c"/>
       </ownedRepresentationDescriptors>
@@ -271,7 +271,7 @@
         <description xmi:type="description_2:DiagramDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Data%20Flow%20Blank']"/>
         <target xmi:type="org.polarsys.capella.core.data.la:LogicalFunction" href="In-Flight%20Entertainment%20System.capella#81d017bc-85ca-4bcd-acc9-51423542c61e"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_yYhrgHjqEea__MYrXGSERA" name="[LAB] [BUILD] All Components, Functions, CEs, FEs" repPath="#_LaAX0K_cEeSD6doWwrg-qw" changeId="1734619627234">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_yYhrgHjqEea__MYrXGSERA" name="[LAB] [BUILD] All Components, Functions, CEs, FEs" repPath="#_LaAX0K_cEeSD6doWwrg-qw" changeId="1796204845252">
         <eAnnotations xmi:type="description:DAnnotation" uid="_BuTEYLytEeipSPLI1LNf8g" source="http://www.polarsys.org/capella/core/NotVisibleInDoc"/>
         <eAnnotations xmi:type="description:DAnnotation" uid="_BuTEYbytEeipSPLI1LNf8g" source="http://www.polarsys.org/capella/dannotation/ContextualElements">
           <references xmi:type="org.polarsys.capella.core.data.la:LogicalComponent" href="In-Flight%20Entertainment%20System.capella#11e922f1-192b-43a5-9060-f935c26998a5"/>
@@ -575,11 +575,11 @@
         <description xmi:type="description_2:DiagramDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Path%20Description']"/>
         <target xmi:type="org.polarsys.capella.core.data.cs:PhysicalPath" href="In-Flight%20Entertainment%20System.capella#fdc63ce0-6f1d-44f6-942e-8d414a8df2e7"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_DfOdkI3lEe2nyLof_ew_HA" name="[PDFB] Perform remote diagnostic" repPath="#_DfHv4I3lEe2nyLof_ew_HA" changeId="1705593175095">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_DfOdkI3lEe2nyLof_ew_HA" name="[PDFB] Perform remote diagnostic" repPath="#_DfHv4I3lEe2nyLof_ew_HA" changeId="1796204872795">
         <description xmi:type="description_2:DiagramDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Data%20Flow%20Blank']"/>
         <target xmi:type="org.polarsys.capella.core.data.pa:PhysicalFunction" href="In-Flight%20Entertainment%20System.capella#f46f4ddc-51cc-4b2c-ba6c-d9e8c0bae8ea"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_A5h-II4bEe2nyLof_ew_HA" name="[PAB] Remote diagnostic equipment SW" repPath="#_A5gI8I4bEe2nyLof_ew_HA" changeId="1734619627234">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_A5h-II4bEe2nyLof_ew_HA" name="[PAB] Remote diagnostic equipment SW" repPath="#_A5gI8I4bEe2nyLof_ew_HA" changeId="1796204873284">
         <eAnnotations xmi:type="description:DAnnotation" uid="_A5jzUI4bEe2nyLof_ew_HA" source="https://www.polarsys.org/capella/dannotation/DesactivatedFilters">
           <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_A5kaYI4bEe2nyLof_ew_HA" key="hide.computed.component.exchanges.filter" value="true"/>
           <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_A5kaYY4bEe2nyLof_ew_HA" key="hide.computed.physical.links.filter" value="true"/>
@@ -38350,22 +38350,6 @@
           <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_tOTqCrkKEeSBQ7y8sEdlcw" id="(0.5,0.5)"/>
           <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_tOTqC7kKEeSBQ7y8sEdlcw" id="(0.5,0.5)"/>
         </edges>
-        <edges xmi:type="notation:Edge" xmi:id="_yWMUYLkLEeSBQ7y8sEdlcw" type="4001" element="_lzz6sooOEeaQmcRqIfTB6w" source="_yWMUULkLEeSBQ7y8sEdlcw" target="_yWMUWLkLEeSBQ7y8sEdlcw">
-          <children xmi:type="notation:Node" xmi:id="_yWMUZLkLEeSBQ7y8sEdlcw" type="6001">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="__-tufvMIEeydSr6ObOBcfA" y="9"/>
-          </children>
-          <children xmi:type="notation:Node" xmi:id="_yWMUZrkLEeSBQ7y8sEdlcw" type="6002">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_yWMUZ7kLEeSBQ7y8sEdlcw" y="10"/>
-          </children>
-          <children xmi:type="notation:Node" xmi:id="_yWMUaLkLEeSBQ7y8sEdlcw" type="6003">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_yWMUabkLEeSBQ7y8sEdlcw" y="10"/>
-          </children>
-          <styles xmi:type="notation:ConnectorStyle" xmi:id="_yWMUYbkLEeSBQ7y8sEdlcw"/>
-          <styles xmi:type="notation:FontStyle" xmi:id="_yWMUYrkLEeSBQ7y8sEdlcw" fontColor="9914954" fontName="Segoe UI" fontHeight="8"/>
-          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_yWMUY7kLEeSBQ7y8sEdlcw" points="[-5, 0, 111, 0]$[-111, 0, 5, 0]"/>
-          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_yWMUarkLEeSBQ7y8sEdlcw" id="(0.5,0.5)"/>
-          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_yWMUa7kLEeSBQ7y8sEdlcw" id="(0.5,0.5)"/>
-        </edges>
         <edges xmi:type="notation:Edge" xmi:id="__pXFgLkJEeSBQ7y8sEdlcw" type="4001" element="_lzwQUooOEeaQmcRqIfTB6w" source="__pXFcLkJEeSBQ7y8sEdlcw" target="__pXFeLkJEeSBQ7y8sEdlcw">
           <children xmi:type="notation:Node" xmi:id="__pXFhLkJEeSBQ7y8sEdlcw" type="6001">
             <layoutConstraint xmi:type="notation:Bounds" xmi:id="__-tuhPMIEeydSr6ObOBcfA" x="3" y="10"/>
@@ -38429,6 +38413,22 @@
           <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_6cXmw7kKEeSBQ7y8sEdlcw" points="[0, 5, 500, 4]$[0, 45, 500, 44]$[-500, 45, 0, 44]$[-500, 6, 0, 5]"/>
           <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_6cXmyrkKEeSBQ7y8sEdlcw" id="(0.5,0.5)"/>
           <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_6cXmy7kKEeSBQ7y8sEdlcw" id="(0.5,0.5)"/>
+        </edges>
+        <edges xmi:type="notation:Edge" xmi:id="_XkGWMO41EfGjbMdqhAkXkw" type="4001" element="_XjzbQu41EfGjbMdqhAkXkw" source="_yWMUWLkLEeSBQ7y8sEdlcw" target="_yWMUULkLEeSBQ7y8sEdlcw">
+          <children xmi:type="notation:Node" xmi:id="_XkLOsO41EfGjbMdqhAkXkw" type="6001">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_XkLOse41EfGjbMdqhAkXkw" y="-10"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_XkND4O41EfGjbMdqhAkXkw" type="6002">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_XkND4e41EfGjbMdqhAkXkw" y="10"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_XkND4u41EfGjbMdqhAkXkw" type="6003">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_XkND4-41EfGjbMdqhAkXkw" y="10"/>
+          </children>
+          <styles xmi:type="notation:ConnectorStyle" xmi:id="_XkGWMe41EfGjbMdqhAkXkw" jumpLinkStatus="Above" jumpLinkType="Tunnel"/>
+          <styles xmi:type="notation:FontStyle" xmi:id="_XkGWMu41EfGjbMdqhAkXkw" fontColor="9914954" fontName="Segoe UI" fontHeight="8"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_XkGWM-41EfGjbMdqhAkXkw" points="[5, 0, -111, 0]$[111, 0, -5, 0]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_XkO5EO41EfGjbMdqhAkXkw" id="(0.5,0.5)"/>
+          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_XkO5Ee41EfGjbMdqhAkXkw" id="(0.5,0.5)"/>
         </edges>
       </data>
     </ownedAnnotationEntries>
@@ -38577,7 +38577,7 @@
             </ownedStyle>
             <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@containerMappings[name='LAB%20Logical%20Component']/@borderedNodeMappings[name='LAB%20ComponentPort']"/>
           </ownedBorderedNodes>
-          <ownedBorderedNodes xmi:type="diagram:DNode" uid="_lymZwooOEeaQmcRqIfTB6w" name="CP 4" outgoingEdges="_lzz6sooOEeaQmcRqIfTB6w" width="1" height="1">
+          <ownedBorderedNodes xmi:type="diagram:DNode" uid="_lymZwooOEeaQmcRqIfTB6w" name="CP 4" incomingEdges="_XjzbQu41EfGjbMdqhAkXkw" width="1" height="1">
             <target xmi:type="org.polarsys.capella.core.data.fa:ComponentPort" href="In-Flight%20Entertainment%20System.capella#c781fc0c-fbb5-489e-83dc-1def672b03b4"/>
             <semanticElements xmi:type="org.polarsys.capella.core.data.fa:ComponentPort" href="In-Flight%20Entertainment%20System.capella#c781fc0c-fbb5-489e-83dc-1def672b03b4"/>
             <graphicalFilters xmi:type="diagram:HideLabelFilter" uid="_lynA0YoOEeaQmcRqIfTB6w"/>
@@ -38797,7 +38797,7 @@
             </ownedStyle>
             <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@containerMappings[name='LAB%20Logical%20Component']/@borderedNodeMappings[name='LAB%20ComponentPort']"/>
           </ownedBorderedNodes>
-          <ownedBorderedNodes xmi:type="diagram:DNode" uid="_ly0cMYoOEeaQmcRqIfTB6w" name="CP 5" incomingEdges="_lzz6sooOEeaQmcRqIfTB6w" width="1" height="1">
+          <ownedBorderedNodes xmi:type="diagram:DNode" uid="_ly0cMYoOEeaQmcRqIfTB6w" name="CP 5" outgoingEdges="_XjzbQu41EfGjbMdqhAkXkw" width="1" height="1">
             <target xmi:type="org.polarsys.capella.core.data.fa:ComponentPort" href="In-Flight%20Entertainment%20System.capella#a61aa702-5251-4a4b-9661-acea2aa9becc"/>
             <semanticElements xmi:type="org.polarsys.capella.core.data.fa:ComponentPort" href="In-Flight%20Entertainment%20System.capella#a61aa702-5251-4a4b-9661-acea2aa9becc"/>
             <graphicalFilters xmi:type="diagram:HideLabelFilter" uid="_ly1DQIoOEeaQmcRqIfTB6w"/>
@@ -39050,15 +39050,6 @@
       </ownedStyle>
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='LAB%20DataFlow%20between%20Logical%20Components']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_lzz6sooOEeaQmcRqIfTB6w" name="Commands" sourceNode="_lymZwooOEeaQmcRqIfTB6w" targetNode="_ly0cMYoOEeaQmcRqIfTB6w">
-      <target xmi:type="org.polarsys.capella.core.data.fa:ComponentExchange" href="In-Flight%20Entertainment%20System.capella#f58a16a1-6663-4750-904e-0ba8249d58ea"/>
-      <semanticElements xmi:type="org.polarsys.capella.core.data.fa:ComponentExchange" href="In-Flight%20Entertainment%20System.capella#f58a16a1-6663-4750-904e-0ba8249d58ea"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_9YWJKPMIEeydSr6ObOBcfA" targetArrow="NoDecoration" centered="Both" strokeColor="74,74,151">
-        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='LAB%20DataFlow%20between%20Logical%20Components']/@conditionnalStyles.3/@style"/>
-        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_9YWJKfMIEeydSr6ObOBcfA" labelColor="74,74,151"/>
-      </ownedStyle>
-      <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='LAB%20DataFlow%20between%20Logical%20Components']"/>
-    </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_lz0hwooOEeaQmcRqIfTB6w" name="Streaming Protocol" sourceNode="_lypdEooOEeaQmcRqIfTB6w" targetNode="_lyx_8YoOEeaQmcRqIfTB6w">
       <target xmi:type="org.polarsys.capella.core.data.fa:ComponentExchange" href="In-Flight%20Entertainment%20System.capella#96228350-a898-47ba-83c1-66abdbfecb36"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:ComponentExchange" href="In-Flight%20Entertainment%20System.capella#96228350-a898-47ba-83c1-66abdbfecb36"/>
@@ -39066,6 +39057,15 @@
         <customFeatures>routingStyle</customFeatures>
         <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='LAB%20DataFlow%20between%20Logical%20Components']/@conditionnalStyles.3/@style"/>
         <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_9YWwNfMIEeydSr6ObOBcfA" labelColor="74,74,151"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='LAB%20DataFlow%20between%20Logical%20Components']"/>
+    </ownedDiagramElements>
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_XjzbQu41EfGjbMdqhAkXkw" name="Commands" sourceNode="_ly0cMYoOEeaQmcRqIfTB6w" targetNode="_lymZwooOEeaQmcRqIfTB6w">
+      <target xmi:type="org.polarsys.capella.core.data.fa:ComponentExchange" href="In-Flight%20Entertainment%20System.capella#f58a16a1-6663-4750-904e-0ba8249d58ea"/>
+      <semanticElements xmi:type="org.polarsys.capella.core.data.fa:ComponentExchange" href="In-Flight%20Entertainment%20System.capella#f58a16a1-6663-4750-904e-0ba8249d58ea"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_Xj0CUO41EfGjbMdqhAkXkw" targetArrow="NoDecoration" centered="Both" strokeColor="74,74,151">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='LAB%20DataFlow%20between%20Logical%20Components']/@conditionnalStyles.3/@style"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_Xj0CUe41EfGjbMdqhAkXkw" labelColor="74,74,151"/>
       </ownedStyle>
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='LAB%20DataFlow%20between%20Logical%20Components']"/>
     </ownedDiagramElements>
@@ -54724,22 +54724,6 @@
           <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_n265JbkLEeSBQ7y8sEdlcw" id="(0.5,0.5)"/>
           <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_n265JrkLEeSBQ7y8sEdlcw" id="(0.5,0.5)"/>
         </edges>
-        <edges xmi:type="notation:Edge" xmi:id="_yUtGoLkLEeSBQ7y8sEdlcw" type="4001" element="_l8hx0YoOEeaQmcRqIfTB6w" source="_yUtGmLkLEeSBQ7y8sEdlcw" target="_yUtGkLkLEeSBQ7y8sEdlcw">
-          <children xmi:type="notation:Node" xmi:id="_yUtGpLkLEeSBQ7y8sEdlcw" type="6001">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_yUtGpbkLEeSBQ7y8sEdlcw" y="-10"/>
-          </children>
-          <children xmi:type="notation:Node" xmi:id="_yUtGprkLEeSBQ7y8sEdlcw" type="6002">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_yUtGp7kLEeSBQ7y8sEdlcw" y="10"/>
-          </children>
-          <children xmi:type="notation:Node" xmi:id="_yUtGqLkLEeSBQ7y8sEdlcw" type="6003">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_yUtGqbkLEeSBQ7y8sEdlcw" y="10"/>
-          </children>
-          <styles xmi:type="notation:ConnectorStyle" xmi:id="_yUtGobkLEeSBQ7y8sEdlcw"/>
-          <styles xmi:type="notation:FontStyle" xmi:id="_yUtGorkLEeSBQ7y8sEdlcw" fontColor="9914954" fontHeight="8"/>
-          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_yUtGo7kLEeSBQ7y8sEdlcw" points="[-5, -1, 385, 39]$[-385, -40, 5, 0]"/>
-          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_yUtGqrkLEeSBQ7y8sEdlcw" id="(0.5,0.5)"/>
-          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_yUtGq7kLEeSBQ7y8sEdlcw" id="(0.5,0.5)"/>
-        </edges>
         <edges xmi:type="notation:Edge" xmi:id="_8dzQVbIiEeSu9-F8hTsjMA" type="4001" element="_l-Jic4oOEeaQmcRqIfTB6w" source="_8dpfULIiEeSu9-F8hTsjMA" target="_-PnxILFPEeSsWZm7HcO6OQ">
           <children xmi:type="notation:Node" xmi:id="_8dzQWbIiEeSu9-F8hTsjMA" type="6001">
             <layoutConstraint xmi:type="notation:Bounds" xmi:id="_8dzQWrIiEeSu9-F8hTsjMA" y="-10"/>
@@ -56100,6 +56084,22 @@
           <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_faA-XrkLEeSBQ7y8sEdlcw" id="(0.5,0.5)"/>
           <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_faA-X7kLEeSBQ7y8sEdlcw" id="(0.5,0.5)"/>
         </edges>
+        <edges xmi:type="notation:Edge" xmi:id="_YPQMAO41EfGjbMdqhAkXkw" type="4001" element="_YN_AsO41EfGjbMdqhAkXkw" source="_yUtGkLkLEeSBQ7y8sEdlcw" target="_yUtGmLkLEeSBQ7y8sEdlcw">
+          <children xmi:type="notation:Node" xmi:id="_YPQMBO41EfGjbMdqhAkXkw" type="6001">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_YPQMBe41EfGjbMdqhAkXkw" y="-10"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_YPQMBu41EfGjbMdqhAkXkw" type="6002">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_YPQMB-41EfGjbMdqhAkXkw" y="10"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_YPQMCO41EfGjbMdqhAkXkw" type="6003">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_YPQMCe41EfGjbMdqhAkXkw" y="10"/>
+          </children>
+          <styles xmi:type="notation:ConnectorStyle" xmi:id="_YPQMAe41EfGjbMdqhAkXkw" jumpLinkStatus="Above" jumpLinkType="Tunnel"/>
+          <styles xmi:type="notation:FontStyle" xmi:id="_YPQMAu41EfGjbMdqhAkXkw" fontColor="9914954" fontName="Segoe UI" fontHeight="8"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_YPQMA-41EfGjbMdqhAkXkw" points="[5, 0, -385, -40]$[385, 39, -5, -1]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_YPQMCu41EfGjbMdqhAkXkw" id="(0.5,0.5)"/>
+          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_YPQMC-41EfGjbMdqhAkXkw" id="(0.5,0.5)"/>
+        </edges>
       </data>
     </ownedAnnotationEntries>
     <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_9c6x4F0yEeWkZ_o8eLtPuQ" source="DANNOTATION_CUSTOMIZATION_KEY">
@@ -56255,7 +56255,7 @@
           </ownedStyle>
           <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@containerMappings[name='LAB%20Logical%20Component']/@borderedNodeMappings[name='LAB%20ComponentPort']"/>
         </ownedBorderedNodes>
-        <ownedBorderedNodes xmi:type="diagram:DNode" uid="_l8gjsIoOEeaQmcRqIfTB6w" name="CP 5" outgoingEdges="_mDR6EooOEeaQmcRqIfTB6w" incomingEdges="_l8hx0YoOEeaQmcRqIfTB6w" width="1" height="1">
+        <ownedBorderedNodes xmi:type="diagram:DNode" uid="_l8gjsIoOEeaQmcRqIfTB6w" name="CP 5" outgoingEdges="_mDR6EooOEeaQmcRqIfTB6w _YN_AsO41EfGjbMdqhAkXkw" width="1" height="1">
           <target xmi:type="org.polarsys.capella.core.data.fa:ComponentPort" href="In-Flight%20Entertainment%20System.capella#a61aa702-5251-4a4b-9661-acea2aa9becc"/>
           <semanticElements xmi:type="org.polarsys.capella.core.data.fa:ComponentPort" href="In-Flight%20Entertainment%20System.capella#a61aa702-5251-4a4b-9661-acea2aa9becc"/>
           <graphicalFilters xmi:type="diagram:HideLabelFilter" uid="_l8hKwIoOEeaQmcRqIfTB6w"/>
@@ -57252,7 +57252,7 @@
           </ownedStyle>
           <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@containerMappings[name='LAB%20Logical%20Component']/@borderedNodeMappings[name='LAB%20ComponentPort']"/>
         </ownedBorderedNodes>
-        <ownedBorderedNodes xmi:type="diagram:DNode" uid="_l8hKwYoOEeaQmcRqIfTB6w" name="CP 4" outgoingEdges="_l8hx0YoOEeaQmcRqIfTB6w _mDNooIoOEeaQmcRqIfTB6w" width="1" height="1">
+        <ownedBorderedNodes xmi:type="diagram:DNode" uid="_l8hKwYoOEeaQmcRqIfTB6w" name="CP 4" outgoingEdges="_mDNooIoOEeaQmcRqIfTB6w" incomingEdges="_YN_AsO41EfGjbMdqhAkXkw" width="1" height="1">
           <target xmi:type="org.polarsys.capella.core.data.fa:ComponentPort" href="In-Flight%20Entertainment%20System.capella#c781fc0c-fbb5-489e-83dc-1def672b03b4"/>
           <semanticElements xmi:type="org.polarsys.capella.core.data.fa:ComponentPort" href="In-Flight%20Entertainment%20System.capella#c781fc0c-fbb5-489e-83dc-1def672b03b4"/>
           <graphicalFilters xmi:type="diagram:HideLabelFilter" uid="_l8hx0IoOEeaQmcRqIfTB6w"/>
@@ -58574,15 +58574,6 @@
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_l8adEIoOEeaQmcRqIfTB6w" targetArrow="NoDecoration" centered="Both" strokeColor="74,74,151">
         <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='LAB%20DataFlow%20between%20Logical%20Components']/@conditionnalStyles.3/@style"/>
         <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_l8adEYoOEeaQmcRqIfTB6w" labelColor="74,74,151"/>
-      </ownedStyle>
-      <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='LAB%20DataFlow%20between%20Logical%20Components']"/>
-    </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_l8hx0YoOEeaQmcRqIfTB6w" name="Commands" sourceNode="_l8hKwYoOEeaQmcRqIfTB6w" targetNode="_l8gjsIoOEeaQmcRqIfTB6w">
-      <target xmi:type="org.polarsys.capella.core.data.fa:ComponentExchange" href="In-Flight%20Entertainment%20System.capella#f58a16a1-6663-4750-904e-0ba8249d58ea"/>
-      <semanticElements xmi:type="org.polarsys.capella.core.data.fa:ComponentExchange" href="In-Flight%20Entertainment%20System.capella#f58a16a1-6663-4750-904e-0ba8249d58ea"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_l8hx0ooOEeaQmcRqIfTB6w" targetArrow="NoDecoration" centered="Both" strokeColor="74,74,151">
-        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='LAB%20DataFlow%20between%20Logical%20Components']/@conditionnalStyles.3/@style"/>
-        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_l8hx04oOEeaQmcRqIfTB6w" labelColor="74,74,151"/>
       </ownedStyle>
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='LAB%20DataFlow%20between%20Logical%20Components']"/>
     </ownedDiagramElements>
@@ -60148,6 +60139,15 @@
         <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_mDZO0ooOEeaQmcRqIfTB6w" showIcon="false"/>
       </ownedStyle>
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='LAB%20PortRealization%20FlowPort%20to%20ComponentPort']"/>
+    </ownedDiagramElements>
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_YN_AsO41EfGjbMdqhAkXkw" name="Commands" sourceNode="_l8gjsIoOEeaQmcRqIfTB6w" targetNode="_l8hKwYoOEeaQmcRqIfTB6w">
+      <target xmi:type="org.polarsys.capella.core.data.fa:ComponentExchange" href="In-Flight%20Entertainment%20System.capella#f58a16a1-6663-4750-904e-0ba8249d58ea"/>
+      <semanticElements xmi:type="org.polarsys.capella.core.data.fa:ComponentExchange" href="In-Flight%20Entertainment%20System.capella#f58a16a1-6663-4750-904e-0ba8249d58ea"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_YN_nwO41EfGjbMdqhAkXkw" targetArrow="NoDecoration" centered="Both" strokeColor="74,74,151">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='LAB%20DataFlow%20between%20Logical%20Components']/@conditionnalStyles.3/@style"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_YN_nwe41EfGjbMdqhAkXkw" labelColor="74,74,151"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='LAB%20DataFlow%20between%20Logical%20Components']"/>
     </ownedDiagramElements>
     <description xmi:type="description_2:DiagramDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']"/>
     <activatedFilters xmi:type="filter:CompositeFilterDescription" href="platform:/plugin/org.polarsys.kitalpha.ad.integration.sirius/description/ad.odesign#//@ownedViewpoints[name='ad']/@ownedRepresentations[name='AD%20diagram']/@filters[name='ModelExtensionFilter']"/>
@@ -158764,7 +158764,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_2:ContainerMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Data%20Flow%20Blank']/@defaultLayer/@containerMappings[name='PDFB_Function']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_U7v-0I3lEe2nyLof_ew_HA" name="FE1" sourceNode="_U7s7gI3lEe2nyLof_ew_HA" targetNode="_U7uwsY3lEe2nyLof_ew_HA" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_U7v-0I3lEe2nyLof_ew_HA" name="FE1" sourceNode="_U7s7gI3lEe2nyLof_ew_HA" targetNode="_U7uwsY3lEe2nyLof_ew_HA">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#c97cc795-07dd-45b2-b9bc-b875bb006d01"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#c97cc795-07dd-45b2-b9bc-b875bb006d01"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="In-Flight%20Entertainment%20System.capella#32b16a4d-6319-45c7-be3c-fb276e324a19"/>
@@ -158778,7 +158778,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Data%20Flow%20Blank']/@defaultLayer/@edgeMappings[name='PDFB_Exchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_VRZetI3lEe2nyLof_ew_HA" name="FE2.1" sourceNode="_VRY3oI3lEe2nyLof_ew_HA" targetNode="_VRZesI3lEe2nyLof_ew_HA" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_VRZetI3lEe2nyLof_ew_HA" name="FE2.1" sourceNode="_VRY3oI3lEe2nyLof_ew_HA" targetNode="_VRZesI3lEe2nyLof_ew_HA">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#904bdd67-1ec4-4243-85bf-b1ebe1b8db6e"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#904bdd67-1ec4-4243-85bf-b1ebe1b8db6e"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="In-Flight%20Entertainment%20System.capella#32b16a4d-6319-45c7-be3c-fb276e324a19"/>
@@ -158793,7 +158793,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Data%20Flow%20Blank']/@defaultLayer/@edgeMappings[name='PDFB_Exchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_ZN1fFo3lEe2nyLof_ew_HA" name="FE2.2" sourceNode="_ZN04AI3lEe2nyLof_ew_HA" targetNode="_ZN1fEo3lEe2nyLof_ew_HA" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_ZN1fFo3lEe2nyLof_ew_HA" name="FE2.2" sourceNode="_ZN04AI3lEe2nyLof_ew_HA" targetNode="_ZN1fEo3lEe2nyLof_ew_HA">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#89ac0547-79d3-41d4-a655-ba8d9da2468a"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#89ac0547-79d3-41d4-a655-ba8d9da2468a"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="In-Flight%20Entertainment%20System.capella#32b16a4d-6319-45c7-be3c-fb276e324a19"/>
@@ -158807,7 +158807,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Data%20Flow%20Blank']/@defaultLayer/@edgeMappings[name='PDFB_Exchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_kfINJY3lEe2nyLof_ew_HA" name="FE3.1" sourceNode="_kfHmEI3lEe2nyLof_ew_HA" targetNode="_kfINIY3lEe2nyLof_ew_HA" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_kfINJY3lEe2nyLof_ew_HA" name="FE3.1" sourceNode="_kfHmEI3lEe2nyLof_ew_HA" targetNode="_kfINIY3lEe2nyLof_ew_HA">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#8693abc6-1876-4fcb-870e-6f860cb09170"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#8693abc6-1876-4fcb-870e-6f860cb09170"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="In-Flight%20Entertainment%20System.capella#32b16a4d-6319-45c7-be3c-fb276e324a19"/>
@@ -158822,7 +158822,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Data%20Flow%20Blank']/@defaultLayer/@edgeMappings[name='PDFB_Exchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_k1SqZY3lEe2nyLof_ew_HA" name="FE3.2" sourceNode="_k1SDUI3lEe2nyLof_ew_HA" targetNode="_k1SqYY3lEe2nyLof_ew_HA" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_k1SqZY3lEe2nyLof_ew_HA" name="FE3.2" sourceNode="_k1SDUI3lEe2nyLof_ew_HA" targetNode="_k1SqYY3lEe2nyLof_ew_HA">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#84ea99c3-18a2-45ca-8ccc-14d43d9b6198"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#84ea99c3-18a2-45ca-8ccc-14d43d9b6198"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="In-Flight%20Entertainment%20System.capella#32b16a4d-6319-45c7-be3c-fb276e324a19"/>
@@ -158927,7 +158927,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_2:ContainerMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Data%20Flow%20Blank']/@defaultLayer/@containerMappings[name='PDFB_Function']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="__gWXw43lEe2nyLof_ew_HA" name="FE4" sourceNode="__gUikI3lEe2nyLof_ew_HA" targetNode="__gVwso3lEe2nyLof_ew_HA" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="__gWXw43lEe2nyLof_ew_HA" name="FE4" sourceNode="__gUikI3lEe2nyLof_ew_HA" targetNode="__gVwso3lEe2nyLof_ew_HA">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#c3fb0b2f-490d-478f-9ed9-f2a40f08da16"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#c3fb0b2f-490d-478f-9ed9-f2a40f08da16"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="In-Flight%20Entertainment%20System.capella#05185f6f-bb2c-489e-8492-70c6af579979"/>
@@ -158941,7 +158941,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Data%20Flow%20Blank']/@defaultLayer/@edgeMappings[name='PDFB_Exchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_KJmOZo3mEe2nyLof_ew_HA" name="FE5" sourceNode="_KJlnUI3mEe2nyLof_ew_HA" targetNode="_KJmOYo3mEe2nyLof_ew_HA" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_KJmOZo3mEe2nyLof_ew_HA" name="FE5" sourceNode="_KJlnUI3mEe2nyLof_ew_HA" targetNode="_KJmOYo3mEe2nyLof_ew_HA">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#82ae3980-a9fc-4922-a2a8-09de7b1461e4"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#82ae3980-a9fc-4922-a2a8-09de7b1461e4"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="In-Flight%20Entertainment%20System.capella#05185f6f-bb2c-489e-8492-70c6af579979"/>
@@ -158955,7 +158955,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Data%20Flow%20Blank']/@defaultLayer/@edgeMappings[name='PDFB_Exchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_KaNdQo3mEe2nyLof_ew_HA" name="FE6" sourceNode="_KaLoEI3mEe2nyLof_ew_HA" targetNode="_KaM2MY3mEe2nyLof_ew_HA" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_KaNdQo3mEe2nyLof_ew_HA" name="FE6" sourceNode="_KaLoEI3mEe2nyLof_ew_HA" targetNode="_KaM2MY3mEe2nyLof_ew_HA">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#f4101c8b-3a2f-4fb9-a4bf-9684035adba5"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#f4101c8b-3a2f-4fb9-a4bf-9684035adba5"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="In-Flight%20Entertainment%20System.capella#05185f6f-bb2c-489e-8492-70c6af579979"/>
@@ -159121,7 +159121,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_2:ContainerMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Data%20Flow%20Blank']/@defaultLayer/@containerMappings[name='PDFB_Function']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_07pvgI4dEe2nyLof_ew_HA" name="FE7" sourceNode="_07n6UI4dEe2nyLof_ew_HA" targetNode="_07ohYo4dEe2nyLof_ew_HA" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_07pvgI4dEe2nyLof_ew_HA" name="FE7" sourceNode="_07n6UI4dEe2nyLof_ew_HA" targetNode="_07ohYo4dEe2nyLof_ew_HA">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#b10feab0-81b4-4cdf-87a5-e06457ea6873"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#b10feab0-81b4-4cdf-87a5-e06457ea6873"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_07pvgY4dEe2nyLof_ew_HA" targetArrow="NoDecoration" centered="Both" strokeColor="9,92,46">
@@ -159132,7 +159132,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Data%20Flow%20Blank']/@defaultLayer/@edgeMappings[name='PDFB_Exchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_3peApY4dEe2nyLof_ew_HA" name="FE8" sourceNode="_3pdZkI4dEe2nyLof_ew_HA" targetNode="_3peAoY4dEe2nyLof_ew_HA" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_3peApY4dEe2nyLof_ew_HA" name="FE8" sourceNode="_3pdZkI4dEe2nyLof_ew_HA" targetNode="_3peAoY4dEe2nyLof_ew_HA">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#8fc4392b-c6b5-4f4d-a50d-ff2310de47ac"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#8fc4392b-c6b5-4f4d-a50d-ff2310de47ac"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="In-Flight%20Entertainment%20System.capella#1f19f470-fc3b-4bae-9f69-35f96bafa17d"/>
@@ -161059,7 +161059,7 @@
         <actualMapping xmi:type="description_2:NodeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Architecture%20Blank']/@defaultLayer/@nodeMappings[name='PAB_PhysicalFunction']"/>
       </ownedDiagramElements>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Mqj8MI4bEe2nyLof_ew_HA" name="FE1" sourceNode="_K4YM4I4bEe2nyLof_ew_HA" targetNode="_Mqd1kI4bEe2nyLof_ew_HA" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Mqj8MI4bEe2nyLof_ew_HA" name="FE1" sourceNode="_K4YM4I4bEe2nyLof_ew_HA" targetNode="_Mqd1kI4bEe2nyLof_ew_HA">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#c97cc795-07dd-45b2-b9bc-b875bb006d01"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#c97cc795-07dd-45b2-b9bc-b875bb006d01"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="In-Flight%20Entertainment%20System.capella#32b16a4d-6319-45c7-be3c-fb276e324a19"/>
@@ -161079,7 +161079,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='PAB_FunctionExchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_MqkjRI4bEe2nyLof_ew_HA" name="FE2.1" sourceNode="_Mqd1lI4bEe2nyLof_ew_HA" targetNode="_MqecpY4bEe2nyLof_ew_HA" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_MqkjRI4bEe2nyLof_ew_HA" name="FE2.1" sourceNode="_Mqd1lI4bEe2nyLof_ew_HA" targetNode="_MqecpY4bEe2nyLof_ew_HA">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#904bdd67-1ec4-4243-85bf-b1ebe1b8db6e"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#904bdd67-1ec4-4243-85bf-b1ebe1b8db6e"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="In-Flight%20Entertainment%20System.capella#32b16a4d-6319-45c7-be3c-fb276e324a19"/>
@@ -161100,7 +161100,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='PAB_FunctionExchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_MqlKVI4bEe2nyLof_ew_HA" name="FE2.2" sourceNode="_MqecoY4bEe2nyLof_ew_HA" targetNode="_MqfDtY4bEe2nyLof_ew_HA" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_MqlKVI4bEe2nyLof_ew_HA" name="FE2.2" sourceNode="_MqecoY4bEe2nyLof_ew_HA" targetNode="_MqfDtY4bEe2nyLof_ew_HA">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#89ac0547-79d3-41d4-a655-ba8d9da2468a"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#89ac0547-79d3-41d4-a655-ba8d9da2468a"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="In-Flight%20Entertainment%20System.capella#32b16a4d-6319-45c7-be3c-fb276e324a19"/>
@@ -161120,7 +161120,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='PAB_FunctionExchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_MqmYcI4bEe2nyLof_ew_HA" name="FE3.1" sourceNode="_MqfDsY4bEe2nyLof_ew_HA" targetNode="_MqfqxY4bEe2nyLof_ew_HA" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_MqmYcI4bEe2nyLof_ew_HA" name="FE3.1" sourceNode="_MqfDsY4bEe2nyLof_ew_HA" targetNode="_MqfqxY4bEe2nyLof_ew_HA">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#8693abc6-1876-4fcb-870e-6f860cb09170"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#8693abc6-1876-4fcb-870e-6f860cb09170"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="In-Flight%20Entertainment%20System.capella#32b16a4d-6319-45c7-be3c-fb276e324a19"/>
@@ -161141,7 +161141,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='PAB_FunctionExchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Mqm_gI4bEe2nyLof_ew_HA" name="FE3.2" sourceNode="_MqfqwY4bEe2nyLof_ew_HA" targetNode="_MqfqyY4bEe2nyLof_ew_HA" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Mqm_gI4bEe2nyLof_ew_HA" name="FE3.2" sourceNode="_MqfqwY4bEe2nyLof_ew_HA" targetNode="_MqfqyY4bEe2nyLof_ew_HA">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#84ea99c3-18a2-45ca-8ccc-14d43d9b6198"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#84ea99c3-18a2-45ca-8ccc-14d43d9b6198"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="In-Flight%20Entertainment%20System.capella#32b16a4d-6319-45c7-be3c-fb276e324a19"/>
@@ -161161,7 +161161,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='PAB_FunctionExchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Mqm_iY4bEe2nyLof_ew_HA" name="FE4" sourceNode="_MqgR044bEe2nyLof_ew_HA" targetNode="_Mqg4444bEe2nyLof_ew_HA" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Mqm_iY4bEe2nyLof_ew_HA" name="FE4" sourceNode="_MqgR044bEe2nyLof_ew_HA" targetNode="_Mqg4444bEe2nyLof_ew_HA">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#c3fb0b2f-490d-478f-9ed9-f2a40f08da16"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#c3fb0b2f-490d-478f-9ed9-f2a40f08da16"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="In-Flight%20Entertainment%20System.capella#05185f6f-bb2c-489e-8492-70c6af579979"/>
@@ -161181,7 +161181,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='PAB_FunctionExchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_MqnmmI4bEe2nyLof_ew_HA" name="FE5" sourceNode="_Mqhf8o4bEe2nyLof_ew_HA" targetNode="_MqiHAI4bEe2nyLof_ew_HA" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_MqnmmI4bEe2nyLof_ew_HA" name="FE5" sourceNode="_Mqhf8o4bEe2nyLof_ew_HA" targetNode="_MqiHAI4bEe2nyLof_ew_HA">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#82ae3980-a9fc-4922-a2a8-09de7b1461e4"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#82ae3980-a9fc-4922-a2a8-09de7b1461e4"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="In-Flight%20Entertainment%20System.capella#05185f6f-bb2c-489e-8492-70c6af579979"/>
@@ -161201,7 +161201,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_2:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='PAB_FunctionExchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_MqoNqI4bEe2nyLof_ew_HA" name="FE6" sourceNode="_MqiHBI4bEe2nyLof_ew_HA" targetNode="_MqiuEo4bEe2nyLof_ew_HA" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_MqoNqI4bEe2nyLof_ew_HA" name="FE6" sourceNode="_MqiHBI4bEe2nyLof_ew_HA" targetNode="_MqiuEo4bEe2nyLof_ew_HA">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#f4101c8b-3a2f-4fb9-a4bf-9684035adba5"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="In-Flight%20Entertainment%20System.capella#f4101c8b-3a2f-4fb9-a4bf-9684035adba5"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="In-Flight%20Entertainment%20System.capella#05185f6f-bb2c-489e-8492-70c6af579979"/>
