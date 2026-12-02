@@ -28,6 +28,7 @@
 		<cbi-version>1.5.4</cbi-version>
 		<rcptt-version>2.8.2</rcptt-version>
 		<rcptt-runner-version>2.8.2</rcptt-runner-version>
+		<enforcer-version>3.6.3</enforcer-version>
 		<build.is.local>false</build.is.local>
 
 		<!-- for tycho -->
@@ -35,6 +36,13 @@
 
 		<!-- for packaging -->
 		<eclipse-repo.url>https://download.eclipse.org/releases/2023-03/</eclipse-repo.url>
+		
+		<!-- The paths to the JRE(s) used for packaging the product during the build. -->
+		<jre.linux.x86_64.path>${maven.multiModuleProjectDirectory}/linuxJRE/jre</jre.linux.x86_64.path>
+		<jre.linux.aarch64.path>${maven.multiModuleProjectDirectory}/linux-aarch64JRE/jre</jre.linux.aarch64.path>
+		<jre.macosx.x86_64.path>${maven.multiModuleProjectDirectory}/macJRE/jre</jre.macosx.x86_64.path>
+		<jre.macosx.aarch64.path>${maven.multiModuleProjectDirectory}/mac-aarch64JRE/jre</jre.macosx.aarch64.path>
+		<jre.win32.x86_64.path>${maven.multiModuleProjectDirectory}/winJRE/jre</jre.win32.x86_64.path>
 
 		<!-- for junit -->
 		<capella-product-id>org.polarsys.capella.rcp.product</capella-product-id>
@@ -57,6 +65,11 @@
 
 	<build>
 		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-enforcer-plugin</artifactId>
+				<inherited>false</inherited>
+			</plugin>
 			<plugin>
 				<groupId>org.eclipse.tycho</groupId>
 				<artifactId>tycho-maven-plugin</artifactId>
@@ -134,6 +147,37 @@
 		</plugins>
 		<pluginManagement>
 			<plugins>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-enforcer-plugin</artifactId>
+					<version>${enforcer-version}</version>
+					<executions>
+						<execution>
+							<id>check-jre-presence</id>
+							<phase>validate</phase>
+							<inherited>false</inherited>
+							<goals>
+								<goal>enforce</goal>
+							</goals>
+							<configuration>
+								<rules>
+									<requireFilesExist>
+										<message>JRE directories required for product packaging are missing. Make sure to download and extract, or symbolic link to, the JRE installations at the root of the repository.</message>
+										<!-- Local builds require any one JRE; CI requires all five. -->
+										<satisfyAny>${build.is.local}</satisfyAny>
+										<files>
+											<file>${jre.linux.x86_64.path}</file>
+											<file>${jre.linux.aarch64.path}</file>
+											<file>${jre.macosx.x86_64.path}</file>
+											<file>${jre.macosx.aarch64.path}</file>
+											<file>${jre.win32.x86_64.path}</file>
+										</files>
+									</requireFilesExist>
+								</rules>
+							</configuration>
+						</execution>
+					</executions>
+				</plugin>
 				<plugin>
 					<groupId>org.eclipse.tycho</groupId>
 					<artifactId>target-platform-configuration</artifactId>
