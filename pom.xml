@@ -28,7 +28,6 @@
 		<cbi-version>1.5.4</cbi-version>
 		<rcptt-version>2.8.2</rcptt-version>
 		<rcptt-runner-version>2.8.2</rcptt-runner-version>
-		<sonar-version>3.3.0.603</sonar-version>
 
 		<!-- for tycho -->
 		<tycho.scmUrl>scm:git:https://github.com/eclipse-capella/capella.git</tycho.scmUrl>
