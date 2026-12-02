@@ -28,6 +28,7 @@
 		<cbi-version>1.5.4</cbi-version>
 		<rcptt-version>2.8.2</rcptt-version>
 		<rcptt-runner-version>2.8.2</rcptt-runner-version>
+		<build.is.local>false</build.is.local>
 
 		<!-- for tycho -->
 		<tycho.scmUrl>scm:git:https://github.com/eclipse-capella/capella.git</tycho.scmUrl>
@@ -290,6 +291,26 @@
 	</build>
 
 	<profiles>
+		<profile>
+			<id>local</id>
+			<properties>
+				<build.is.local>true</build.is.local>
+			</properties>
+			<build>
+				<pluginManagement>
+					<plugins>
+						<plugin>
+							<groupId>org.eclipse.tycho</groupId>
+							<artifactId>target-platform-configuration</artifactId>
+							<configuration>
+								<!-- An empty list lets Tycho select the running platform. -->
+								<environments combine.self="override"/>
+							</configuration>
+						</plugin>
+					</plugins>
+				</pluginManagement>
+			</build>
+		</profile>
 		<profile>
 			<id>macosx-jvm-flags</id>
 			<activation>
