@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:description="http://www.eclipse.org/sirius/description/1.1.0" xmlns:description_1="http://www.eclipse.org/sirius/diagram/description/1.1.0" xmlns:diagram="http://www.eclipse.org/sirius/diagram/1.1.0" xmlns:filter="http://www.eclipse.org/sirius/diagram/description/filter/1.1.0" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.3/notation" xmlns:org.polarsys.capella.core.data.pa="http://www.polarsys.org/capella/core/pa/7.0.0" xmlns:viewpoint="http://www.eclipse.org/sirius/1.1.0" xsi:schemaLocation="http://www.eclipse.org/sirius/description/1.1.0 http://www.eclipse.org/sirius/1.1.0#//description http://www.eclipse.org/sirius/diagram/description/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description http://www.eclipse.org/sirius/diagram/description/filter/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description/filter">
-  <viewpoint:DAnalysis uid="_fpvJYJ82EemCksxQS2dHoQ" selectedViews="_fq8qUJ82EemCksxQS2dHoQ _f6lo0J82EemCksxQS2dHoQ _f7x7oJ82EemCksxQS2dHoQ _f7x7oZ82EemCksxQS2dHoQ _f8FdoJ82EemCksxQS2dHoQ _f8OnkJ82EemCksxQS2dHoQ _f81EgJ82EemCksxQS2dHoQ" version="15.4.1.202403191723">
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:description="http://www.eclipse.org/sirius/description/1.1.0" xmlns:description_1="http://www.eclipse.org/sirius/diagram/description/1.1.0" xmlns:diagram="http://www.eclipse.org/sirius/diagram/1.1.0" xmlns:filter="http://www.eclipse.org/sirius/diagram/description/filter/1.1.0" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.3/notation" xmlns:org.polarsys.capella.core.data.pa="http://www.polarsys.org/capella/core/pa/7.0.0" xmlns:style="http://www.eclipse.org/sirius/diagram/description/style/1.1.0" xmlns:viewpoint="http://www.eclipse.org/sirius/1.1.0" xsi:schemaLocation="http://www.eclipse.org/sirius/description/1.1.0 http://www.eclipse.org/sirius/1.1.0#//description http://www.eclipse.org/sirius/diagram/description/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description http://www.eclipse.org/sirius/diagram/description/filter/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description/filter http://www.eclipse.org/sirius/diagram/description/style/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description/style">
+  <viewpoint:DAnalysis uid="_fpvJYJ82EemCksxQS2dHoQ" selectedViews="_fq8qUJ82EemCksxQS2dHoQ _f6lo0J82EemCksxQS2dHoQ _f7x7oJ82EemCksxQS2dHoQ _f7x7oZ82EemCksxQS2dHoQ _f8FdoJ82EemCksxQS2dHoQ _f8OnkJ82EemCksxQS2dHoQ _f81EgJ82EemCksxQS2dHoQ" version="15.4.16.202610070916">
     <semanticResources>SearchWithOptions.afm</semanticResources>
     <semanticResources>SearchWithOptions.capella</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_fq8qUJ82EemCksxQS2dHoQ">
@@ -11,7 +11,7 @@
     </ownedViews>
     <ownedViews xmi:type="viewpoint:DView" uid="_f7x7oJ82EemCksxQS2dHoQ">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_LNIs4583EemCksxQS2dHoQ" name="LookMeInDocumentation" repPath="#_LKAgYJ83EemCksxQS2dHoQ" changeId="1692714378880">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_LNIs4583EemCksxQS2dHoQ" documentation="&lt;p>Foo And Bar&lt;/p>&#xA;" name="LookMeInDocumentation" repPath="#_LKAgYJ83EemCksxQS2dHoQ" changeId="1796303283339">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Function%20Breakdown']"/>
         <target xmi:type="org.polarsys.capella.core.data.pa:PhysicalFunction" href="SearchWithOptions.capella#897dfc83-9919-4180-badf-9d6db6e824f4"/>
       </ownedRepresentationDescriptors>
@@ -35,9 +35,28 @@
     </ownedAnnotationEntries>
     <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_LPXhgJ83EemCksxQS2dHoQ" source="GMF_DIAGRAMS">
       <data xmi:type="notation:Diagram" xmi:id="_LPXhgZ83EemCksxQS2dHoQ" type="Sirius" element="_LKAgYJ83EemCksxQS2dHoQ" measurementUnit="Pixel">
+        <children xmi:type="notation:Node" xmi:id="_kqED0u8aEfGCPc0r9-CvLw" type="2001" element="_kp_yYO8aEfGCPc0r9-CvLw">
+          <children xmi:type="notation:Node" xmi:id="_kqED1e8aEfGCPc0r9-CvLw" type="5002">
+            <layoutConstraint xmi:type="notation:Location" xmi:id="_kqED1u8aEfGCPc0r9-CvLw" y="5"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_kqED1-8aEfGCPc0r9-CvLw" type="3003" element="_kqBnkO8aEfGCPc0r9-CvLw">
+            <styles xmi:type="notation:ShapeStyle" xmi:id="_kqED2O8aEfGCPc0r9-CvLw" fontName="Segoe UI"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_kqED2e8aEfGCPc0r9-CvLw"/>
+          </children>
+          <styles xmi:type="notation:ShapeStyle" xmi:id="_kqED0-8aEfGCPc0r9-CvLw" fontName="Segoe UI" fontHeight="8"/>
+          <layoutConstraint xmi:type="notation:Bounds" xmi:id="_kqED1O8aEfGCPc0r9-CvLw" x="440" y="180"/>
+        </children>
         <styles xmi:type="notation:DiagramStyle" xmi:id="_LPXhgp83EemCksxQS2dHoQ"/>
       </data>
     </ownedAnnotationEntries>
+    <ownedDiagramElements xmi:type="diagram:DNode" uid="_kp_yYO8aEfGCPc0r9-CvLw" name="PhysicalFunction 1" width="7" height="7" resizeKind="NSEW">
+      <target xmi:type="org.polarsys.capella.core.data.pa:PhysicalFunction" href="SearchWithOptions.capella#37ddca08-8a73-4164-ab6f-a6921db6d57a"/>
+      <semanticElements xmi:type="org.polarsys.capella.core.data.pa:PhysicalFunction" href="SearchWithOptions.capella#37ddca08-8a73-4164-ab6f-a6921db6d57a"/>
+      <ownedStyle xmi:type="diagram:Square" uid="_kqBnkO8aEfGCPc0r9-CvLw" borderSize="1" borderSizeComputationExpression="1" borderColor="9,92,46" labelPosition="node" width="-1" height="-1" color="197,255,166">
+        <description xmi:type="style:SquareDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Function%20Breakdown']/@defaultLayer/@nodeMappings[name='PFB_PhysicalFunction']/@style"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Function%20Breakdown']/@defaultLayer/@nodeMappings[name='PFB_PhysicalFunction']"/>
+    </ownedDiagramElements>
     <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Function%20Breakdown']"/>
     <activatedFilters xmi:type="filter:CompositeFilterDescription" href="platform:/plugin/org.polarsys.kitalpha.ad.integration.sirius/description/ad.odesign#//@ownedViewpoints[name='ad']/@ownedRepresentations[name='AD%20diagram']/@filters[name='ModelExtensionFilter']"/>
     <filterVariableHistory xmi:type="diagram:FilterVariableHistory" uid="_LLDCMJ83EemCksxQS2dHoQ"/>

@@ -223,6 +223,8 @@
           id="77d5f909-1186-4afb-866b-9db2f8d9f775" name="Physical Functions">
         <ownedPhysicalFunctions xsi:type="org.polarsys.capella.core.data.pa:PhysicalFunction"
             id="897dfc83-9919-4180-badf-9d6db6e824f4" name="Root Physical Function">
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.pa:PhysicalFunction"
+              id="37ddca08-8a73-4164-ab6f-a6921db6d57a" name="PhysicalFunction 1"/>
           <ownedFunctionRealizations xsi:type="org.polarsys.capella.core.data.fa:FunctionRealization"
               id="0666e009-518d-4ed5-ba28-dff2f3717091" targetElement="#e48ea81a-9989-4ea8-a03b-d4f6fbd8730a"
               sourceElement="#897dfc83-9919-4180-badf-9d6db6e824f4"/>
@@ -240,9 +242,14 @@
             name="Physical System" abstractType="#ef58d11c-acca-4245-9419-085bb065f501"/>
         <ownedPhysicalComponents xsi:type="org.polarsys.capella.core.data.pa:PhysicalComponent"
             id="ef58d11c-acca-4245-9419-085bb065f501" name="Physical System">
+          <ownedFeatures xsi:type="org.polarsys.capella.core.data.cs:Part" id="3fc0ae3b-6c6c-4136-9845-e7e2ada3d547"
+              name="LookMeInDescription" abstractType="#8f825152-8b3d-4b44-ba60-eddb061accfe"/>
           <ownedComponentRealizations xsi:type="org.polarsys.capella.core.data.cs:ComponentRealization"
               id="e9cd8f5d-54c6-4a1e-b411-274bf281427f" targetElement="#35b55f11-6d79-41f2-93a1-56669377cceb"
               sourceElement="#ef58d11c-acca-4245-9419-085bb065f501"/>
+          <ownedPhysicalComponents xsi:type="org.polarsys.capella.core.data.pa:PhysicalComponent"
+              id="8f825152-8b3d-4b44-ba60-eddb061accfe" description="&lt;p>Foo And Bar&lt;/p>&#xA;"
+              name="LookMeInDescription" nature="NODE"/>
         </ownedPhysicalComponents>
       </ownedPhysicalComponentPkg>
       <ownedLogicalArchitectureRealizations xsi:type="org.polarsys.capella.core.data.pa:LogicalArchitectureRealization"
