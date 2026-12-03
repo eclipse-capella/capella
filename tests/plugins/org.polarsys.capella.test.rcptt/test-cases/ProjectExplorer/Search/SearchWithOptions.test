@@ -6,8 +6,8 @@ Element-Type: testcase
 Element-Version: 3.0
 External-Reference: 
 Id: __hlMEJ8zEemSfqu8lzVLOw
-Runtime-Version: 2.5.0.201906250740
-Save-Time: 7/5/19 5:32 PM
+Runtime-Version: 2.7.4.202603251526
+Save-Time: 12/3/26, 4:27 PM
 Testcase-Type: ecl
 
 ------=_.content-0a7243a0-75d3-3d5f-9791-539de0e5b7ac
@@ -50,7 +50,7 @@ with [get-view "Project Explorer" | get-tree] {
         -path "SearchWithOptions/SearchWithOptions.aird/SearchWithOptions/Physical Architecture/Physical Functions/Root Physical Function/LookMeInDocumentation" 
         | get-property "getText()" | equals LookMeInDocumentation | verify-true
     get-item 
-        -path "SearchWithOptions/SearchWithOptions.aird/SearchWithOptions/Physical Architecture/LookMeInDescription" 
+        -path "SearchWithOptions/SearchWithOptions.aird/SearchWithOptions/Physical Architecture/Structure/Physical System/LookMeInDescription" 
         | get-property "getText()" | equals LookMeInDescription | verify-true
 }
 ------=_.content-0a7243a0-75d3-3d5f-9791-539de0e5b7ac--
