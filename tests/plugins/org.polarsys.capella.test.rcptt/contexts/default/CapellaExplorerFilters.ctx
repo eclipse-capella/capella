@@ -5,8 +5,8 @@ Element-Name: CapellaExplorerFilters
 Element-Type: context
 Element-Version: 2.0
 Id: _l_hsIAA_EeimXaiNP7dJhg
-Runtime-Version: 2.5.4.202208092355
-Save-Time: 2/21/23, 10:23 AM
+Runtime-Version: 2.7.4.202603251526
+Save-Time: 12/3/26, 9:44 AM
 
 ------=_.ecl.context-718f04b4-ed39-33e3-af62-0995e4561998
 Content-Type: text/ecl
@@ -36,6 +36,7 @@ with [get-window "Filters and Customization"] {
     get-item "Fragment Ends" | check
     get-item "Function Ports" | check
     get-item "Functional Chain Involvements" | check
+    get-item "Functional Chains" | uncheck
     get-item "Functional Exchanges" | check
     get-item "Interaction Operands" | check
     get-item "Interaction States" | check
@@ -46,8 +47,10 @@ with [get-window "Filters and Customization"] {
     get-item "Merged Scenario" | check
     get-item "Message Ends" | check
     get-item "Naming Rules" | uncheck
+    get-item "Operational Processes" | uncheck
     get-item "Parts" | check
     get-item "Physical Links" | check
+    get-item "Physical Paths" | uncheck
     get-item "Physical Path Involvements" | check
     get-item "Physical Ports" | check
     get-item "Property Value Packages" | check
