@@ -6,7 +6,8 @@ Element-Type: testcase
 Element-Version: 3.0
 External-Reference: 
 Id: _s0WTkLfUEea5ZpGbd-RfXw
-Save-Time: 3/25/21, 1:47 PM
+Runtime-Version: 2.7.4.202603251526
+Save-Time: 12/3/26, 11:56 AM
 Testcase-Type: ecl
 
 ------=_.description-216f885c-d591-38ce-8ea2-e4f8cb4d6ffa
@@ -203,24 +204,22 @@ get-view "Project Explorer" | get-tree
 
 
 with [get-editor "[LDFB] Root Logical Function"] {
-    with [get-diagram -index 1 | get-edit-part -name "[LDFB] Root Logical Function"] {
-        mouse-release 283 45 button1 524288 -height 389 -width 598
-        mouse-move 592 57 -height 389 -width 598
-    }
     with [get-palette | get-palette-entry "Logical Function"] {
-        mouse-move 29 15 button1 -height 23 -width 125
-        mouse-press 29 15 button1 -height 23 -width 125
-        mouse-release 29 15 button1 524288 -height 23 -width 125
+        mouse-move 62 11 -height 23 -width 125
+        mouse-press 62 11 button1 -height 23 -width 125
+        mouse-release 62 11 button1 -height 23 -width 125
     }
     with [get-diagram -index 1 | get-edit-part -name "[LDFB] Root Logical Function"] {
-        mouse-move 131 123 button1 CTRL -height 389 -width 598
+        mouse-move 131 123 -mask CTRL -height 389 -width 598
         mouse-press 131 123 button1 CTRL -height 389 -width 598
-        mouse-release 131 123 button1 786432 -height 389 -width 598
+        mouse-release 131 123 button1 CTRL -height 389 -width 598
+        get-edit-part -name "LogicalFunction 1"
     }
     with [get-diagram -index 1 | get-edit-part -name "[LDFB] Root Logical Function"] {
-        mouse-move 334 123 button1 CTRL -height 389 -width 598
+        mouse-move 334 123 -mask CTRL -height 389 -width 598
         mouse-press 334 123 button1 CTRL -height 389 -width 598
-        mouse-release 334 123 button1 786432 -height 389 -width 598
+        mouse-release 334 123 button1 CTRL -height 389 -width 598
+        get-edit-part -name "LogicalFunction 2"
     }
     get-diagram -index 1 | get-edit-part -name "[LDFB] Root Logical Function" | mouse-move 578 111 -height 389 
         -width 598
