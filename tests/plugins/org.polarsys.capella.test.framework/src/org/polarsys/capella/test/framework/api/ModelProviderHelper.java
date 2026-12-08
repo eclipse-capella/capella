@@ -16,6 +16,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 
+import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IResource;
 import org.eclipse.core.resources.IWorkspaceRoot;
@@ -24,10 +25,14 @@ import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IConfigurationElement;
 import org.eclipse.core.runtime.NullProgressMonitor;
 import org.eclipse.sirius.business.api.session.Session;
+import org.eclipse.sirius.business.api.session.SessionManager;
+import org.polarsys.capella.common.helpers.EcoreUtil2;
 import org.polarsys.capella.common.mdsofa.common.helper.ExtensionPointHelper;
 import org.polarsys.capella.common.mdsofa.common.helper.ProjectHelper;
+import org.polarsys.capella.core.model.handler.command.CapellaResourceHelper;
 import org.polarsys.capella.test.framework.CapellaTestFrameworkPlugin;
 import org.polarsys.capella.test.framework.helpers.GuiActions;
+import org.polarsys.capella.test.framework.helpers.IFileRequestor;
 import org.polarsys.capella.test.framework.helpers.IResourceHelpers;
 import org.polarsys.capella.test.framework.helpers.TestHelper;
 import org.polarsys.capella.test.framework.provider.ModelProvider;
@@ -121,13 +126,17 @@ public class ModelProviderHelper {
   }
 
   public void removeCapellaProject(String relativeModelPath, BasicTestArtefact artefact, boolean eraseProject) {
-    Session session = AbstractProvider.getExistingSessionForTestModel(relativeModelPath, artefact);
-    if (session.isOpen()) {
-      //GuiActions.saveSession(session);
+    IProject eclipseProject = AbstractProvider.getEclipseProjectForTestModel(relativeModelPath, artefact);
+    // Releasing a test model must not load a session just to discard it.
+    Session session = new IFileRequestor().search(eclipseProject, CapellaResourceHelper.AIRD_FILE_EXTENSION).stream()
+        .findFirst()
+        .map(EcoreUtil2::getURI)
+        .map(SessionManager.INSTANCE::getExistingSession)
+        .orElse(null);
+    if (session != null && session.isOpen()) {
       GuiActions.closeSession(session, false);
     }
 
-    IProject eclipseProject = AbstractProvider.getEclipseProjectForTestModel(relativeModelPath, artefact);
     try {
       if (eraseProject) {
         GuiActions.eraseEclipseProject(eclipseProject);
