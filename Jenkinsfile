@@ -83,7 +83,7 @@ spec:
 				script {
 					withEnv(['MAVEN_OPTS=-Xmx3g']) {
 						def sign = github.isPullRequest() ? '' : '-Psign'
-						def winSigner = github.isPullRequest() ? '' : '-Psign-windows'
+						def winSigner = '-Psign-windows'
 						sh "mvn clean verify -Pfull ${sign} ${winSigner}"
 					}
 				}
