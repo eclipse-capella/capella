@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2019, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2019, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -20,6 +20,9 @@ import org.eclipse.sirius.viewpoint.DRepresentationDescriptor;
 import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.widgets.Composite;
+import org.eclipse.ui.IPartListener;
+import org.eclipse.ui.IWorkbenchPage;
+import org.eclipse.ui.IWorkbenchPart;
 import org.eclipse.ui.views.properties.tabbed.TabbedPropertySheetPage;
 import org.eclipse.ui.views.properties.tabbed.TabbedPropertySheetWidgetFactory;
 import org.polarsys.capella.core.ui.properties.fields.AbstractSemanticField;
@@ -28,6 +31,7 @@ import org.polarsys.capella.core.ui.properties.richtext.fields.CapellaElementDes
 import org.polarsys.capella.core.ui.properties.richtext.fields.FallbackDescriptionGroup;
 import org.polarsys.capella.core.ui.properties.sections.AbstractSection;
 import org.polarsys.kitalpha.richtext.common.util.MDERichTextHelper;
+import org.polarsys.kitalpha.richtext.widget.editor.MDERichTextEditor;
 
 public abstract class DescriptionPropertySection extends AbstractSection {
 
@@ -38,6 +42,41 @@ public abstract class DescriptionPropertySection extends AbstractSection {
    */
   protected FallbackDescriptionGroup descriptionFallbackGroup;
 
+  private Composite descriptionParent;
+
+  private IWorkbenchPage workbenchPage;
+
+  private boolean sectionActive;
+
+  private final IPartListener editorListener = new IPartListener() {
+    @Override
+    public void partClosed(IWorkbenchPart part) {
+      if (part instanceof MDERichTextEditor) {
+        scheduleDescriptionRefresh();
+      }
+    }
+
+    @Override
+    public void partOpened(IWorkbenchPart part) {
+      // Nothing to do.
+    }
+
+    @Override
+    public void partActivated(IWorkbenchPart part) {
+      // Nothing to do.
+    }
+
+    @Override
+    public void partDeactivated(IWorkbenchPart part) {
+      // Nothing to do.
+    }
+
+    @Override
+    public void partBroughtToTop(IWorkbenchPart part) {
+      // Nothing to do.
+    }
+  };
+
   /**
    * @see org.eclipse.ui.views.properties.tabbed.ISection#createControls(org.eclipse.swt.widgets.Composite,
    *      org.eclipse.ui.views.properties.tabbed.TabbedPropertySheetPage)
@@ -45,10 +84,32 @@ public abstract class DescriptionPropertySection extends AbstractSection {
   @Override
   public void createContents(Composite parent, TabbedPropertySheetPage aTabbedPropertySheetPage) {
     super.createContents(parent, aTabbedPropertySheetPage);
+    descriptionParent = parent;
     createDescriptionWidget(getWidgetFactory(), parent);
+    if (descriptionGroup != null && !isDisplayedInWizard() && aTabbedPropertySheetPage != null
+        && aTabbedPropertySheetPage.getSite() != null) {
+      workbenchPage = aTabbedPropertySheetPage.getSite().getPage();
+      if (workbenchPage != null) {
+        workbenchPage.addPartListener(editorListener);
+      }
+    }
     if (parent.getParent().getLayoutData() instanceof GridData parentData) {
       parentData.widthHint = 200; // Required for extra space in Page of Sections
     }
+  }
+
+  private void scheduleDescriptionRefresh() {
+      if (!sectionActive || descriptionParent == null || descriptionParent.isDisposed()) {
+      return;
+    }
+    // Delay until the closed editor has been removed from the workbench editor list.
+    descriptionParent.getDisplay().asyncExec(() -> {
+        if (sectionActive && !descriptionParent.isDisposed() && descriptionParent.isVisible()
+          && descriptionGroup != null && workbenchPage != null
+          && !workbenchPage.getWorkbenchWindow().getWorkbench().isClosing()) {
+        refresh();
+      }
+    });
   }
 
   @Override
@@ -87,6 +148,10 @@ public abstract class DescriptionPropertySection extends AbstractSection {
    */
   @Override
   public void dispose() {
+    if (workbenchPage != null) {
+      workbenchPage.removePartListener(editorListener);
+      workbenchPage = null;
+    }
     super.dispose();
     if (null != descriptionGroup) {
       descriptionGroup.dispose();
@@ -113,6 +178,7 @@ public abstract class DescriptionPropertySection extends AbstractSection {
 
   @Override
   public void aboutToBeHidden() {
+    sectionActive = false;
     if (descriptionGroup != null) {
       descriptionGroup.aboutToBeHidden();
     }
@@ -121,6 +187,7 @@ public abstract class DescriptionPropertySection extends AbstractSection {
 
   @Override
   public void aboutToBeShown() {
+    sectionActive = true;
     if (descriptionGroup != null) {
       descriptionGroup.aboutToBeShown();
     }
