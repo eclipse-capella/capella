@@ -52,8 +52,9 @@ with [get-view Properties | get-group "" -index 1 | get-text-viewer] {
     set-caret-pos 1 27
     type-text ", how are you?"
     key-type Enter
-    key-type "M1+s"
 }
+
+get-editor "Project" | save-and-wait
 
 get-view "Project Explorer" | get-tree | select "Project/Project.aird/Project/System Analysis/Capabilities" 
     | get-menu "Add Capella Element/Capability" | click

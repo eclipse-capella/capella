@@ -5,8 +5,8 @@ Element-Name: CommonProcedures
 Element-Type: context
 Element-Version: 2.0
 Id: _0keAwAMFEeaSHsy4D5kUow
-Runtime-Version: 2.0.0.201506042314
-Save-Time: 12/12/16 10:20 AM
+Runtime-Version: 2.8.2.202610040452
+Save-Time: 12/11/26, 11:30 AM
 
 ------=_.ecl.context-718f04b4-ed39-33e3-af62-0995e4561998
 Content-Type: text/ecl
@@ -39,6 +39,15 @@ proc "create-project" [val projectName] {
 	    get-item $projectName | get-property "getItems().TreeItem[1].getText()" | equals [concat $projectName ".aird"] | verify-true
 	    get-item $projectName | get-property "getItems().TreeItem[2].getText()" | equals [concat $projectName ".capella"] | verify-true
 	}
+}
+
+// Saves the given editor/view once, then waits for its dirty state and background-save UI disablement to clear.
+proc "save-and-wait" [val editor -input] {
+    $editor | key-type "M1+s"
+    try -times 300 -delay 200 -command {
+        $editor | get-property dirty | equals false | verify-true
+        $editor | get-property enablement | equals true | verify-true
+    }
 }
 
 proc "clean-workspace-before-restart" {
