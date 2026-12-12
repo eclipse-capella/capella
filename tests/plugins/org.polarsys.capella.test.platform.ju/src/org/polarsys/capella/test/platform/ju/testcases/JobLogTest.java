@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2020, 2021 THALES GLOBAL SERVICES.
+ * Copyright (c) 2020, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -13,6 +13,7 @@
 package org.polarsys.capella.test.platform.ju.testcases;
 
 import java.util.ArrayList;
+import java.util.function.Predicate;
 
 import org.eclipse.core.resources.IMarker;
 import org.eclipse.core.runtime.CoreException;
@@ -59,6 +60,11 @@ public class JobLogTest extends BasicTestCase {
       e.printStackTrace();
     }
   }
+
+	@Override
+	protected Predicate<IStatus> getPredicateForExpectedLoggedErrors() {
+		return status -> Activator.PLUGIN_ID.equals(status.getPlugin());
+	}
 
   @Override
   public void test() throws Exception {
