@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2006, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2006, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.EventObject;
 import java.util.List;
+import java.util.Objects;
 
 import org.eclipse.emf.common.command.Command;
 import org.eclipse.emf.common.command.CommandStack;
@@ -30,52 +31,54 @@ import org.eclipse.jface.viewers.StructuredSelection;
 import org.polarsys.capella.common.platform.sirius.ted.SemanticEditingDomainFactory.SemanticEditingDomain;
 
 /**
- * A command stack listener used to retrieve elements created or relevant from the last command triggered on a command
+ * A {@link CommandStackListener} used to retrieve elements created or relevant from the last command triggered on a command
  * stack This listener triggers an event on the registered ICommandStackSelectionProvider
  */
 public class NavigatorCommandStackListener implements CommandStackListener {
   // Field is never null
   WeakReference<Command> mostRecent = new WeakReference<>(null);
 
-  ICommandStackSelectionProvider callback;
+  final ICommandStackMostRecentlyExecutedCommandInducesSelectionChangeListener listener;
 
-  public NavigatorCommandStackListener(ICommandStackSelectionProvider callback) {
-    this.callback = callback;
+  public NavigatorCommandStackListener(ICommandStackMostRecentlyExecutedCommandInducesSelectionChangeListener listener) {
+    this.listener = Objects.requireNonNull(listener);
   }
 
-  @Override
-  public void commandStackChanged(final EventObject event) {
+	@Override
+	public void commandStackChanged(final EventObject event) {
+		final Command mostRecentCommand = ((CommandStack) event.getSource()).getMostRecentCommand();
 
-    // Get the most recent command.
-    final Command mostRecentCommand = ((CommandStack) event.getSource()).getMostRecentCommand();
+		// We also get notified on rollbacks, so better verify if we've handled this
+		// command before.
+		// Not sure if this is the best solution.
+		if (mostRecent.get() != mostRecentCommand) {
+			mostRecent = new WeakReference<>(mostRecentCommand);
+		} else {
+			return;
+		}
 
-    // We also get notified on rollbacks, so better verify if we've handled this command before
-    // Not sure if this is the best solution.
-    if (mostRecent.get() != mostRecentCommand) {
-      mostRecent = new WeakReference<>(mostRecentCommand);
-    } else {
-      return;
-    }
+		if (isRelevant(mostRecentCommand)) {
+			handleCommandInducingSelectionChange(mostRecentCommand);
+		}
+	}
 
-    if (isRelevant(mostRecentCommand)) {
+	private void handleCommandInducingSelectionChange(final Command command) {
+		// Try to select the affected objects.
+		final Collection<?> affectedObjects = command.getAffectedObjects();
 
-      // Try to select the affected objects.
-      Collection<?> affectedObjects = mostRecentCommand.getAffectedObjects();
-      // Select and reveal objects.
-      if ((null != affectedObjects) && !affectedObjects.isEmpty()) {
-        Object selectedElement = affectedObjects.iterator().next();
-        // Take into account the first contained element, we don't want to select the other ones.
-        // For instance, when creating a property for a class, we don't want to select its min & max cards.
-        if (selectedElement != null) {
-          selectionChanged(new StructuredSelection(selectedElement));
-        }
-      }
-    }
-  }
-
-  protected void selectionChanged(ISelection selection) {
-    this.callback.commandStackSelectionChanged(selection);
-  }
+		// Select and reveal objects.
+		if ((null != affectedObjects) && !affectedObjects.isEmpty()) {
+			// Take into account the first affected element, we don't want to select the
+			// other ones.
+			// For instance, when creating a property for a class, we don't want to select
+			// its min & max cards.
+			final Object elementToSelect = affectedObjects.iterator().next();
+			if (elementToSelect != null) {
+				final ISelection newSelection = new StructuredSelection(elementToSelect);
+				this.listener.commandStackSelectionChanged(newSelection);
+			}
+		}
+	}
 
   /**
    * Handle Delete commands.
