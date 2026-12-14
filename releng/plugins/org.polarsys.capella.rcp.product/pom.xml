@@ -226,6 +226,8 @@
 								<signFile>${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/aarch64/Capella.app</signFile>
 							</signFiles>
 							<entitlements>${project.basedir}/application.entitlements</entitlements>
+							<retryLimit>5</retryLimit>
+							<retryTimer>60</retryTimer>
 							<timeoutMillis>900000</timeoutMillis>
 							<continueOnFail>false</continueOnFail>
 						</configuration>
