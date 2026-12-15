@@ -35,6 +35,10 @@ with [get-window "Replicable Elements"] {
         get-tree 
             | select "In-Flight Entertainment System/In-Flight Entertainment System/System Analysis/System Functions/Displayed VOD Movie Data"
         // Add suffix
+        // Wait for the toolbar enablement update after the selection change.
+        try -times 50 -delay 100 -command {
+            get-button "Add/remove suffix on elements" | get-property enablement -raw | equals true | verify-true
+        }
         get-button "Add/remove suffix on elements" | click
     }
     get-button OK | click
@@ -76,6 +80,10 @@ with [get-window "Replicable Elements"] {
         get-tree 
             | select "In-Flight Entertainment System/In-Flight Entertainment System/System Analysis/System Functions/Displayed VOD Movie Data [REC] [+SUFFIX]"
         // Remove suffix
+        // Wait for the toolbar enablement update after the selection change.
+        try -times 50 -delay 100 -command {
+            get-button "Add/remove suffix on elements" | get-property enablement -raw | equals true | verify-true
+        }
         get-button "Add/remove suffix on elements" | click
     }
     get-button OK | click
