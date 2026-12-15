@@ -198,6 +198,17 @@
 	</build>
 	<profiles>
 		<profile>
+			<id>nightly-sbom</id>
+			<activation>
+				<property>
+					<name>env.CAPELLA_RCP_SITE_URL</name>
+				</property>
+			</activation>
+			<properties>
+				<tycho.sbom.url>${env.CAPELLA_RCP_SITE_URL}</tycho.sbom.url>
+			</properties>
+		</profile>
+		<profile>
 			<id>sign</id>
 			<activation>
 				<property>

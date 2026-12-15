@@ -1,3 +1,8 @@
+def nightlyDirectory() {
+	def name = github.isPullRequest() ? "${BUILD_KEY}-${BRANCH_NAME}-${BUILD_ID}" : "${BRANCH_NAME}-${BUILD_ID}"
+	return name.replace('/', '-')
+}
+
 pipeline {
 	agent {
 		kubernetes {
@@ -81,7 +86,10 @@ spec:
 		stage('Build and Package') {
 			steps {
 				script {
-					withEnv(['MAVEN_OPTS=-Xmx3g']) {
+					// Only branch builds publish a stable nightly repository.
+					def siteDirectory = github.isPullRequest() ? nightlyDirectory() : BUILD_KEY
+					def site = "https://download.eclipse.org/capella/core/updates/nightly/${siteDirectory}/org.polarsys.capella.rcp.site/"
+					withEnv(['MAVEN_OPTS=-Xmx3g', "CAPELLA_RCP_SITE_URL=${site}"]) {
 						def sign = github.isPullRequest() ? '' : '-Psign'
 						def winSigner = github.isPullRequest() ? '' : '-Psign-windows'
 						sh "mvn clean verify -Pfull ${sign} ${winSigner}"
@@ -122,10 +130,8 @@ spec:
 		stage('Deploy to Nightly') {
       		steps {
 				script {		
-		    		def deploymentDirName = 
-		    			(github.isPullRequest() ? "${BUILD_KEY}-${BRANCH_NAME}-${BUILD_ID}" : "${BRANCH_NAME}-${BUILD_ID}")
-		    			.replaceAll('/','-')		
-		
+					def deploymentDirName = nightlyDirectory()
+
 					// Products
 					def productsDirectory = "${WORKSPACE}/releng/plugins/org.polarsys.capella.rcp.product/target/products"
 					deployer.capellaNightlyProduct("${productsDirectory}/capella-*-win32-*.zip", deploymentDirName)
