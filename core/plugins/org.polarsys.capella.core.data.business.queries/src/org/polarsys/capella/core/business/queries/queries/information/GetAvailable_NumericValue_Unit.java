@@ -47,11 +47,11 @@ public class GetAvailable_NumericValue_Unit extends AbstractQuery {
 
   /**
    * <p>
-   * Gets all the Units contained by the Value Package (and all of its sub-packages) of the current Element�s parent (can be a Component, a Component
+   * Gets all the Units contained by the Value Package (and all of its sub-packages) of the current Element's parent (can be a Component, a Component
    * Architecture Decomposition package, or a Component Architecture root package).
    * </p>
    * <p>
-   * All the Units contained by the Value Package (and all of its sub-packages) of the current Element�s parents hierarchy according to layer visibility and
+   * All the Units contained by the Value Package (and all of its sub-packages) of the current Element's parent hierarchy according to layer visibility and
    * multiple decomposition rules.
    * </p>
    * <p>
