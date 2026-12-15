@@ -285,6 +285,11 @@ spec:
 		stage('Sonar') {
 			steps {
 				script {
+					sh '''
+						if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+							git fetch --no-tags --unshallow origin || echo "Warning: Sonar may lack Git blame information"
+						fi
+					'''
 					sonar.runSonar("eclipse-capella_capella", "eclipse/capella", "sonarcloud-token-capella")
 				}
 			}
