@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2021 THALES GLOBAL SERVICES.
+ * Copyright (c) 2021, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -12,7 +12,10 @@
  *******************************************************************************/
 package org.polarsys.capella.test.migration.ju.fwk;
 
+import java.util.function.Predicate;
+
 import org.eclipse.core.resources.IFile;
+import org.eclipse.core.runtime.IStatus;
 import org.eclipse.core.runtime.Platform;
 import org.eclipse.emf.ecore.EFactory;
 import org.eclipse.emf.ecore.EObject;
@@ -40,6 +43,12 @@ public class EFactoryTest extends MigrationContributionTest {
   public void test() throws Exception {
     checkUncontributedNsUriChangedSamePrefixRaiseError();
     checkContributedNsUriChangedSamePrefix();
+  }
+  
+  @Override
+  protected Predicate<IStatus> getPredicateForExpectedLoggedErrors() {
+    return status -> status.getPlugin().equals(org.polarsys.capella.core.platform.sirius.ui.actions.CapellaActionsActivator.PLUGIN_ID)
+        && status.getMessage().equals(Messages.CapellaSessionHelper_MissingExtensions_Message);
   }
 
   /**
