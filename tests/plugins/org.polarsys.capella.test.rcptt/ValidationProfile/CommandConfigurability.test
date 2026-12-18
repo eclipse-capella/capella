@@ -61,11 +61,6 @@ with [get-window Preferences] {
 	get-group "Displayable Capella Concepts" | get-property enablement | equals true | verify-true
 }
 
-get-window Preferences | get-tree | select "Capella/SCM"
-with [get-window Preferences] {
-	get-group "Synchronization with Local File System" | get-property enablement | equals true | verify-true
-}
-
 get-window Preferences | get-tree | select "Capella/Transfer Viewer"
 with [get-window Preferences] {
     get-group "Multiple Selection Dialog" | get-property enablement | equals true | verify-true
@@ -155,11 +150,6 @@ get-window Preferences | get-tree | select "Capella/Project Explorer"
 with [get-window Preferences] {
 	get-group "Displayable Capella Concepts" | get-button Project | get-property enablement | equals false | verify-true
 	get-group "Displayable Capella Concepts" | get-property enablement | equals false | verify-true
-}
-
-get-window Preferences | get-tree | select "Capella/SCM"
-with [get-window Preferences] {
-	get-group "Synchronization with Local File System" | get-property enablement | equals false | verify-true
 }
 
 get-window Preferences | get-tree | select "Capella/Transfer Viewer"

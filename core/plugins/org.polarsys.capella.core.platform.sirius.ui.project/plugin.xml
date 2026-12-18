@@ -111,37 +111,6 @@
       </commonWizard>
    </extension>
    <extension
-         point="org.eclipse.core.runtime.preferences">
-      <initializer
-            class="org.polarsys.capella.core.platform.sirius.ui.project.internal.preferences.PreferencesInitializer">
-      </initializer>
-   </extension>
-   <extension
-         point="org.eclipse.ui.preferencePages">
-      <page
-            category="org.polarsys.capella.core.platform.sirius.ui.actions.Capella.page"
-            class="org.polarsys.capella.core.platform.sirius.ui.project.internal.preferences.ScmPreferencePage"
-            id="org.polarsys.capella.core.platform.sirius.ui.project.page1"
-            name="%SCM_Page_Name">
-      </page>
-   </extension>
-   
-      <extension
-         point="org.eclipse.ui.propertyPages">
-      <page
-            category="org.polarsys.capella.core.platform.sirius.ui.actions.Capella.page"
-            class="org.polarsys.capella.core.platform.sirius.ui.project.internal.preferences.ScmPreferencePage"
-            id="org.polarsys.capella.core.platform.sirius.ui.project.page1"
-            objectClass="org.eclipse.core.resources.IProject"
-            name="%SCM_Page_Name">
-            <enabledWhen>
-                 <reference definitionId="org.polarsys.capella.core.preferences.project.property.pages.visibilityExpression"/>
-            </enabledWhen>
-      </page>
-   </extension>
-   
-   
-   <extension
          point="org.polarsys.capella.core.preferences.capellaPreferences">
       <projectNature
             id="org.polarsys.capella.project.nature">
