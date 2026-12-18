@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2006, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2006, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -16,6 +16,7 @@ package org.polarsys.capella.core.model.helpers;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.eclipse.emf.ecore.EObject;
@@ -24,7 +25,6 @@ import org.polarsys.capella.core.data.capellacommon.AbstractState;
 import org.polarsys.capella.core.data.capellacommon.CapellacommonFactory;
 import org.polarsys.capella.core.data.capellacommon.FinalState;
 import org.polarsys.capella.core.data.capellacommon.Mode;
-import org.polarsys.capella.core.data.capellacommon.Pseudostate;
 import org.polarsys.capella.core.data.capellacommon.Region;
 import org.polarsys.capella.core.data.capellacommon.State;
 import org.polarsys.capella.core.data.fa.AbstractFunction;
@@ -34,6 +34,25 @@ import org.polarsys.capella.core.data.oa.OperationalCapability;
 import org.polarsys.capella.core.model.helpers.naming.NamingConstants;
 
 public class StateExt {
+
+  /**
+   * Ensures that the {@link AbstractState#eContainer() owning} {@link Region} of an {@link AbstractState}
+   * {@link Region#getInvolvedStates() involves} it, and that the region's {@link Region#eContainer() parent state} (if
+   * any) {@link AbstractState#getReferencedStates() it.
+   * 
+   * @param a
+   *          (non-{@code null}) {@link AbstractState}.
+   */
+  public static void initializeStateReferences(final AbstractState abstractState) {
+    Objects.requireNonNull(abstractState);
+
+    if (abstractState.eContainer() instanceof final Region owningRegion) {
+      owningRegion.getInvolvedStates().add(abstractState);
+      if (owningRegion.eContainer() instanceof final AbstractState owningSuperState) {
+        owningSuperState.getReferencedStates().add(abstractState);
+      }
+    }
+  }
 
   /**
    * Returns the first region of the given state and create one if none

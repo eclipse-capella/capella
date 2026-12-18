@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2006, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2006, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -15,6 +15,7 @@ package org.polarsys.capella.core.model.helpers.listeners;
 
 import org.eclipse.emf.edit.domain.EditingDomain;
 import org.eclipse.emf.transaction.ResourceSetListenerImpl;
+import org.eclipse.emf.transaction.TransactionalEditingDomain;
 import org.polarsys.capella.common.data.modellingcore.AbstractNamedElement;
 import org.polarsys.capella.common.ef.domain.IEditingDomainListener;
 import org.polarsys.capella.common.platform.sirius.ted.SemanticEditingDomainFactory.SemanticEditingDomain;
@@ -46,7 +47,9 @@ public class CapellaModelEditingDomainListener extends ResourceSetListenerImpl i
    */
   @Override
   public void disposedEditingDomain(EditingDomain editingDomain) {
-    // Do nothing
+    if (_dataListenerForAbstractStates != null && editingDomain instanceof final TransactionalEditingDomain transactionalEditingDomain) {
+      transactionalEditingDomain.removeResourceSetListener(_dataListenerForAbstractStates);
+    }
   }
 
   /**
@@ -76,12 +79,10 @@ public class CapellaModelEditingDomainListener extends ResourceSetListenerImpl i
   /**
    * loads the data listener
    */
-  private void loadDataListenerForAbstractStates(SemanticEditingDomain editingDomain) {
+  private void loadDataListenerForAbstractStates(final TransactionalEditingDomain transactionalEditingDomain) {
     if (_dataListenerForAbstractStates == null) {
-      if (editingDomain.getDataNotifier() != null) {
-        _dataListenerForAbstractStates = new CapellaModelDataListenerForAbstractStates();
-        editingDomain.getDataNotifier().addAdapter(AbstractNamedElement.class, _dataListenerForAbstractStates);
-      }
+      _dataListenerForAbstractStates = new CapellaModelDataListenerForAbstractStates();
+      transactionalEditingDomain.addResourceSetListener(_dataListenerForAbstractStates);
     }
   }
 
