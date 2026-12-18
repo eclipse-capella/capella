@@ -229,27 +229,6 @@ The checkbox &ldquo;'''Allow diagram opening'''&rdquo; specifies whether the dia
 The checkbox &ldquo;'''Perform a pre-validation'''&rdquo; specifies whether the refinement tool shall perform a set of elementary check verifying the source scenario are ready for refinement. It is strongly recommended to activate this option as well as the following one &ldquo;'''Stop Refinement on pre-validation error'''&rdquo;.
 
 
-== SCM ==
-
-[[Image:Images/6.2.%20Model%20preferences_html_3d6d7194.png|360x136px]]
-
-
-This section '''Capella / SCM preferences''' is related to the behaviour of Capella regarding the Software Configuration Management tool (e.g. Clearcase). The configuration option allows setting an automatic synchronization delay with the File System.
-
-
-{| border="1"
-|-
-| 
-[[Image:Images/6.2.%20Model%20preferences_html_3c78e109.png|48x48px]]
-
-
-| 
-Activating this configuration option is mandatory when working with Clearcase Dynamic Views, in order to be notified immediately of changes performed by other users.
-
-
-|}  
-
-
 == Transfer Viewer ==
 
 On the sub section of '''Capella / Transfer Viewer preferences''', it's recommended for huge models to disable the computation of labels for model elements which appear in the tree, it is also possible to allow the automatic expansion of trees in selection dialogs from Browse button in Properties view and also from Insert/Remove tool in diagram Palette.

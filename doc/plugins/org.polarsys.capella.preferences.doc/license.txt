@@ -27,7 +27,6 @@ logo_capella_big.png
 6.2. Model preferences_html_2ceba136.png
 6.2. Model preferences_html_3594092.png
 6.2. Model preferences_html_3c78e109.png
-6.2. Model preferences_html_3d6d7194.png
 6.2. Model preferences_html_3df4739.png
 6.2. Model preferences_html_497e9b20.png
 6.2. Model preferences_html_597b3feb.png

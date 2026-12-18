@@ -58,10 +58,6 @@ See dedicated User Manual section Advanced Management of Diagrams.
 
 Capella html documentation add-on generates too many external files in a SCM context. It is advised to run this generation outside a SCM context in order to avoid Capella ClearCase adapter freeze. However the result can be zipped and added to source control.
 
-Moreover, during documentation generation within workspace, one should temporally disable SCM synchronization delay in main toolbar \Window\Preferences\Capella\SCM.
-
-[[Image:Images/Perf_REC8.png|600x500px]]<br>
-
 
 
 == In clearcase SCM context, focus on snapshot view ==
