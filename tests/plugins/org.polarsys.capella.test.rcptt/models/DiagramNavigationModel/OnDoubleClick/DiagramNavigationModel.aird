@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:concern="http://www.eclipse.org/sirius/diagram/description/concern/1.1.0" xmlns:description="http://www.eclipse.org/sirius/description/1.1.0" xmlns:description_1="http://www.eclipse.org/sirius/diagram/description/1.1.0" xmlns:description_2="http://www.eclipse.org/sirius/diagram/sequence/description/2.0.0" xmlns:diagram="http://www.eclipse.org/sirius/diagram/1.1.0" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:filter="http://www.eclipse.org/sirius/diagram/description/filter/1.1.0" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.3/notation" xmlns:org.polarsys.capella.core.data.capellacommon="http://www.polarsys.org/capella/core/common/7.0.0" xmlns:org.polarsys.capella.core.data.cs="http://www.polarsys.org/capella/core/cs/7.0.0" xmlns:org.polarsys.capella.core.data.ctx="http://www.polarsys.org/capella/core/ctx/7.0.0" xmlns:org.polarsys.capella.core.data.fa="http://www.polarsys.org/capella/core/fa/7.0.0" xmlns:org.polarsys.capella.core.data.interaction="http://www.polarsys.org/capella/core/interaction/7.0.0" xmlns:org.polarsys.capella.core.data.la="http://www.polarsys.org/capella/core/la/7.0.0" xmlns:org.polarsys.capella.core.data.oa="http://www.polarsys.org/capella/core/oa/7.0.0" xmlns:org.polarsys.capella.core.data.pa="http://www.polarsys.org/capella/core/pa/7.0.0" xmlns:sequence="http://www.eclipse.org/sirius/diagram/sequence/2.0.0" xmlns:style="http://www.eclipse.org/sirius/diagram/description/style/1.1.0" xmlns:viewpoint="http://www.eclipse.org/sirius/1.1.0" xsi:schemaLocation="http://www.eclipse.org/sirius/diagram/description/concern/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description/concern http://www.eclipse.org/sirius/description/1.1.0 http://www.eclipse.org/sirius/1.1.0#//description http://www.eclipse.org/sirius/diagram/description/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description http://www.eclipse.org/sirius/diagram/sequence/description/2.0.0 http://www.eclipse.org/sirius/diagram/sequence/2.0.0#//description http://www.eclipse.org/sirius/diagram/description/filter/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description/filter http://www.eclipse.org/sirius/diagram/description/style/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description/style">
-  <viewpoint:DAnalysis uid="_sEM5AB_EEe23E9hag6DKPA" selectedViews="_s7vlAB_EEe23E9hag6DKPA _s-jBYB_EEe23E9hag6DKPA _tL6H8B_EEe23E9hag6DKPA _tNdAEB_EEe23E9hag6DKPA _tSf4IB_EEe23E9hag6DKPA _tSnM4B_EEe23E9hag6DKPA _tVilEB_EEe23E9hag6DKPA" version="15.4.1.202403191723">
+  <viewpoint:DAnalysis uid="_sEM5AB_EEe23E9hag6DKPA" selectedViews="_s7vlAB_EEe23E9hag6DKPA _s-jBYB_EEe23E9hag6DKPA _tL6H8B_EEe23E9hag6DKPA _tNdAEB_EEe23E9hag6DKPA _tSf4IB_EEe23E9hag6DKPA _tSnM4B_EEe23E9hag6DKPA _tVilEB_EEe23E9hag6DKPA" version="15.4.16.202610070916">
     <semanticResources>DiagramNavigationModel.afm</semanticResources>
     <semanticResources>DiagramNavigationModel.capella</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_s7vlAB_EEe23E9hag6DKPA">
@@ -8,7 +8,7 @@
     </ownedViews>
     <ownedViews xmi:type="viewpoint:DView" uid="_s-jBYB_EEe23E9hag6DKPA">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/oa.odesign#//@ownedViewpoints[name='Operational%20Analysis']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_k8jz0CIoEe2ws6wdu8Wbow" name="[OAIB] Root Operational Activity" repPath="#_k8h-oCIoEe2ws6wdu8Wbow" changeId="1705592287967">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_k8jz0CIoEe2ws6wdu8Wbow" name="[OAIB] Root Operational Activity" repPath="#_k8h-oCIoEe2ws6wdu8Wbow" changeId="1796231510788">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/oa.odesign#//@ownedViewpoints[name='Operational%20Analysis']/@ownedRepresentations[name='Operational%20Activity%20Interaction%20Blank']"/>
         <target xmi:type="org.polarsys.capella.core.data.oa:OperationalActivity" href="DiagramNavigationModel.capella#c2a7ccd8-2730-42c6-a374-5304d8729ecb"/>
       </ownedRepresentationDescriptors>
@@ -20,7 +20,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/oa.odesign#//@ownedViewpoints[name='Operational%20Analysis']/@ownedRepresentations[name='Operational%20Process%20Description']"/>
         <target xmi:type="org.polarsys.capella.core.data.oa:OperationalProcess" href="DiagramNavigationModel.capella#021fb5b4-3796-4d75-b4f5-d32c74abb428"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_tuz3ICIpEe2ws6wdu8Wbow" name="[OAB] Operational Entities" repPath="#_tuyB8CIpEe2ws6wdu8Wbow" changeId="1730972487575">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_tuz3ICIpEe2ws6wdu8Wbow" name="[OAB] Operational Entities" repPath="#_tuyB8CIpEe2ws6wdu8Wbow" changeId="1796231514669">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/oa.odesign#//@ownedViewpoints[name='Operational%20Analysis']/@ownedRepresentations[name='Operational%20Entity%20Blank']"/>
         <target xmi:type="org.polarsys.capella.core.data.oa:EntityPkg" href="DiagramNavigationModel.capella#e28d3ef8-6461-4ee7-aa78-893945cbb09d"/>
       </ownedRepresentationDescriptors>
@@ -55,7 +55,7 @@
     </ownedViews>
     <ownedViews xmi:type="viewpoint:DView" uid="_tL6H8B_EEe23E9hag6DKPA">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_zQfbMCIiEe2ws6wdu8Wbow" name="[PAB] Physical System" repPath="#_zQbJwCIiEe2ws6wdu8Wbow" changeId="1730972487575">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_zQfbMCIiEe2ws6wdu8Wbow" name="[PAB] Physical System" repPath="#_zQbJwCIiEe2ws6wdu8Wbow" changeId="1796289675733">
         <eAnnotations xmi:type="description:DAnnotation" uid="_zQhQYCIiEe2ws6wdu8Wbow" source="https://www.polarsys.org/capella/dannotation/DesactivatedFilters">
           <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_zQhQYSIiEe2ws6wdu8Wbow" key="hide.computed.component.exchanges.filter" value="true"/>
           <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_zQhQYiIiEe2ws6wdu8Wbow" key="hide.computed.physical.links.filter" value="true"/>
@@ -71,7 +71,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Path%20Description']"/>
         <target xmi:type="org.polarsys.capella.core.data.cs:PhysicalPath" href="DiagramNavigationModel.capella#5617d352-e160-49bc-9415-f0b830677ac2"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_2du2cCImEe2ws6wdu8Wbow" name="[PDFB] Root Physical Function" repPath="#_2dtBQCImEe2ws6wdu8Wbow" changeId="1705592290815">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_2du2cCImEe2ws6wdu8Wbow" name="[PDFB] Root Physical Function" repPath="#_2dtBQCImEe2ws6wdu8Wbow" changeId="1796289678165">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Data%20Flow%20Blank']"/>
         <target xmi:type="org.polarsys.capella.core.data.pa:PhysicalFunction" href="DiagramNavigationModel.capella#84aed6c3-ac6b-48e9-98f3-97ab12b85deb"/>
       </ownedRepresentationDescriptors>
@@ -228,11 +228,11 @@
     </ownedViews>
     <ownedViews xmi:type="viewpoint:DView" uid="_tSnM4B_EEe23E9hag6DKPA">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/context.odesign#//@ownedViewpoints[name='System%20Analysis']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_KaeRsCInEe2ws6wdu8Wbow" name="[SDFB] Root System Function" repPath="#_KaccgCInEe2ws6wdu8Wbow" changeId="1705592291514">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_KaeRsCInEe2ws6wdu8Wbow" name="[SDFB] Root System Function" repPath="#_KaccgCInEe2ws6wdu8Wbow" changeId="1796289665835">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/context.odesign#//@ownedViewpoints[name='System%20Analysis']/@ownedRepresentations[name='System%20Data%20Flow%20Blank']"/>
         <target xmi:type="org.polarsys.capella.core.data.ctx:SystemFunction" href="DiagramNavigationModel.capella#83a7e4bd-f40a-4273-9f57-355c1590c398"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_GOnf0CIoEe2ws6wdu8Wbow" name="[SAB] System" repPath="#_GOj1cCIoEe2ws6wdu8Wbow" changeId="1730972487575">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_GOnf0CIoEe2ws6wdu8Wbow" name="[SAB] System" repPath="#_GOj1cCIoEe2ws6wdu8Wbow" changeId="1796289636571">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/context.odesign#//@ownedViewpoints[name='System%20Analysis']/@ownedRepresentations[name='System%20Architecture%20Blank']"/>
         <target xmi:type="org.polarsys.capella.core.data.ctx:SystemComponent" href="DiagramNavigationModel.capella#00b9dbf6-c48d-4d9b-a49b-4a26e1080299"/>
       </ownedRepresentationDescriptors>
@@ -243,7 +243,7 @@
     </ownedViews>
     <ownedViews xmi:type="viewpoint:DView" uid="_tVilEB_EEe23E9hag6DKPA">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_SI5E0CH5Ee2ws6wdu8Wbow" name="[LAB] Logical System" repPath="#_SIQLoCH5Ee2ws6wdu8Wbow" changeId="1730972487575">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_SI5E0CH5Ee2ws6wdu8Wbow" name="[LAB] Logical System" repPath="#_SIQLoCH5Ee2ws6wdu8Wbow" changeId="1796289670553">
         <eAnnotations xmi:type="description:DAnnotation" uid="_SJ_4ECH5Ee2ws6wdu8Wbow" source="https://www.polarsys.org/capella/dannotation/DesactivatedFilters">
           <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_SKAfICH5Ee2ws6wdu8Wbow" key="hide.computed.component.exchanges.filter" value="true"/>
           <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_SKAfISH5Ee2ws6wdu8Wbow" key="hide.computed.physical.links.filter" value="true"/>
@@ -251,7 +251,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']"/>
         <target xmi:type="org.polarsys.capella.core.data.la:LogicalComponent" href="DiagramNavigationModel.capella#6163dd23-5598-4fb9-a4a1-c030322c75d3"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_DdMasCIgEe2ws6wdu8Wbow" name="[LDFB] Root Logical Function" repPath="#_DdANcCIgEe2ws6wdu8Wbow" changeId="1705592294237">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_DdMasCIgEe2ws6wdu8Wbow" name="[LDFB] Root Logical Function" repPath="#_DdANcCIgEe2ws6wdu8Wbow" changeId="1796289671833">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Data%20Flow%20Blank']"/>
         <target xmi:type="org.polarsys.capella.core.data.la:LogicalFunction" href="DiagramNavigationModel.capella#c7436097-c74b-455b-a52c-9236a3c47482"/>
       </ownedRepresentationDescriptors>
@@ -1002,7 +1002,7 @@
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@containerMappings[name='LAB%20Logical%20Component']/@subNodeMappings[name='LAB%20Logical%20Function']"/>
       </ownedDiagramElements>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Z4XR8CH5Ee2ws6wdu8Wbow" name="FunctionalExchange 1" sourceNode="_Z4QkQCH5Ee2ws6wdu8Wbow" targetNode="_Z4U1sSH5Ee2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Z4XR8CH5Ee2ws6wdu8Wbow" name="FunctionalExchange 1" sourceNode="_Z4QkQCH5Ee2ws6wdu8Wbow" targetNode="_Z4U1sSH5Ee2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#83ee02f5-a3a7-4064-930b-8678ac287366"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#83ee02f5-a3a7-4064-930b-8678ac287366"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="DiagramNavigationModel.capella#7fea5fe8-50a9-4558-ab20-b7153e71f328"/>
@@ -1016,7 +1016,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='LAB%20DataFlow%20between%20Function']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_aQxx8CH5Ee2ws6wdu8Wbow" name="FunctionalExchange 2" sourceNode="_aQv8wCH5Ee2ws6wdu8Wbow" targetNode="_aQxK4SH5Ee2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_aQxx8CH5Ee2ws6wdu8Wbow" name="FunctionalExchange 2" sourceNode="_aQv8wCH5Ee2ws6wdu8Wbow" targetNode="_aQxK4SH5Ee2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#3bc02213-5fb9-4236-b807-71413e0aaaec"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#3bc02213-5fb9-4236-b807-71413e0aaaec"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="DiagramNavigationModel.capella#7fea5fe8-50a9-4558-ab20-b7153e71f328"/>
@@ -1030,7 +1030,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='LAB%20DataFlow%20between%20Function']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_amOdgyH5Ee2ws6wdu8Wbow" name="FunctionalExchange 3" sourceNode="_amNPYCH5Ee2ws6wdu8Wbow" targetNode="_amN2cyH5Ee2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_amOdgyH5Ee2ws6wdu8Wbow" name="FunctionalExchange 3" sourceNode="_amNPYCH5Ee2ws6wdu8Wbow" targetNode="_amN2cyH5Ee2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#c4d473e5-8d20-411e-bd6e-170811b50612"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#c4d473e5-8d20-411e-bd6e-170811b50612"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="DiagramNavigationModel.capella#7fea5fe8-50a9-4558-ab20-b7153e71f328"/>
@@ -1127,7 +1127,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='LAB_InternLink']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Z_Rm4CIoEe2ws6wdu8Wbow" name="PL 1" sourceNode="_Z_QYwCIoEe2ws6wdu8Wbow" targetNode="_Z_QYxCIoEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Z_Rm4CIoEe2ws6wdu8Wbow" name="PL 1" sourceNode="_Z_QYwCIoEe2ws6wdu8Wbow" targetNode="_Z_QYxCIoEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.cs:PhysicalLink" href="DiagramNavigationModel.capella#31c95c7b-0083-4fbe-93cf-bd740fbc0965"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.cs:PhysicalLink" href="DiagramNavigationModel.capella#31c95c7b-0083-4fbe-93cf-bd740fbc0965"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.cs:PhysicalPath" href="DiagramNavigationModel.capella#59d21390-5263-44ea-abe9-d21494b442a4"/>
@@ -1141,7 +1141,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='LAB_PhysicalLink']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_aPOHZCIoEe2ws6wdu8Wbow" name="PL 2" sourceNode="_aPNgUCIoEe2ws6wdu8Wbow" targetNode="_aPOHYCIoEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_aPOHZCIoEe2ws6wdu8Wbow" name="PL 2" sourceNode="_aPNgUCIoEe2ws6wdu8Wbow" targetNode="_aPOHYCIoEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.cs:PhysicalLink" href="DiagramNavigationModel.capella#6e0bd1a6-93f8-4055-abc1-bb332169b816"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.cs:PhysicalLink" href="DiagramNavigationModel.capella#6e0bd1a6-93f8-4055-abc1-bb332169b816"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.cs:PhysicalPath" href="DiagramNavigationModel.capella#59d21390-5263-44ea-abe9-d21494b442a4"/>
@@ -3156,7 +3156,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Data%20Flow%20Blank']/@defaultLayer/@containerMappings[name='LDFB_Function']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_E4GScCIgEe2ws6wdu8Wbow" name="FunctionalExchange 1" sourceNode="_E4D2MCIgEe2ws6wdu8Wbow" targetNode="_E4EdQiIgEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_E4GScCIgEe2ws6wdu8Wbow" name="FunctionalExchange 1" sourceNode="_E4D2MCIgEe2ws6wdu8Wbow" targetNode="_E4EdQiIgEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#83ee02f5-a3a7-4064-930b-8678ac287366"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#83ee02f5-a3a7-4064-930b-8678ac287366"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="DiagramNavigationModel.capella#7fea5fe8-50a9-4558-ab20-b7153e71f328"/>
@@ -3170,7 +3170,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Data%20Flow%20Blank']/@defaultLayer/@edgeMappings[name='LDFB_Exchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_E4G5iCIgEe2ws6wdu8Wbow" name="FunctionalExchange 2" sourceNode="_E4EdRiIgEe2ws6wdu8Wbow" targetNode="_E4FEUyIgEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_E4G5iCIgEe2ws6wdu8Wbow" name="FunctionalExchange 2" sourceNode="_E4EdRiIgEe2ws6wdu8Wbow" targetNode="_E4FEUyIgEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#3bc02213-5fb9-4236-b807-71413e0aaaec"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#3bc02213-5fb9-4236-b807-71413e0aaaec"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="DiagramNavigationModel.capella#7fea5fe8-50a9-4558-ab20-b7153e71f328"/>
@@ -3198,7 +3198,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/logical.odesign#//@ownedViewpoints[name='Logical%20Architecture']/@ownedRepresentations[name='Logical%20Data%20Flow%20Blank']/@defaultLayer/@edgeMappings[name='LDFB_Exchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_E4HgoSIgEe2ws6wdu8Wbow" name="FunctionalExchange 3" sourceNode="_E4FEWyIgEe2ws6wdu8Wbow" targetNode="_E4D2NCIgEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_E4HgoSIgEe2ws6wdu8Wbow" name="FunctionalExchange 3" sourceNode="_E4FEWyIgEe2ws6wdu8Wbow" targetNode="_E4D2NCIgEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#c4d473e5-8d20-411e-bd6e-170811b50612"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#c4d473e5-8d20-411e-bd6e-170811b50612"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="DiagramNavigationModel.capella#7fea5fe8-50a9-4558-ab20-b7153e71f328"/>
@@ -4914,7 +4914,7 @@
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Architecture%20Blank']/@defaultLayer/@nodeMappings[name='PAB_PhysicalFunction']"/>
       </ownedDiagramElements>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_3UqbQCIiEe2ws6wdu8Wbow" name="FunctionalExchange 2" sourceNode="_2xsRFiIiEe2ws6wdu8Wbow" targetNode="_3UpNKSIiEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_3UqbQCIiEe2ws6wdu8Wbow" name="FunctionalExchange 2" sourceNode="_2xsRFiIiEe2ws6wdu8Wbow" targetNode="_3UpNKSIiEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#6fb0aa02-00a9-4e35-a990-144e43a3f6e0"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#6fb0aa02-00a9-4e35-a990-144e43a3f6e0"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="DiagramNavigationModel.capella#7a89ad3a-05be-47af-8f02-754eab7a8f88"/>
@@ -4956,7 +4956,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='PAB_FunctionExchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_4PsgNCIiEe2ws6wdu8Wbow" name="FunctionalExchange 3" sourceNode="_3Up0MSIiEe2ws6wdu8Wbow" targetNode="_4PrSBiIiEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_4PsgNCIiEe2ws6wdu8Wbow" name="FunctionalExchange 3" sourceNode="_3Up0MSIiEe2ws6wdu8Wbow" targetNode="_4PrSBiIiEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#0267c766-64d0-4ba6-9970-9f8d4330bdf6"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#0267c766-64d0-4ba6-9970-9f8d4330bdf6"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="DiagramNavigationModel.capella#7a89ad3a-05be-47af-8f02-754eab7a8f88"/>
@@ -4970,7 +4970,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='PAB_FunctionExchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_4s5ZoCIiEe2ws6wdu8Wbow" name="FunctionalExchange 1" sourceNode="_4s3kbCIiEe2ws6wdu8Wbow" targetNode="_2xsREiIiEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_4s5ZoCIiEe2ws6wdu8Wbow" name="FunctionalExchange 1" sourceNode="_4s3kbCIiEe2ws6wdu8Wbow" targetNode="_2xsREiIiEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#42bd72bc-93da-4bad-a2db-8e41259e841c"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#42bd72bc-93da-4bad-a2db-8e41259e841c"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="DiagramNavigationModel.capella#7a89ad3a-05be-47af-8f02-754eab7a8f88"/>
@@ -5039,7 +5039,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='PAB_InternLink']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Yhl6MCIjEe2ws6wdu8Wbow" name="PL 1" sourceNode="_Yhi24CIjEe2ws6wdu8Wbow" targetNode="_Yhjd8SIjEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Yhl6MCIjEe2ws6wdu8Wbow" name="PL 1" sourceNode="_Yhi24CIjEe2ws6wdu8Wbow" targetNode="_Yhjd8SIjEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.cs:PhysicalLink" href="DiagramNavigationModel.capella#fb728bdb-5784-4f02-a5ea-59923d9a9a3e"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.cs:PhysicalLink" href="DiagramNavigationModel.capella#fb728bdb-5784-4f02-a5ea-59923d9a9a3e"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.cs:PhysicalPath" href="DiagramNavigationModel.capella#f3e7feae-d856-4a8d-a615-8279dd032a44"/>
@@ -5053,7 +5053,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='PAB_PhysicalLink']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Y01mUCIjEe2ws6wdu8Wbow" name="PL 2" sourceNode="_Y0zxICIjEe2ws6wdu8Wbow" targetNode="_Y00YMCIjEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Y01mUCIjEe2ws6wdu8Wbow" name="PL 2" sourceNode="_Y0zxICIjEe2ws6wdu8Wbow" targetNode="_Y00YMCIjEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.cs:PhysicalLink" href="DiagramNavigationModel.capella#0f17e5d7-10ac-4af7-9c53-dbbaa2533c46"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.cs:PhysicalLink" href="DiagramNavigationModel.capella#0f17e5d7-10ac-4af7-9c53-dbbaa2533c46"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.cs:PhysicalPath" href="DiagramNavigationModel.capella#f3e7feae-d856-4a8d-a615-8279dd032a44"/>
@@ -5225,7 +5225,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='PAB_InternPhysicalPathLink']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_O4A-dCOwEe2IDMSN_zhq_g" name="PL 2" sourceNode="_O3gBESOwEe2IDMSN_zhq_g" targetNode="_O31YQCOwEe2IDMSN_zhq_g" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_O4A-dCOwEe2IDMSN_zhq_g" name="PL 2" sourceNode="_O3gBESOwEe2IDMSN_zhq_g" targetNode="_O31YQCOwEe2IDMSN_zhq_g">
       <target xmi:type="org.polarsys.capella.core.data.cs:PhysicalLink" href="DiagramNavigationModel.capella#1c578328-ad90-40f5-a592-c9ebb2e8f6a1"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.cs:PhysicalLink" href="DiagramNavigationModel.capella#1c578328-ad90-40f5-a592-c9ebb2e8f6a1"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.cs:PhysicalPath" href="DiagramNavigationModel.capella#ee5b3973-d051-4e0c-bd0e-dcf1832182ac"/>
@@ -5239,7 +5239,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='PAB_PhysicalLink']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_O4CMkCOwEe2IDMSN_zhq_g" name="PL 1" sourceNode="_O33NciOwEe2IDMSN_zhq_g" targetNode="_O3bIkyOwEe2IDMSN_zhq_g" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_O4CMkCOwEe2IDMSN_zhq_g" name="PL 1" sourceNode="_O33NciOwEe2IDMSN_zhq_g" targetNode="_O3bIkyOwEe2IDMSN_zhq_g">
       <target xmi:type="org.polarsys.capella.core.data.cs:PhysicalLink" href="DiagramNavigationModel.capella#8038a7f7-6691-43c5-828b-aada5f1ecce0"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.cs:PhysicalLink" href="DiagramNavigationModel.capella#8038a7f7-6691-43c5-828b-aada5f1ecce0"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.cs:PhysicalPath" href="DiagramNavigationModel.capella#ee5b3973-d051-4e0c-bd0e-dcf1832182ac"/>
@@ -6227,7 +6227,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Data%20Flow%20Blank']/@defaultLayer/@containerMappings[name='PDFB_Function']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_3eiMKiImEe2ws6wdu8Wbow" name="FunctionalExchange 1" sourceNode="_3eg-BiImEe2ws6wdu8Wbow" targetNode="_3eg-DiImEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_3eiMKiImEe2ws6wdu8Wbow" name="FunctionalExchange 1" sourceNode="_3eg-BiImEe2ws6wdu8Wbow" targetNode="_3eg-DiImEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#42bd72bc-93da-4bad-a2db-8e41259e841c"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#42bd72bc-93da-4bad-a2db-8e41259e841c"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="DiagramNavigationModel.capella#7a89ad3a-05be-47af-8f02-754eab7a8f88"/>
@@ -6241,7 +6241,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Data%20Flow%20Blank']/@defaultLayer/@edgeMappings[name='PDFB_Exchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_3eizNCImEe2ws6wdu8Wbow" name="FunctionalExchange 2" sourceNode="_3ehlEyImEe2ws6wdu8Wbow" targetNode="_3ehlGyImEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_3eizNCImEe2ws6wdu8Wbow" name="FunctionalExchange 2" sourceNode="_3ehlEyImEe2ws6wdu8Wbow" targetNode="_3ehlGyImEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#6fb0aa02-00a9-4e35-a990-144e43a3f6e0"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#6fb0aa02-00a9-4e35-a990-144e43a3f6e0"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="DiagramNavigationModel.capella#7a89ad3a-05be-47af-8f02-754eab7a8f88"/>
@@ -6269,7 +6269,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/physical.odesign#//@ownedViewpoints[name='Physical%20Architecture']/@ownedRepresentations[name='Physical%20Data%20Flow%20Blank']/@defaultLayer/@edgeMappings[name='PDFB_Exchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_3eizRiImEe2ws6wdu8Wbow" name="FunctionalExchange 3" sourceNode="_3ehlIyImEe2ws6wdu8Wbow" targetNode="_3eg-CiImEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_3eizRiImEe2ws6wdu8Wbow" name="FunctionalExchange 3" sourceNode="_3ehlIyImEe2ws6wdu8Wbow" targetNode="_3eg-CiImEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#0267c766-64d0-4ba6-9970-9f8d4330bdf6"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#0267c766-64d0-4ba6-9970-9f8d4330bdf6"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="DiagramNavigationModel.capella#7a89ad3a-05be-47af-8f02-754eab7a8f88"/>
@@ -6742,7 +6742,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/context.odesign#//@ownedViewpoints[name='System%20Analysis']/@ownedRepresentations[name='System%20Data%20Flow%20Blank']/@defaultLayer/@edgeMappings[name='SDFB_Exchange']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Nl_yhyInEe2ws6wdu8Wbow" name="FunctionalExchange 2" sourceNode="_Nl_LcCInEe2ws6wdu8Wbow" targetNode="_Nl_ygyInEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Nl_yhyInEe2ws6wdu8Wbow" name="FunctionalExchange 2" sourceNode="_Nl_LcCInEe2ws6wdu8Wbow" targetNode="_Nl_ygyInEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#bee90b53-ef53-48cf-b14b-3ad3c88af7d4"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#bee90b53-ef53-48cf-b14b-3ad3c88af7d4"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="DiagramNavigationModel.capella#78363655-7353-4bfb-8593-fe73ef648212"/>
@@ -6800,7 +6800,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/context.odesign#//@ownedViewpoints[name='System%20Analysis']/@ownedRepresentations[name='System%20Data%20Flow%20Blank']/@defaultLayer/@containerMappings[name='SDFB_Function']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_PapnByInEe2ws6wdu8Wbow" name="FunctionalExchange 3" sourceNode="_Pao_8CInEe2ws6wdu8Wbow" targetNode="_PapnAyInEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_PapnByInEe2ws6wdu8Wbow" name="FunctionalExchange 3" sourceNode="_Pao_8CInEe2ws6wdu8Wbow" targetNode="_PapnAyInEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#00d91453-81b0-454d-a0a4-d111caf48b80"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#00d91453-81b0-454d-a0a4-d111caf48b80"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="DiagramNavigationModel.capella#78363655-7353-4bfb-8593-fe73ef648212"/>
@@ -8135,7 +8135,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/context.odesign#//@ownedViewpoints[name='System%20Analysis']/@ownedRepresentations[name='System%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='CA%20DataFlow%20between%20Function']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_IitCYSIoEe2ws6wdu8Wbow" name="FunctionalExchange 2" sourceNode="_IieY0iIoEe2ws6wdu8Wbow" targetNode="_IidxxSIoEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_IitCYSIoEe2ws6wdu8Wbow" name="FunctionalExchange 2" sourceNode="_IieY0iIoEe2ws6wdu8Wbow" targetNode="_IidxxSIoEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#bee90b53-ef53-48cf-b14b-3ad3c88af7d4"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#bee90b53-ef53-48cf-b14b-3ad3c88af7d4"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="DiagramNavigationModel.capella#78363655-7353-4bfb-8593-fe73ef648212"/>
@@ -8149,7 +8149,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/context.odesign#//@ownedViewpoints[name='System%20Analysis']/@ownedRepresentations[name='System%20Architecture%20Blank']/@defaultLayer/@edgeMappings[name='CA%20DataFlow%20between%20Function']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_IitCaiIoEe2ws6wdu8Wbow" name="FunctionalExchange 3" sourceNode="_Iie_4CIoEe2ws6wdu8Wbow" targetNode="_IidKsSIoEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_IitCaiIoEe2ws6wdu8Wbow" name="FunctionalExchange 3" sourceNode="_Iie_4CIoEe2ws6wdu8Wbow" targetNode="_IidKsSIoEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#00d91453-81b0-454d-a0a4-d111caf48b80"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#00d91453-81b0-454d-a0a4-d111caf48b80"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalChain" href="DiagramNavigationModel.capella#78363655-7353-4bfb-8593-fe73ef648212"/>
@@ -8236,7 +8236,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/context.odesign#//@ownedViewpoints[name='System%20Analysis']/@ownedRepresentations[name='System%20Architecture%20Blank']/@defaultLayer/@containerMappings[name='System%20Actors']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_OPwrwCIoEe2ws6wdu8Wbow" name="PL 1" sourceNode="_OPvdoCIoEe2ws6wdu8Wbow" targetNode="_OPwEsCIoEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_OPwrwCIoEe2ws6wdu8Wbow" name="PL 1" sourceNode="_OPvdoCIoEe2ws6wdu8Wbow" targetNode="_OPwEsCIoEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.cs:PhysicalLink" href="DiagramNavigationModel.capella#cb3ee730-d109-48ae-bca1-b9b66160088c"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.cs:PhysicalLink" href="DiagramNavigationModel.capella#cb3ee730-d109-48ae-bca1-b9b66160088c"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.cs:PhysicalPath" href="DiagramNavigationModel.capella#919f43b3-19cc-4f38-a0e2-0e962ca3d897"/>
@@ -8268,7 +8268,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/context.odesign#//@ownedViewpoints[name='System%20Analysis']/@ownedRepresentations[name='System%20Architecture%20Blank']/@defaultLayer/@containerMappings[name='System%20Actors']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_QHheoCIoEe2ws6wdu8Wbow" name="PL 2" sourceNode="_QHgQgCIoEe2ws6wdu8Wbow" targetNode="_QHg3kCIoEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_QHheoCIoEe2ws6wdu8Wbow" name="PL 2" sourceNode="_QHgQgCIoEe2ws6wdu8Wbow" targetNode="_QHg3kCIoEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.cs:PhysicalLink" href="DiagramNavigationModel.capella#30f75626-2f84-4d13-8010-4002b74abaa6"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.cs:PhysicalLink" href="DiagramNavigationModel.capella#30f75626-2f84-4d13-8010-4002b74abaa6"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.cs:PhysicalPath" href="DiagramNavigationModel.capella#919f43b3-19cc-4f38-a0e2-0e962ca3d897"/>
@@ -8788,7 +8788,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/oa.odesign#//@ownedViewpoints[name='Operational%20Analysis']/@ownedRepresentations[name='Operational%20Activity%20Interaction%20Blank']/@defaultLayer/@edgeMappings[name='OAIB%20Interaction']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_mfQVoCIoEe2ws6wdu8Wbow" name="Interaction 2" sourceNode="_lurNQCIoEe2ws6wdu8Wbow" targetNode="_l05xECIoEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_mfQVoCIoEe2ws6wdu8Wbow" name="Interaction 2" sourceNode="_lurNQCIoEe2ws6wdu8Wbow" targetNode="_l05xECIoEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#d2cc5f7e-dcb7-419b-a2ec-c1b44927f45a"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#d2cc5f7e-dcb7-419b-a2ec-c1b44927f45a"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.oa:OperationalProcess" href="DiagramNavigationModel.capella#f1d8cc48-7b7e-4a25-bc7d-25206e642098"/>
@@ -8802,7 +8802,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/oa.odesign#//@ownedViewpoints[name='Operational%20Analysis']/@ownedRepresentations[name='Operational%20Activity%20Interaction%20Blank']/@defaultLayer/@edgeMappings[name='OAIB%20Interaction']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_mqFsoCIoEe2ws6wdu8Wbow" name="Interaction 3" sourceNode="_l05xECIoEe2ws6wdu8Wbow" targetNode="_l7DcYCIoEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_mqFsoCIoEe2ws6wdu8Wbow" name="Interaction 3" sourceNode="_l05xECIoEe2ws6wdu8Wbow" targetNode="_l7DcYCIoEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#238d49b3-c49d-4efd-a63c-5880c2d5befc"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#238d49b3-c49d-4efd-a63c-5880c2d5befc"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.oa:OperationalProcess" href="DiagramNavigationModel.capella#f1d8cc48-7b7e-4a25-bc7d-25206e642098"/>
@@ -9769,7 +9769,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/oa.odesign#//@ownedViewpoints[name='Operational%20Analysis']/@ownedRepresentations[name='Operational%20Entity%20Blank']/@defaultLayer/@edgeMappings[name='OAB_CommunicationMean']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_yWcwqCIpEe2ws6wdu8Wbow" name="Interaction 2" sourceNode="_yWS_oCIpEe2ws6wdu8Wbow" targetNode="_yWUNwCIpEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_yWcwqCIpEe2ws6wdu8Wbow" name="Interaction 2" sourceNode="_yWS_oCIpEe2ws6wdu8Wbow" targetNode="_yWUNwCIpEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#d2cc5f7e-dcb7-419b-a2ec-c1b44927f45a"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#d2cc5f7e-dcb7-419b-a2ec-c1b44927f45a"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.oa:OperationalProcess" href="DiagramNavigationModel.capella#f1d8cc48-7b7e-4a25-bc7d-25206e642098"/>
@@ -9812,7 +9812,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.polarsys.capella.core.sirius.analysis/description/oa.odesign#//@ownedViewpoints[name='Operational%20Analysis']/@ownedRepresentations[name='Operational%20Entity%20Blank']/@defaultLayer/@edgeMappings[name='OAB%20Interaction']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_z4BRGCIpEe2ws6wdu8Wbow" name="Interaction 3" sourceNode="_yWUNwCIpEe2ws6wdu8Wbow" targetNode="_z33gECIpEe2ws6wdu8Wbow" beginLabel="." endLabel=".">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_z4BRGCIpEe2ws6wdu8Wbow" name="Interaction 3" sourceNode="_yWUNwCIpEe2ws6wdu8Wbow" targetNode="_z33gECIpEe2ws6wdu8Wbow">
       <target xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#238d49b3-c49d-4efd-a63c-5880c2d5befc"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.fa:FunctionalExchange" href="DiagramNavigationModel.capella#238d49b3-c49d-4efd-a63c-5880c2d5befc"/>
       <semanticElements xmi:type="org.polarsys.capella.core.data.oa:OperationalProcess" href="DiagramNavigationModel.capella#f1d8cc48-7b7e-4a25-bc7d-25206e642098"/>
