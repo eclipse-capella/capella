@@ -119,7 +119,7 @@ public class OperationalActivityHelper {
   }
 
   protected List<Swimlane> getOwnedSwimlanes(OperationalActivity element) {
-    // FIXME to be updated according to M� enhancements
+    // FIXME Update this method after the metamodel changes
     //		List<ActivityGroup> groups = element.getOwnedGroups();
     List<Swimlane> ret = new ArrayList<Swimlane>();
 

@@ -27,7 +27,7 @@ import org.polarsys.capella.core.model.helpers.ComponentExt;
 import org.polarsys.capella.core.validation.rule.AbstractValidationRule;
 
 /**
- * Model Validation�shall check that Exchange Items referenced by a Communication Link is delegated to one or many subcomponents of the source Component.
+ * Model Validation shall check that Exchange Items referenced by a Communication Link is delegated to one or many subcomponents of the source Component.
  */
 public class CommunicationLinkIsDelegatedByOneSubcomponentAtLeast extends AbstractValidationRule {
 
