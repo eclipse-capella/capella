@@ -18,14 +18,21 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import org.eclipse.core.resources.IContainer;
 import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IProject;
+import org.eclipse.core.runtime.CoreException;
+import org.eclipse.core.runtime.ILogListener;
+import org.eclipse.core.runtime.IStatus;
+import org.eclipse.core.runtime.Platform;
 import org.eclipse.sirius.business.api.session.Session;
 import org.polarsys.capella.core.libraries.model.CapellaModel;
 import org.polarsys.capella.core.model.handler.command.CapellaResourceHelper;
@@ -34,6 +41,7 @@ import org.polarsys.capella.test.framework.helpers.IResourceHelpers;
 import org.polarsys.capella.test.framework.helpers.PerformanceHelper;
 import org.polarsys.capella.test.framework.helpers.TestHelper;
 
+import junit.framework.AssertionFailedError;
 import junit.framework.TestCase;
 
 /**
@@ -111,6 +119,58 @@ public abstract class BasicTestCase extends TestCase implements BasicTestArtefac
       throw e;
     }
   }
+  
+	@Override
+	public void runBare() throws Throwable {
+		final List<IStatus> loggedErrors = new CopyOnWriteArrayList<>();
+		final Predicate<IStatus> predicateForExpectedLoggedErrors = getPredicateForExpectedLoggedErrors();
+		final ILogListener logListener = (status, plugin) -> {
+			if (status.matches(IStatus.ERROR)) {
+				loggedErrors.add(status);
+			}
+		};
+
+		Throwable initialFailureDuringRun = null;
+		Platform.addLogListener(logListener);
+		try {
+			super.runBare();
+		} catch (Throwable exception) {
+			initialFailureDuringRun = exception;
+		} finally {
+			Platform.removeLogListener(logListener);
+		}
+
+		Throwable failureToThrow = initialFailureDuringRun;
+		for (final IStatus loggedError : loggedErrors) {
+			if (!predicateForExpectedLoggedErrors.test(loggedError)) {
+				final CoreException wrapper = new CoreException(loggedError);
+				final AssertionFailedError assertionFailed = new AssertionFailedError(
+						"Unexpected error logged by plugin '%s': %s".formatted(loggedError.getPlugin(),
+								loggedError.getMessage()));
+				assertionFailed.initCause(wrapper);
+				
+				if (failureToThrow == null) {
+					failureToThrow = assertionFailed;
+				} else {
+					failureToThrow.addSuppressed(assertionFailed);
+				}
+			}
+		}
+
+		if (failureToThrow != null) {
+			throw failureToThrow;
+		}
+	}
+
+	/**
+	 * Provides the {@link Predicate} used to identify all the {@link IStatus#ERROR
+	 * logged errors} that are expected for this test case. During the
+	 * set-up/run/tear-down of the test, if any error is logged while not matching
+	 * the given predicate, the test will result in a failure.
+	 */
+	protected Predicate<IStatus> getPredicateForExpectedLoggedErrors() {
+		return status -> false;
+	}
 
   @Override
   public long getExecutionDuration() {
