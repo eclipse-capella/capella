@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2006, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2006, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -36,6 +36,7 @@ import org.polarsys.capella.test.diagram.common.ju.headless.IHeadlessResult;
 import org.polarsys.capella.test.diagram.common.ju.wrapper.utils.ArgumentType;
 import org.polarsys.capella.test.diagram.common.ju.wrapper.utils.DiagramHelper;
 import org.polarsys.capella.test.framework.context.SessionContext;
+import org.polarsys.capella.test.framework.helpers.GuiActions;
 
 public class InsertRemoveTool extends AbstractToolStep {
 
@@ -111,7 +112,9 @@ public class InsertRemoveTool extends AbstractToolStep {
     if (!initialized) {
       fail("Please use insert/remove methods instead of run.");
     }
-    return super.run();
+    final Object runResult = super.run();
+    GuiActions.flushASyncGuiJobs();
+    return runResult;
   }
 
   public void insertAll() {
