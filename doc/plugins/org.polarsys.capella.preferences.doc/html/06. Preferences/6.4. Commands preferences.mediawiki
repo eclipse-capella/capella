@@ -365,24 +365,6 @@ Expert
 
 |-
 | 
-SCM
-
-
-| 
-<br>
-
-
-|-
-| 
-synchronization 				with Local File System
-
-
-| 
-Expert
-
-
-|-
-| 
 Transfer 				viewer
 
 
