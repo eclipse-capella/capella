@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2006, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2006, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -18,6 +18,10 @@ import java.util.List;
 
 import org.eclipse.core.commands.operations.IOperationHistory;
 import org.eclipse.core.commands.operations.IUndoContext;
+import org.eclipse.core.runtime.IProgressMonitor;
+import org.eclipse.core.runtime.IStatus;
+import org.eclipse.core.runtime.Status;
+import org.eclipse.core.runtime.jobs.Job;
 import org.eclipse.emf.edit.domain.EditingDomain;
 import org.eclipse.emf.workspace.IWorkspaceCommandStack;
 import org.eclipse.jface.action.IMenuManager;
@@ -25,6 +29,7 @@ import org.eclipse.jface.viewers.ISelection;
 import org.eclipse.jface.viewers.IStructuredSelection;
 import org.eclipse.ui.IActionBars;
 import org.eclipse.ui.IWorkbenchPartSite;
+import org.eclipse.ui.PlatformUI;
 import org.eclipse.ui.actions.ActionContext;
 import org.eclipse.ui.actions.ActionFactory;
 import org.eclipse.ui.navigator.CommonActionProvider;
@@ -33,15 +38,16 @@ import org.eclipse.ui.navigator.ICommonMenuConstants;
 import org.eclipse.ui.navigator.ICommonViewerWorkbenchSite;
 import org.eclipse.ui.operations.RedoActionHandler;
 import org.eclipse.ui.operations.UndoActionHandler;
+import org.eclipse.ui.progress.UIJob;
 import org.polarsys.capella.common.helpers.TransactionHelper;
 import org.polarsys.capella.core.model.handler.helpers.CapellaAdapterHelper;
-import org.polarsys.capella.core.platform.sirius.ui.navigator.viewer.ICommandStackSelectionProvider;
+import org.polarsys.capella.core.platform.sirius.ui.navigator.viewer.ICommandStackMostRecentlyExecutedCommandInducesSelectionChangeListener;
 import org.polarsys.capella.core.platform.sirius.ui.navigator.viewer.NavigatorEditingDomainDispatcher;
 
 /**
  * The undo / redo actions provider.
  */
-public class UndoRedoActionProvider extends CommonActionProvider implements ICommandStackSelectionProvider {
+public class UndoRedoActionProvider extends CommonActionProvider implements ICommandStackMostRecentlyExecutedCommandInducesSelectionChangeListener {
   /**
    * Undo action handler based on {@link IOperationHistory}.
    */
@@ -64,7 +70,7 @@ public class UndoRedoActionProvider extends CommonActionProvider implements ICom
     // Create the redo action handler
     redoActionHandler = new RedoActionHandler(workbenchPartSite, null/* undoContext */);
 
-    NavigatorEditingDomainDispatcher.registerCommandStackSelectionProvider(this);
+    NavigatorEditingDomainDispatcher.registerCommandStackSelectionChangedListener(this);
     updateActionBars();
   }
 
@@ -135,14 +141,21 @@ public class UndoRedoActionProvider extends CommonActionProvider implements ICom
     redoActionHandler.dispose();
     redoActionHandler = null;
     // Remove the listener used to refresh undo / redo actions states.
-    NavigatorEditingDomainDispatcher.unregisterCommandStackSelectionProvider(this);
+    NavigatorEditingDomainDispatcher.unregisterCommandStackSelectionChangedListener(this);
   }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public void commandStackSelectionChanged(ISelection selection) {
-    updateActionBars();
-  }
+	@Override
+	public void commandStackSelectionChanged(final ISelection newSelection) {
+		UIJob job = new UIJob(PlatformUI.getWorkbench().getDisplay(), this.getClass().getName()) {
+			@Override
+			public IStatus runInUIThread(IProgressMonitor monitor) {
+				if (undoActionHandler != null && redoActionHandler != null) {
+					updateActionBars();
+				}
+				return Status.OK_STATUS;
+			}
+		};
+		job.setPriority(Job.DECORATE);
+		job.schedule();
+	}
 }

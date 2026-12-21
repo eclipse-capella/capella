@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2006, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2006, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -19,7 +19,12 @@ import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicLong;
 
+import org.eclipse.core.runtime.IProgressMonitor;
+import org.eclipse.core.runtime.IStatus;
+import org.eclipse.core.runtime.Status;
+import org.eclipse.core.runtime.jobs.Job;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.edit.domain.EditingDomain;
 import org.eclipse.emf.edit.domain.IEditingDomainProvider;
@@ -56,6 +61,7 @@ import org.eclipse.ui.navigator.INavigatorSaveablesService;
 import org.eclipse.ui.navigator.SaveablesProvider;
 import org.eclipse.ui.part.IPageSite;
 import org.eclipse.ui.part.ShowInContext;
+import org.eclipse.ui.progress.UIJob;
 import org.eclipse.ui.views.properties.IPropertySheetPage;
 import org.eclipse.ui.views.properties.tabbed.ITabbedPropertySheetPageContributor;
 import org.eclipse.ui.views.properties.tabbed.TabbedPropertySheetPage;
@@ -67,7 +73,7 @@ import org.polarsys.capella.core.platform.sirius.ui.navigator.actions.LocateFilt
 import org.polarsys.capella.core.platform.sirius.ui.navigator.preferences.ICapellaNavigatorPreferences;
 import org.polarsys.capella.core.platform.sirius.ui.navigator.viewer.ActiveSessionManager;
 import org.polarsys.capella.core.platform.sirius.ui.navigator.viewer.CapellaNavigatorContentProvider;
-import org.polarsys.capella.core.platform.sirius.ui.navigator.viewer.ICommandStackSelectionProvider;
+import org.polarsys.capella.core.platform.sirius.ui.navigator.viewer.ICommandStackMostRecentlyExecutedCommandInducesSelectionChangeListener;
 import org.polarsys.capella.core.platform.sirius.ui.navigator.viewer.NavigatorEditingDomainDispatcher;
 import org.polarsys.capella.core.platform.sirius.ui.navigator.viewer.NavigatorSessionManagerListener;
 import org.polarsys.capella.core.preferences.Activator;
@@ -76,7 +82,7 @@ import org.polarsys.capella.core.ui.properties.CapellaTabbedPropertySheetPage;
 import org.polarsys.capella.core.ui.properties.CapellaUIPropertiesPlugin;
 
 public class CapellaCommonNavigator extends CommonNavigator implements IEditingDomainProvider,
-    ITabbedPropertySheetPageContributor, ICommandStackSelectionProvider, IPropertyChangeListener {
+    ITabbedPropertySheetPageContributor, ICommandStackMostRecentlyExecutedCommandInducesSelectionChangeListener, IPropertyChangeListener {
 
   /**
    * The project explorer view identifier.
@@ -99,13 +105,15 @@ public class CapellaCommonNavigator extends CommonNavigator implements IEditingD
 
   private IDialogSettings viewSettings;
 
+  private final AtomicLong currentSelectionRevision = new AtomicLong();
+
   // caches the contentProvider to speed up search
   private CapellaNavigatorContentProvider _contentProvider;
 
   public CapellaCommonNavigator() {
     // Get the dialog settings section for this view.
     viewSettings = getDialogSettingsSection();
-    NavigatorEditingDomainDispatcher.registerCommandStackSelectionProvider(this);
+    NavigatorEditingDomainDispatcher.registerCommandStackSelectionChangedListener(this);
   }
 
   @Override
@@ -119,6 +127,12 @@ public class CapellaCommonNavigator extends CommonNavigator implements IEditingD
   @Override
   protected void initListeners(TreeViewer viewer) {
     super.initListeners(viewer);
+    
+	// We want to remember the selections made in the viewer (most likely by the
+	// user through the UI) so that we do not override it if it was made between a
+	// command execution and the completion of its side-effects. 
+    viewer.addSelectionChangedListener(event -> currentSelectionRevision.incrementAndGet());
+    
     CapellaNavigatorPlugin.getDefault().getPreferenceStore().addPropertyChangeListener(event -> {
       String propertyName = event.getProperty();
       if (CommonPreferencesConstants.PREF_GROUP_ENABLE.equals(propertyName)
@@ -222,7 +236,7 @@ public class CapellaCommonNavigator extends CommonNavigator implements IEditingD
       sessionManagerListener = null;
     }
 
-    NavigatorEditingDomainDispatcher.unregisterCommandStackSelectionProvider(this);
+    NavigatorEditingDomainDispatcher.unregisterCommandStackSelectionChangedListener(this);
 
     // Remove as property change listener
     CapellaNavigatorPlugin.getDefault().getPreferenceStore().removePropertyChangeListener(this);
@@ -404,18 +418,45 @@ public class CapellaCommonNavigator extends CommonNavigator implements IEditingD
     return saveablesProvider.getSaveables();
   }
 
-  @Override
-  public void commandStackSelectionChanged(ISelection selection) {
-    boolean enabled = true;
-    if (selection instanceof IStructuredSelection) {
-      TransactionalEditingDomain domain = TransactionUtil
-          .getEditingDomain(((IStructuredSelection) selection).getFirstElement());
-      enabled = ActiveSessionManager.getInstance().isEnabledContentNotifications(domain);
-    }
-    if (enabled) {
-      selectReveal(selection);
-    }
-  }
+	@Override
+	public void commandStackSelectionChanged(final ISelection newSelection) {
+		final long newSelectionRevision = currentSelectionRevision.incrementAndGet();
+
+		final UIJob uiJob = new UIJob(this.getSite().getWorkbenchWindow().getWorkbench().getDisplay(),
+				this.getClass().getName()) {
+			@Override
+			public IStatus runInUIThread(IProgressMonitor monitor) {
+				final CommonViewer viewer = getCommonViewer();
+				if (viewer == null || viewer.getControl().isDisposed()) {
+					return Status.OK_STATUS;
+				}
+				// A more recent command or selection takes precedence over this deferred
+				// selection.
+				if (newSelectionRevision != currentSelectionRevision.get()) {
+					return Status.OK_STATUS;
+				}
+
+				boolean contentNotificationsAreEnabled = true;
+				if (newSelection instanceof final IStructuredSelection structuredSelection) {
+					final TransactionalEditingDomain editingDomain = TransactionUtil
+							.getEditingDomain(structuredSelection.getFirstElement());
+					contentNotificationsAreEnabled = ActiveSessionManager.getInstance()
+							.isEnabledContentNotifications(editingDomain);
+				}
+
+				if (contentNotificationsAreEnabled) {
+					selectReveal(newSelection);
+				}
+				return Status.OK_STATUS;
+			}
+		};
+
+		// Use a lower priority than the Project Explorer refresh so newly created
+		// elements can be displayed first (see
+		// org.polarsys.capella.common.ui.toolkit.provider.GroupedAdapterFactoryContentProvider.runRefresh()).
+		uiJob.setPriority(Job.DECORATE);
+		uiJob.schedule();
+	}
 
   /**
    * The returned editing domain depends on the current selection.<br/>
