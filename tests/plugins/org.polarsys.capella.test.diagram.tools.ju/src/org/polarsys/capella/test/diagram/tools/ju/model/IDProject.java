@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2019, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2019, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -27,7 +27,7 @@ public abstract class IDProject extends EmptyProject {
   protected Session session;
   protected SessionContext context;
   protected IDDiagram id;
-  protected IDProjectSettings settings;
+  protected final IDProjectSettings settings;
   protected String interfaceId;
   protected String interfaceId2;
 

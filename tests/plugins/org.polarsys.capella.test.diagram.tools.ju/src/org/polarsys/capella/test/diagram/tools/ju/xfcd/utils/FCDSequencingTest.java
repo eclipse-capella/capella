@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2019, 2020, THALES GLOBAL SERVICES.
+ * Copyright (c) 2019, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -23,7 +23,7 @@ public abstract class FCDSequencingTest extends AbstractDiagramTestCase {
   protected Session session;
   protected SessionContext context;
   protected XFCDDiagram xfcd;
-  protected Settings settings;
+  protected final Settings settings;
 
   public FCDSequencingTest(Settings settings) {
     this.settings = settings;
