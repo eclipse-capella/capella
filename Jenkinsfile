@@ -1,3 +1,10 @@
+// Branch discovery is configured in Jenkins; skip contribution branches before allocating an agent.
+if (!github.isPullRequest() && !(env.BRANCH_NAME ==~ /(?:master|main|v[0-9]+(?:\.(?:[0-9]+|x)){1,2})/)) {
+    echo "Skipping branch ${env.BRANCH_NAME}: only pull requests, master/main and version branches are built."
+    currentBuild.result = 'NOT_BUILT'
+    return
+}
+
 pipeline {
 	agent {
 		kubernetes {
