@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Copyright (c) 2016, 2020 THALES GLOBAL SERVICES.
+  Copyright (c) 2016, 2026 THALES GLOBAL SERVICES.
   
   This program and the accompanying materials are made available under the
   terms of the Eclipse Public License 2.0 which is available at
@@ -79,13 +79,22 @@
 								<goal>run</goal>
 							</goals>
 							<configuration>
-								<target>
-									<!-- Create the dropins folder -->
-									<mkdir dir="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/x86_64/capella/dropins"/>
-									<mkdir dir="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/aarch64/capella/dropins"/>
-									<mkdir dir="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/x86_64/Capella.app/Contents/Eclipse/dropins"/>
-									<mkdir dir="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/aarch64/Capella.app/Contents/Eclipse/dropins"/>
-									<mkdir dir="${project.build.directory}/products/org.polarsys.capella.rcp.product/win32/win32/x86_64/capella/dropins"/>
+								<target xmlns:if="ant:if" xmlns:unless="ant:unless">
+									<!-- For a CI build, we produce dropins for all platforms. -->
+									<sequential unless:true="${build.is.local}">
+										<mkdir dir="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/x86_64/capella/dropins"/>
+										<mkdir dir="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/aarch64/capella/dropins"/>
+										<mkdir dir="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/x86_64/Capella.app/Contents/Eclipse/dropins"/>
+										<mkdir dir="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/aarch64/Capella.app/Contents/Eclipse/dropins"/>
+										<mkdir dir="${project.build.directory}/products/org.polarsys.capella.rcp.product/win32/win32/x86_64/capella/dropins"/>
+									</sequential>
+									<!-- For a local build, we rely on Tycho to provide us with the platform to build for. -->
+									<sequential if:true="${build.is.local}">
+										<condition property="product.eclipse.directory" value="Capella.app/Contents/Eclipse" else="capella">
+											<equals arg1="${tycho.env.osgi.os}" arg2="macosx"/>
+										</condition>
+										<mkdir dir="${project.build.directory}/products/${project.artifactId}/${tycho.env.osgi.os}/${tycho.env.osgi.ws}/${tycho.env.osgi.arch}/${product.eclipse.directory}/dropins"/>
+									</sequential>
 								</target>
 							</configuration>
 						</execution>
@@ -96,93 +105,144 @@
 								<goal>run</goal>
 							</goals>
 							<configuration>
-								<!-- Complete the installations before Tycho archives them. -->
-								<target>								
-									
-									
-									<!-- Replace the platform default product notice with the Capella feature notice. -->
-									<copy file="../../features/org.polarsys.capella.rcp/license.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/x86_64/capella/notice.html" overwrite="true"/>
-									<copy file="../../features/org.polarsys.capella.rcp/epl-2.0.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/x86_64/capella/epl-2.0.html" overwrite="true"/>
-									<copy file="../../features/org.polarsys.capella.rcp/license.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/aarch64/capella/notice.html" overwrite="true"/>
-									<copy file="../../features/org.polarsys.capella.rcp/epl-2.0.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/aarch64/capella/epl-2.0.html" overwrite="true"/>
-									<copy file="../../features/org.polarsys.capella.rcp/license.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/x86_64/Capella.app/Contents/Eclipse/notice.html" overwrite="true"/>
-									<copy file="../../features/org.polarsys.capella.rcp/epl-2.0.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/x86_64/Capella.app/Contents/Eclipse/epl-2.0.html" overwrite="true"/>
-									<copy file="../../features/org.polarsys.capella.rcp/license.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/aarch64/Capella.app/Contents/Eclipse/notice.html" overwrite="true"/>
-									<copy file="../../features/org.polarsys.capella.rcp/epl-2.0.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/aarch64/Capella.app/Contents/Eclipse/epl-2.0.html" overwrite="true"/>
-									<copy file="../../features/org.polarsys.capella.rcp/license.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/win32/win32/x86_64/capella/notice.html" overwrite="true"/>
-									<copy file="../../features/org.polarsys.capella.rcp/epl-2.0.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/win32/win32/x86_64/capella/epl-2.0.html" overwrite="true"/>
-									<!-- Copy logback.xml into configuration folder -->
-									<copy file="logback.xml" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/x86_64/capella/configuration/logback.xml" ></copy>
-									<copy file="logback.xml" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/aarch64/capella/configuration/logback.xml" ></copy>
-									<copy file="logback.xml" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/x86_64/Capella.app/Contents/Eclipse/configuration/logback.xml" ></copy>
-									<copy file="logback.xml" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/aarch64/Capella.app/Contents/Eclipse/configuration/logback.xml" ></copy>
-									<copy file="logback.xml" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/win32/win32/x86_64/capella/configuration/logback.xml" ></copy>
-									
-									<!--  Copy the Linux JRE into the product -->
-									<copy todir="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/x86_64/capella/jre" includeEmptyDirs="yes">
-										<fileset dir="../../../linuxJRE/jre">
-											<include name="**/*" />
-										</fileset>
-									</copy>
-									
-									<!--  Copy the Linux aarch64 JRE into the product -->
-									<copy todir="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/aarch64/capella/jre" includeEmptyDirs="yes">
-										<fileset dir="../../../linux-aarch64JRE/jre">
-											<include name="**/*" />
-										</fileset>
-									</copy>
-									
-									<!--  Copy the Mac x86_64 JRE into the product -->
-									<copy todir="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/x86_64/Capella.app/Contents/jre" includeEmptyDirs="yes">
-										<fileset dir="../../../macJRE/jre">
-											<include name="**/*" />
-										</fileset>
-									</copy>
-									
-									<!--  Copy the Mac arch64 JRE into the product -->
-									<copy todir="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/aarch64/Capella.app/Contents/jre" includeEmptyDirs="yes">
-										<fileset dir="../../../mac-aarch64JRE/jre">
-											<include name="**/*" />
-										</fileset>
-									</copy>
-									
-									<!--  Copy the Windows JRE into the product -->
-									<copy todir="${project.build.directory}/products/org.polarsys.capella.rcp.product/win32/win32/x86_64/capella/jre" includeEmptyDirs="yes">
-										<fileset dir="../../../winJRE/jre">
-											<include name="**/*" />
-										</fileset>
-									</copy>
-
-									<!-- Samples are part of the final distribution before archiving/signing. -->
-									<copy file="../../../samples/target/IFE_samplemodel.zip" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/x86_64/samples/IFE_samplemodel.zip"/>
-									<copy file="../../../samples/target/IFE_samplemodel.zip" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/aarch64/samples/IFE_samplemodel.zip"/>
-									<copy file="../../../samples/target/IFE_samplemodel.zip" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/win32/win32/x86_64/samples/IFE_samplemodel.zip"/>
-									<copy file="../../../samples/target/IFE_samplemodel.zip" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/x86_64/Capella.app/Contents/samples/IFE_samplemodel.zip"/>
-									<copy file="../../../samples/target/IFE_samplemodel.zip" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/aarch64/Capella.app/Contents/samples/IFE_samplemodel.zip"/>
-
-									<!-- Tycho preserves permissions; restore execute bits lost by Ant copy first. -->
-									<chmod dir="${project.build.directory}/products/org.polarsys.capella.rcp.product" perm="755" osfamily="unix"
-										includes="linux/gtk/*/capella/capella,linux/gtk/*/capella/jre/bin/*,linux/gtk/*/capella/jre/lib/jspawnhelper,macosx/cocoa/*/Capella.app/Contents/MacOS/capella,macosx/cocoa/*/Capella.app/Contents/jre/Contents/Home/bin/*,macosx/cocoa/*/Capella.app/Contents/jre/Contents/Home/lib/jspawnhelper"/>
+								<!-- Complete only the selected installations before Tycho archives them. -->
+								<target xmlns:if="ant:if" xmlns:unless="ant:unless">
+									<!-- For a CI build, we package the product for all platforms. -->
+									<sequential unless:true="${build.is.local}">
+										<!-- Replace the platform default product notice with the Capella feature notice. -->
+										<copy file="../../features/org.polarsys.capella.rcp/license.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/x86_64/capella/notice.html" overwrite="true"/>
+										<copy file="../../features/org.polarsys.capella.rcp/epl-2.0.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/x86_64/capella/epl-2.0.html" overwrite="true"/>
+										<copy file="../../features/org.polarsys.capella.rcp/license.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/aarch64/capella/notice.html" overwrite="true"/>
+										<copy file="../../features/org.polarsys.capella.rcp/epl-2.0.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/aarch64/capella/epl-2.0.html" overwrite="true"/>
+										<copy file="../../features/org.polarsys.capella.rcp/license.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/x86_64/Capella.app/Contents/Eclipse/notice.html" overwrite="true"/>
+										<copy file="../../features/org.polarsys.capella.rcp/epl-2.0.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/x86_64/Capella.app/Contents/Eclipse/epl-2.0.html" overwrite="true"/>
+										<copy file="../../features/org.polarsys.capella.rcp/license.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/aarch64/Capella.app/Contents/Eclipse/notice.html" overwrite="true"/>
+										<copy file="../../features/org.polarsys.capella.rcp/epl-2.0.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/aarch64/Capella.app/Contents/Eclipse/epl-2.0.html" overwrite="true"/>
+										<copy file="../../features/org.polarsys.capella.rcp/license.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/win32/win32/x86_64/capella/notice.html" overwrite="true"/>
+										<copy file="../../features/org.polarsys.capella.rcp/epl-2.0.html" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/win32/win32/x86_64/capella/epl-2.0.html" overwrite="true"/>
+										<!-- Copy logback.xml into configuration folder -->
+										<copy file="logback.xml" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/x86_64/capella/configuration/logback.xml" ></copy>
+										<copy file="logback.xml" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/aarch64/capella/configuration/logback.xml" ></copy>
+										<copy file="logback.xml" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/x86_64/Capella.app/Contents/Eclipse/configuration/logback.xml" ></copy>
+										<copy file="logback.xml" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/aarch64/Capella.app/Contents/Eclipse/configuration/logback.xml" ></copy>
+										<copy file="logback.xml" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/win32/win32/x86_64/capella/configuration/logback.xml" ></copy>
+										<!--  Copy the Linux JRE into the product -->
+										<copy todir="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/x86_64/capella/jre" includeEmptyDirs="yes">
+											<fileset dir="${jre.linux.x86_64.path}">
+												<include name="**/*" />
+											</fileset>
+										</copy>
+										<!--  Copy the Linux aarch64 JRE into the product -->
+										<copy todir="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/aarch64/capella/jre" includeEmptyDirs="yes">
+											<fileset dir="${jre.linux.aarch64.path}">
+												<include name="**/*" />
+											</fileset>
+										</copy>
+										<!--  Copy the Mac x86_64 JRE into the product -->
+										<copy todir="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/x86_64/Capella.app/Contents/jre" includeEmptyDirs="yes">
+											<fileset dir="${jre.macosx.x86_64.path}">
+												<include name="**/*" />
+											</fileset>
+										</copy>
+										<!--  Copy the Mac arch64 JRE into the product -->
+										<copy todir="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/aarch64/Capella.app/Contents/jre" includeEmptyDirs="yes">
+											<fileset dir="${jre.macosx.aarch64.path}">
+												<include name="**/*" />
+											</fileset>
+										</copy>
+										<!--  Copy the Windows JRE into the product -->
+										<copy todir="${project.build.directory}/products/org.polarsys.capella.rcp.product/win32/win32/x86_64/capella/jre" includeEmptyDirs="yes">
+											<fileset dir="${jre.win32.x86_64.path}">
+												<include name="**/*" />
+											</fileset>
+										</copy>
+										<!-- Samples are part of the final distribution before archiving/signing. -->
+										<copy file="../../../samples/target/IFE_samplemodel.zip" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/x86_64/samples/IFE_samplemodel.zip"/>
+										<copy file="../../../samples/target/IFE_samplemodel.zip" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/linux/gtk/aarch64/samples/IFE_samplemodel.zip"/>
+										<copy file="../../../samples/target/IFE_samplemodel.zip" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/win32/win32/x86_64/samples/IFE_samplemodel.zip"/>
+										<copy file="../../../samples/target/IFE_samplemodel.zip" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/x86_64/Capella.app/Contents/samples/IFE_samplemodel.zip"/>
+										<copy file="../../../samples/target/IFE_samplemodel.zip" tofile="${project.build.directory}/products/org.polarsys.capella.rcp.product/macosx/cocoa/aarch64/Capella.app/Contents/samples/IFE_samplemodel.zip"/>
+										<!-- Tycho preserves permissions; restore execute bits lost by Ant copy first. -->
+										<chmod dir="${project.build.directory}/products/org.polarsys.capella.rcp.product" perm="755" osfamily="unix"
+											includes="linux/gtk/*/capella/capella,linux/gtk/*/capella/jre/bin/*,linux/gtk/*/capella/jre/lib/jspawnhelper,macosx/cocoa/*/Capella.app/Contents/MacOS/capella,macosx/cocoa/*/Capella.app/Contents/jre/Contents/Home/bin/*,macosx/cocoa/*/Capella.app/Contents/jre/Contents/Home/lib/jspawnhelper"/>
+									</sequential>
+									<!-- For a local build, we package only the platform detected by Tycho. -->
+									<sequential if:true="${build.is.local}">
+										<property name="product.platform" value="${tycho.env.osgi.os}/${tycho.env.osgi.ws}/${tycho.env.osgi.arch}"/>
+										<property name="product.directory" value="${project.build.directory}/products/${project.artifactId}/${product.platform}"/>
+										<!-- Select the JRE directory matching the local platform. -->
+										<condition property="product.jre.source" value="${jre.linux.x86_64.path}">
+											<equals arg1="${product.platform}" arg2="linux/gtk/x86_64"/>
+										</condition>
+										<condition property="product.jre.source" value="${jre.linux.aarch64.path}">
+											<equals arg1="${product.platform}" arg2="linux/gtk/aarch64"/>
+										</condition>
+										<condition property="product.jre.source" value="${jre.macosx.x86_64.path}">
+											<equals arg1="${product.platform}" arg2="macosx/cocoa/x86_64"/>
+										</condition>
+										<condition property="product.jre.source" value="${jre.macosx.aarch64.path}">
+											<equals arg1="${product.platform}" arg2="macosx/cocoa/aarch64"/>
+										</condition>
+										<condition property="product.jre.source" value="${jre.win32.x86_64.path}">
+											<equals arg1="${product.platform}" arg2="win32/win32/x86_64"/>
+										</condition>
+										<condition property="product.eclipse.directory" value="Capella.app/Contents/Eclipse" else="capella">
+											<equals arg1="${tycho.env.osgi.os}" arg2="macosx"/>
+										</condition>
+										<condition property="product.jre.directory" value="Capella.app/Contents/jre" else="capella/jre">
+											<equals arg1="${tycho.env.osgi.os}" arg2="macosx"/>
+										</condition>
+										<condition property="product.samples.directory" value="Capella.app/Contents/samples" else="samples">
+											<equals arg1="${tycho.env.osgi.os}" arg2="macosx"/>
+										</condition>
+										<!-- Replace the platform notice with the Capella feature notice. -->
+										<copy file="../../features/org.polarsys.capella.rcp/license.html" tofile="${product.directory}/${product.eclipse.directory}/notice.html" overwrite="true"/>
+										<copy file="../../features/org.polarsys.capella.rcp/epl-2.0.html" tofile="${product.directory}/${product.eclipse.directory}/epl-2.0.html" overwrite="true"/>
+										<copy file="logback.xml" tofile="${product.directory}/${product.eclipse.directory}/configuration/logback.xml"/>
+										<copy todir="${product.directory}/${product.jre.directory}" includeEmptyDirs="yes">
+											<fileset dir="${product.jre.source}">
+												<include name="**/*"/>
+											</fileset>
+										</copy>
+										<copy file="../../../samples/target/IFE_samplemodel.zip" tofile="${product.directory}/${product.samples.directory}/IFE_samplemodel.zip"/>
+										<!-- Restore execute bits only for the selected installation. -->
+										<chmod perm="755" osfamily="unix">
+											<fileset dir="${project.build.directory}/products/${project.artifactId}"
+												includes="linux/gtk/*/capella/capella,linux/gtk/*/capella/jre/bin/*,linux/gtk/*/capella/jre/lib/jspawnhelper,macosx/cocoa/*/Capella.app/Contents/MacOS/capella,macosx/cocoa/*/Capella.app/Contents/jre/Contents/Home/bin/*,macosx/cocoa/*/Capella.app/Contents/jre/Contents/Home/lib/jspawnhelper">
+												<filename name="${product.platform}/**"/>
+											</fileset>
+										</chmod>
+									</sequential>
 								</target>
 							</configuration>
 						</execution>
-					<execution>
-						<id>publish-product-archives</id>
-						<phase>integration-test</phase>
-						<goals>
-							<goal>run</goal>
-						</goals>
-						<configuration>
-							<target>
-								<!-- Keep Tycho's attached artifacts and Capella's public download names. -->
-								<copy file="${project.build.directory}/products/${project.artifactId}-${calversion}.${buildQualifier}-linux.gtk.x86_64.tar.gz" tofile="${project.build.directory}/products/capella-${calversion}.${buildQualifier}-linux-gtk-x86_64.tar.gz"/>
-								<copy file="${project.build.directory}/products/${project.artifactId}-${calversion}.${buildQualifier}-linux.gtk.aarch64.tar.gz" tofile="${project.build.directory}/products/capella-${calversion}.${buildQualifier}-linux-gtk-aarch64.tar.gz"/>
-								<copy file="${project.build.directory}/products/${project.artifactId}-${calversion}.${buildQualifier}-macosx.cocoa.x86_64.tar.gz" tofile="${project.build.directory}/products/capella-${calversion}.${buildQualifier}-macosx-cocoa-x86_64.tar.gz"/>
-								<copy file="${project.build.directory}/products/${project.artifactId}-${calversion}.${buildQualifier}-macosx.cocoa.aarch64.tar.gz" tofile="${project.build.directory}/products/capella-${calversion}.${buildQualifier}-macosx-cocoa-aarch64.tar.gz"/>
-								<copy file="${project.build.directory}/products/${project.artifactId}-${calversion}.${buildQualifier}-win32.win32.x86_64.zip" tofile="${project.build.directory}/products/capella-${calversion}.${buildQualifier}-win32-win32-x86_64.zip"/>
-							</target>
-						</configuration>
-					</execution>
+						<execution>
+							<id>publish-product-archives</id>
+							<phase>integration-test</phase>
+							<goals>
+								<goal>run</goal>
+							</goals>
+							<configuration>
+								<target xmlns:if="ant:if" xmlns:unless="ant:unless">
+									<!-- Keep Tycho's attached artifacts and Capella's public download names. -->
+									<!-- For a CI build, we publish archives for all platforms. -->
+									<sequential unless:true="${build.is.local}">
+										<copy file="${project.build.directory}/products/${project.artifactId}-${calversion}.${buildQualifier}-linux.gtk.x86_64.tar.gz" tofile="${project.build.directory}/products/capella-${calversion}.${buildQualifier}-linux-gtk-x86_64.tar.gz"/>
+										<copy file="${project.build.directory}/products/${project.artifactId}-${calversion}.${buildQualifier}-linux.gtk.aarch64.tar.gz" tofile="${project.build.directory}/products/capella-${calversion}.${buildQualifier}-linux-gtk-aarch64.tar.gz"/>
+										<copy file="${project.build.directory}/products/${project.artifactId}-${calversion}.${buildQualifier}-macosx.cocoa.x86_64.tar.gz" tofile="${project.build.directory}/products/capella-${calversion}.${buildQualifier}-macosx-cocoa-x86_64.tar.gz"/>
+										<copy file="${project.build.directory}/products/${project.artifactId}-${calversion}.${buildQualifier}-macosx.cocoa.aarch64.tar.gz" tofile="${project.build.directory}/products/capella-${calversion}.${buildQualifier}-macosx-cocoa-aarch64.tar.gz"/>
+										<copy file="${project.build.directory}/products/${project.artifactId}-${calversion}.${buildQualifier}-win32.win32.x86_64.zip" tofile="${project.build.directory}/products/capella-${calversion}.${buildQualifier}-win32-win32-x86_64.zip"/>
+									</sequential>
+									<!-- For a local build, we publish only the archive for the platform detected by Tycho. -->
+									<sequential if:true="${build.is.local}">
+										<condition property="product.archive.format" value="zip" else="tar.gz">
+											<equals arg1="${tycho.env.osgi.os}" arg2="win32"/>
+										</condition>
+										<copy file="${project.build.directory}/products/${project.artifactId}-${calversion}.${buildQualifier}-${tycho.env.osgi.os}.${tycho.env.osgi.ws}.${tycho.env.osgi.arch}.${product.archive.format}" tofile="${project.build.directory}/products/capella-${calversion}.${buildQualifier}-${tycho.env.osgi.os}-${tycho.env.osgi.ws}-${tycho.env.osgi.arch}.${product.archive.format}"/>
+									</sequential>
+								</target>
+							</configuration>
+						</execution>
 				</executions>
 			</plugin>
 			<plugin>
