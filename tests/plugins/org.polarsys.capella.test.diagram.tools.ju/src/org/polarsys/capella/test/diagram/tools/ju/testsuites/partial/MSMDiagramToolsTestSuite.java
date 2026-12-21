@@ -34,6 +34,7 @@ import org.polarsys.capella.test.diagram.tools.ju.msm.MSMInsertRemoveConstraints
 import org.polarsys.capella.test.diagram.tools.ju.msm.MSMMixedModesStatesTest;
 import org.polarsys.capella.test.diagram.tools.ju.msm.MSMShowHideInitialDeepTest;
 import org.polarsys.capella.test.diagram.tools.ju.msm.MSMShowHideInitialTest;
+import org.polarsys.capella.test.diagram.tools.ju.msm.MSMStateSynchronizationTest;
 import org.polarsys.capella.test.diagram.tools.ju.msm.MSMShowHideTransition2ModesTest;
 import org.polarsys.capella.test.diagram.tools.ju.msm.MSMShowHideTransition2StatesTest;
 import org.polarsys.capella.test.framework.api.BasicTestArtefact;
@@ -64,6 +65,7 @@ public class MSMDiagramToolsTestSuite extends BasicTestSuite {
     tests.add(new MSMCreateChoicePseudoState());
     tests.add(new MSMCreateForkPseudoState());
     tests.add(new MSMDragAndDropStates());
+    tests.add(new MSMStateSynchronizationTest());
     tests.add(new MSMCreateTerminatePseudoState());
     tests.add(new MSMCreateFinalPseudoState());
     tests.add(new MSMCreateShallowHistoryPseudoState());

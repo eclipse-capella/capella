@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2006, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2006, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -32,6 +32,7 @@ import org.polarsys.capella.common.helpers.TransactionHelper;
 import org.polarsys.capella.common.mdsofa.common.constant.ICommonConstants;
 import org.polarsys.capella.common.menu.dynamic.CreationHelper;
 import org.polarsys.capella.common.platform.sirius.ted.SemanticEditingDomainFactory.SemanticEditingDomain;
+import org.polarsys.capella.core.data.capellacommon.AbstractState;
 import org.polarsys.capella.core.data.capellacommon.AbstractCapabilityPkg;
 import org.polarsys.capella.core.data.capellacommon.AbstractStateRealization;
 import org.polarsys.capella.core.data.capellacommon.StateTransitionRealization;
@@ -425,6 +426,9 @@ public class CapellaElementExt {
         command.execute();
       }
     }
+    if (context instanceof final AbstractState abstractState) {
+      StateExt.initializeStateReferences(abstractState);
+    }
     return context;
   }
 
@@ -435,6 +439,9 @@ public class CapellaElementExt {
       if (command.canExecute()) {
         command.execute();
       }
+    }
+    if (context instanceof final AbstractState abstractState) {
+      StateExt.initializeStateReferences(abstractState);
     }
     return context;
   }
