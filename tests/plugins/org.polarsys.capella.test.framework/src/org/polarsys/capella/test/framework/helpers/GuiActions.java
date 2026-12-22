@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2006, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2006, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -329,7 +329,7 @@ public class GuiActions {
     Command command = PlatformUI.getWorkbench().getService(ICommandService.class).getCommand(commandId);
     IHandlerService hservice = PlatformUI.getWorkbench().getService(IHandlerService.class);
 
-    setCurrentSelection(file);
+    selectInCapellaProjectExplorerView(file);
 
     hservice.executeCommandInContext(ParameterizedCommand.generateCommand(command, null), null,
         hservice.createContextSnapshot(true));
@@ -341,7 +341,7 @@ public class GuiActions {
     ICommandService s = PlatformUI.getWorkbench().getService(ICommandService.class);
     Command command = s.getCommand(IWorkbenchCommandConstants.EDIT_COPY);
     IHandlerService hservice = PlatformUI.getWorkbench().getService(IHandlerService.class);
-    setCurrentSelection(element);
+    selectInCapellaProjectExplorerView(element);
     hservice.executeCommandInContext(ParameterizedCommand.generateCommand(command, null), null,
         hservice.createContextSnapshot(true));
   }
@@ -359,21 +359,17 @@ public class GuiActions {
   }
 
   /**
-   * Set current selection on IFile file
+   * Sets the selection in the Capella Project Explorer view.
    *
-   * @param file
+   * @param objectToSelect
+   *          the (non-{@code null}) {@link Object} to select.
    * @throws PartInitException
+   *           cf. {@link IWorkbenchPage#showView(String)}.
    */
-  protected static void setCurrentSelection(Object selectedObject) throws PartInitException {
-    IWorkbenchPartSite site = PlatformUI.getWorkbench().getActiveWorkbenchWindow().getActivePage().getActivePart()
-        .getSite();
-
-    StructuredSelection selection = new StructuredSelection(selectedObject);
-    CapellaCommonNavigator capellaProjectView = (CapellaCommonNavigator) PlatformUI.getWorkbench()
+  protected static void selectInCapellaProjectExplorerView(final Object objectToSelect) throws PartInitException {
+    final CapellaCommonNavigator capellaProjectExplorerView = (CapellaCommonNavigator) PlatformUI.getWorkbench()
         .getActiveWorkbenchWindow().getActivePage().showView(CapellaCommonNavigator.ID);
-
-    site.setSelectionProvider(capellaProjectView.getCommonViewer());
-    site.getSelectionProvider().setSelection(selection);
+    capellaProjectExplorerView.getCommonViewer().setSelection(new StructuredSelection(objectToSelect));
   }
 
   public static void obfuscate(IFile airdFile) {
@@ -484,7 +480,7 @@ public class GuiActions {
     ICommandService s = PlatformUI.getWorkbench().getService(ICommandService.class);
     Command command = s.getCommand(IWorkbenchCommandConstants.EDIT_PASTE);
     try {
-      setCurrentSelection(newTarget);
+      selectInCapellaProjectExplorerView(newTarget);
       return command.isEnabled();
 
     } catch (Exception e) {
