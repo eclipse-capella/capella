@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2016, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2016, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -20,8 +20,16 @@ import org.polarsys.capella.test.diagram.common.ju.context.XDFBDiagram;
 import org.polarsys.capella.test.diagram.common.ju.step.tools.DragAndDropTool;
 import org.polarsys.capella.test.diagram.tools.ju.model.EmptyProject;
 import org.polarsys.capella.test.framework.context.SessionContext;
+import org.polarsys.capella.test.framework.helpers.SessionHelper;
 
 public class DnDWithInternalFE extends EmptyProject {
+  @Override
+  protected void undoAllChanges() {
+    // Workaround for https://github.com/eclipse-sirius/sirius-desktop/issues/787
+    SessionHelper.closeRepresentationEditors(getSession(getRequiredTestModel()));
+    super.undoAllChanges();
+  }
+
   @Override
   public void test() throws Exception {
     Session session = getSession(getRequiredTestModel());

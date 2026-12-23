@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2019, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2019, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -18,9 +18,17 @@ import org.polarsys.capella.core.data.cs.Component;
 import org.polarsys.capella.core.data.oa.EntityPkg;
 import org.polarsys.capella.test.diagram.common.ju.context.OABDiagram;
 import org.polarsys.capella.test.framework.context.SessionContext;
+import org.polarsys.capella.test.framework.helpers.SessionHelper;
 import org.polarsys.capella.test.framework.helpers.SkeletonHelper;
 
 public class OACompositionTestCase extends CompositionTestCase {
+
+  @Override
+  protected void undoAllChanges() {
+    // Workaround for https://github.com/eclipse-sirius/sirius-desktop/issues/787
+    SessionHelper.closeRepresentationEditors(getSession(getRequiredTestModels().get(0)));
+    super.undoAllChanges();
+  }
 
   @Override
   protected void testOn(SessionContext context) {

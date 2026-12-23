@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2019, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2019, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -26,9 +26,17 @@ import org.polarsys.capella.core.data.fa.AbstractFunction;
 import org.polarsys.capella.core.explorer.activity.ui.hyperlinkadapter.AbstractCapellaHyperlinkAdapter;
 import org.polarsys.capella.core.explorer.activity.ui.hyperlinkadapter.la.PerformAutomatedTransitionAdapter;
 import org.polarsys.capella.core.transition.system.topdown.commands.TransitionCommandHelper;
+import org.polarsys.capella.test.framework.helpers.SessionHelper;
 
 public class LASystemFunctionalTransitionDiagramActivityExplorerTestCase
     extends TransitionDiagramActivityExplorerTestCase {
+
+  @Override
+  protected void undoAllChanges() {
+    // Workaround for https://github.com/eclipse-sirius/sirius-desktop/issues/787
+    SessionHelper.closeRepresentationEditors(session);
+    super.undoAllChanges();
+  }
 
   @Override
   public AbstractCapellaHyperlinkAdapter createLink() {
