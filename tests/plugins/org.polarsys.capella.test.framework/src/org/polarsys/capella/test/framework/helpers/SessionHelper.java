@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2006, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2006, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -28,6 +28,8 @@ import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.sirius.business.api.session.Session;
 import org.eclipse.sirius.business.api.session.SessionManager;
 import org.eclipse.sirius.business.api.session.danalysis.DAnalysisSession;
+import org.eclipse.sirius.ui.business.api.session.IEditingSession;
+import org.eclipse.sirius.ui.business.api.session.SessionUIManager;
 import org.eclipse.ui.IEditorInput;
 import org.eclipse.ui.IEditorReference;
 import org.eclipse.ui.IWorkbenchPage;
@@ -100,6 +102,19 @@ public class SessionHelper {
       iwp.closeEditors(editorReferencesToClose.toArray(new IEditorReference[editorReferencesToClose.size()]), save);
     }
     GuiActions.flushASyncGuiThread();
+  }
+
+  /**
+   * Closes all representation editors in a {@link Session}.
+   * 
+   * @param session
+   *          a (non-{@code null}) {@link Session}.
+   */
+  public static void closeRepresentationEditors(final Session session) {
+    IEditingSession editingSession = SessionUIManager.INSTANCE.getUISession(session);
+    if (editingSession != null) {
+      editingSession.closeEditors(false, editingSession.getEditors());
+    }
   }
 
   /**

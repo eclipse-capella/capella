@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2017, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2017, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -21,6 +21,7 @@ import org.polarsys.capella.core.sirius.analysis.IDiagramNameConstants;
 import org.polarsys.capella.test.diagram.common.ju.context.IDBDiagram;
 import org.polarsys.capella.test.diagram.tools.ju.model.EmptyProject;
 import org.polarsys.capella.test.framework.context.SessionContext;
+import org.polarsys.capella.test.framework.helpers.SessionHelper;
 import org.polarsys.capella.test.framework.helpers.TestHelper;
 import org.polarsys.capella.test.framework.model.GenericModel;
 
@@ -38,6 +39,13 @@ public class CreateComponent_Nature extends EmptyProject {
     testOnExternal(context, IDiagramNameConstants.CONTEXTUAL_COMPONENT_EXTERNAL_INTERFACES_DIAGRAM_NAME, GenericModel.PC_1,
         false);
 
+  }
+
+  @Override
+  protected void undoAllChanges() {
+    // Workaround for https://github.com/eclipse-sirius/sirius-desktop/issues/787
+    SessionHelper.closeRepresentationEditors(getSession(getRequiredTestModel()));
+    super.undoAllChanges();
   }
 
   private void init(SessionContext context) {

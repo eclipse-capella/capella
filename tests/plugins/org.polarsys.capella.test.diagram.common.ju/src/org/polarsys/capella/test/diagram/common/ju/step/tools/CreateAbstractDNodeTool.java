@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2006, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2006, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -23,6 +23,7 @@ import org.polarsys.capella.core.data.capellacore.CapellaElement;
 import org.polarsys.capella.test.diagram.common.ju.context.DiagramContext;
 import org.polarsys.capella.test.diagram.common.ju.wrapper.utils.ArgumentType;
 import org.polarsys.capella.test.diagram.common.ju.wrapper.utils.DiagramHelper;
+import org.polarsys.capella.test.framework.helpers.GuiActions;
 
 /**
  * Test step to call an AbstractDNode (DDiagramElementContainer, DNode...) creation tool.
@@ -113,6 +114,13 @@ public class CreateAbstractDNodeTool<T extends AbstractDNode> extends AbstractTo
   public CreateAbstractDNodeTool(DiagramContext context, String[] toolIdentifier, String containerView,
       String newIdentifier) {
     this(context, toolIdentifier, containerView, newIdentifier, null);
+  }
+
+  @Override
+  public T run() {
+    T result = super.run();
+    GuiActions.flushASyncGuiJobs();
+    return result;
   }
 
   @Override

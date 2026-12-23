@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2006, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2006, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -27,7 +27,7 @@ public abstract class CDBCommunication extends AbstractDiagramTestCase {
   protected Session session;
   protected SessionContext context;
   protected CDBDiagram cdb;
-  protected CDBProjectSettings settings;
+  protected final CDBProjectSettings settings;
 
   public CDBCommunication(CDBProjectSettings settings) {
     this.settings = settings;
