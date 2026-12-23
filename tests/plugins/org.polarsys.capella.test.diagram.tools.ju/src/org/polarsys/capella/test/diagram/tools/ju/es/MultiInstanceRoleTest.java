@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2018, 2020 THALES GLOBAL SERVICES.
+ * Copyright (c) 2018, 2026 THALES GLOBAL SERVICES.
  * 
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -21,6 +21,7 @@ import org.polarsys.capella.test.diagram.common.ju.context.DiagramContext;
 import org.polarsys.capella.test.diagram.common.ju.context.ESDiagram;
 import org.polarsys.capella.test.diagram.common.ju.context.ISDiagram;
 import org.polarsys.capella.test.framework.context.SessionContext;
+import org.polarsys.capella.test.framework.helpers.SessionHelper;
 
 import junit.framework.Test;
 
@@ -71,6 +72,13 @@ public class MultiInstanceRoleTest extends AbstractDiagramTestCase {
     saTest();
     laTest();
     paTest();
+  }
+
+  @Override
+  protected void undoAllChanges() {
+    // Workaround for https://github.com/eclipse-sirius/sirius-desktop/issues/788
+    SessionHelper.closeRepresentationEditors(getSession(getRequiredTestModel()));
+    super.undoAllChanges();
   }
 
   private void oaTest() {
